@@ -78,6 +78,9 @@ def _parser() -> argparse.ArgumentParser:
     cap.add_argument(
         "--status", type=int, default=200, help="status to record with --body-file (default: 200)"
     )
+    cap.add_argument(
+        "--no-trim", action="store_true", help="keep the whole page (default: trim large pages)"
+    )
     cap.add_argument("--force", action="store_true", help="overwrite an existing fixture")
     cap.set_defaults(func=_capture)
     return parser
@@ -105,6 +108,7 @@ def _capture(args: argparse.Namespace) -> int:
         kind=args.kind,
         keep_headers=args.keep_header,
         user_agent=user_agent,
+        trim=not args.no_trim,
     )
     html_path, meta_path = write_fixture(
         fixture,
@@ -120,7 +124,7 @@ def _capture(args: argparse.Namespace) -> int:
     print(f"         {meta_path}")
     print(f"scrubbed {fixture.report.summary()}")
     for warning in fixture.warnings:
-        print(f"warning  {warning}")
+        print(f"note     {warning}")
     if args.kind is None and args.category != "healthy":
         print("todo     set [expected] kind in the .meta.toml")
     print("review   check the .html for anything personal before committing")

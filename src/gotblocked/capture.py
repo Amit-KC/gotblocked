@@ -41,14 +41,23 @@ KINDS = (
     "login_wall",
     "empty",
     "gone",
+    "blocked",
 )
-"""Expected verdict kinds, as written in `.meta.toml`. Mirrors `Kind` (Phase 2)."""
+"""Expected verdict kinds, as written in `.meta.toml`. Mirrors `Kind` (Phase 2).
+
+`challenge` can be passed (captcha, JS check); `blocked` is a refusal with nothing to
+pass ("Access Denied").
+"""
 
 RETRYABLE_BY_DEFAULT = frozenset({"challenge", "rate_limited"})
 
 DEFAULT_USER_AGENT = f"gotblocked-capture/{__version__} (+https://github.com/Amit-KC/gotblocked)"
 MAX_BODY_BYTES = 5 * 1024 * 1024
-LARGE_BODY_WARNING_BYTES = 256 * 1024
+
+# Large pages are trimmed to their start and end. The engine scans the first ~64 KB;
+# the end is kept too because vendor scripts are often loaded at the bottom of <body>.
+TRIM_HEAD_CHARS = 64 * 1024
+TRIM_TAIL_CHARS = 16 * 1024
 
 REDACTED = "REDACTED"
 REDACTED_IPV4 = "192.0.2.1"  # TEST-NET-1, RFC 5737
@@ -226,15 +235,67 @@ _ASSET_SUFFIXES = frozenset(
 _QUERY_VALUE_RE = re.compile(r"([?&](?:amp;)?[\w.\-\[\]]+=)([^&\"'\s<>#\\]{12,})")
 _HEX_ID_RE = re.compile(r"(?<![0-9A-Za-z])[0-9a-fA-F]{16,}(?![0-9A-Za-z])")
 _TOKEN_RE = re.compile(r"(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{32,}(?![A-Za-z0-9_-])")
+# Akamai reference numbers, e.g. 18.cf0ec417.1796990008.8772b1f, also entity-encoded.
+_DOT = r"(?:\.|&#46;)"
+_AKAMAI_REF_RE = re.compile(
+    rf"(?<![\w.])\d{{1,3}}{_DOT}[0-9a-f]{{6,8}}{_DOT}\d{{10}}{_DOT}[0-9a-f]{{4,8}}(?![\w])"
+)
+# A quoted value that looks random: per-visitor IDs, cookies, keys (DataDome `cid`,
+# AWS WAF `gokuProps`). URLs and paths are left alone.
+_QUOTED_RE = re.compile(r"(['\"])([A-Za-z0-9+/=_~.\-]{16,})\1")
+# Geolocation that sites embed from the requester's IP ("city":"...", "latitude":27.7).
+_GEO_KEYS = (
+    "city|country|country_?code|countryCode|country_?name|countryName|region|region_?code|"
+    "regionCode|region_?name|regionName|latitude|longitude|lat|lng|lon|postal_?code|"
+    "postalCode|zip|zip_?code|zipcode|time_?zone|timeZone|metro_?code"
+)
+_GEO_RE = re.compile(
+    rf"""(?P<key>(?P<q>["']?)\b(?:{_GEO_KEYS})(?P=q)\s*:\s*)"""
+    r"""(?:(?P<sq>["'])(?P<s>[^"'\n]{0,80})(?P=sq)|(?P<num>-?\d+(?:\.\d+)?)\b)"""
+)
 
 
 def _has_letter_and_digit(s: str) -> bool:
     return any(c.isdigit() for c in s) and any(c.isalpha() for c in s)
 
 
+def _looks_random(s: str) -> bool:
+    return (
+        any(c.isdigit() for c in s)
+        and any(c.isupper() for c in s)
+        and any(c.islower() for c in s)
+        and "://" not in s
+        and not s.startswith(("/", ".", "#"))
+    )
+
+
 def scrub_text(text: str, report: ScrubReport | None = None) -> str:
     """Redact IPs, emails, IDs and token-like values from `text`."""
     report = report if report is not None else ScrubReport()
+
+    text, n = _AKAMAI_REF_RE.subn(REDACTED, text)
+    report.add("reference numbers", n)
+
+    def quoted(m: re.Match[str]) -> str:
+        if not _looks_random(m.group(2)):
+            return m.group(0)
+        report.add("quoted values", 1)
+        return m.group(1) + REDACTED + m.group(1)
+
+    text = _QUOTED_RE.sub(quoted, text)
+
+    def geo(m: re.Match[str]) -> str:
+        if m.group("num") is not None:
+            if m.group("num") == "0":
+                return m.group(0)
+            report.add("location values", 1)
+            return m.group("key") + "0"
+        if m.group("s") in ("", REDACTED):
+            return m.group(0)
+        report.add("location values", 1)
+        return m.group("key") + m.group("sq") + REDACTED + m.group("sq")
+
+    text = _GEO_RE.sub(geo, text)
 
     text, n = _QUERY_VALUE_RE.subn(lambda m: m.group(1) + REDACTED, text)
     report.add("query values", n)
@@ -271,18 +332,22 @@ def _sub_if(pattern: re.Pattern[str], text: str, report: ScrubReport, what: str)
 def scrub_headers(
     headers: Iterable[tuple[str, str]], keep: Iterable[str] = ()
 ) -> list[tuple[str, str]]:
-    """Keep the allowlisted headers (lowercased names), redacting per-request values."""
+    """Keep the allowlisted headers, redacting per-request values.
+
+    Names are lowercased, and a repeated header is merged into one comma-separated
+    value (as HTTP defines), so each name appears once.
+    """
     extra = {h.lower() for h in keep} - NEVER_KEEP_HEADERS
-    kept: list[tuple[str, str]] = []
+    kept: dict[str, list[str]] = {}
     for name, value in headers:
         key = name.lower()
         if key in NEVER_KEEP_HEADERS:
             continue
         if key in REDACT_VALUE_HEADERS:
-            kept.append((key, REDACTED))
+            kept[key] = [REDACTED]
         elif key in KEEP_HEADERS or key in extra:
-            kept.append((key, scrub_text(value)))
-    return kept
+            kept.setdefault(key, []).append(scrub_text(value))
+    return [(key, ", ".join(values)) for key, values in kept.items()]
 
 
 # --------------------------------------------------------------------------- build
@@ -305,6 +370,20 @@ def decode_body(body: bytes, headers: Iterable[tuple[str, str]]) -> tuple[str, s
     return body.decode("utf-8", errors="replace"), "utf-8"  # pragma: no cover
 
 
+def trim_html(html: str, head: int = TRIM_HEAD_CHARS, tail: int = TRIM_TAIL_CHARS) -> str:
+    """Keep the first `head` and last `tail` characters, cut at tag boundaries."""
+    if len(html) <= head + tail:
+        return html
+    head_end = html.rfind(">", 0, head) + 1 or head
+    tail_start = html.find("<", len(html) - tail)
+    if tail_start == -1:
+        tail_start = len(html) - tail
+    removed = tail_start - head_end
+    return (
+        f"{html[:head_end]}\n<!-- gotblocked: trimmed {removed} characters -->\n{html[tail_start:]}"
+    )
+
+
 def build_fixture(
     response: Response,
     *,
@@ -313,6 +392,7 @@ def build_fixture(
     kind: str | None = None,
     keep_headers: Iterable[str] = (),
     user_agent: str | None = None,
+    trim: bool = True,
     today: dt.date | None = None,
 ) -> Fixture:
     """Scrub `response` and render its `.html` and `.meta.toml` contents."""
@@ -332,8 +412,11 @@ def build_fixture(
     warnings: list[str] = []
     if response.truncated:
         warnings.append(f"body was cut at {MAX_BODY_BYTES} bytes")
-    if len(html.encode()) > LARGE_BODY_WARNING_BYTES:
-        warnings.append("body is large: trim it to the parts the rules need before committing")
+    if trim:
+        trimmed = trim_html(html)
+        if trimmed != html:
+            warnings.append(f"trimmed from {len(html)} to {len(trimmed)} characters")
+            html = trimmed
 
     meta = render_meta(
         url=scrub_text(response.url),

@@ -1,0 +1,28 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.tripadvisor.com/"
+status = 403
+captured = 2026-12-11
+original_charset = "utf-8"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html;charset=utf-8"
+"server" = "DataDome"
+"x-datadome-cid" = "REDACTED"
+"x-datadome" = "protected"
+"cache-control" = "no-store, must-revalidate"
+"x-request-id" = "REDACTED"
+"x-cache" = "Error from cloudfront"
+"x-amz-cf-pop" = "REDACTED"
+"x-amz-cf-id" = "REDACTED"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "challenge"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = "datadome"
+retryable = true
+notes = ""

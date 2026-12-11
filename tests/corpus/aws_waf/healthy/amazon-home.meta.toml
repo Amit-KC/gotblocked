@@ -1,0 +1,27 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.amazon.com/"
+status = 200
+captured = 2026-12-11
+original_charset = "utf-8"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html;charset=UTF-8"
+"x-frame-options" = "SAMEORIGIN"
+"server" = "Server"
+"cache-control" = "no-cache"
+"content-language" = "en-US"
+"x-cache" = "Miss from cloudfront"
+"x-amz-cf-pop" = "REDACTED"
+"x-amz-cf-id" = "REDACTED"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "ok"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = false
+notes = ""

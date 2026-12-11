@@ -1,0 +1,23 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.homedepot.com/"
+status = 403
+captured = 2026-12-11
+original_charset = "utf-8"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"server" = "AkamaiGHost"
+"content-type" = "text/html"
+"server-timing" = "REDACTED"
+"akamai-grn" = "REDACTED"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "blocked"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = "akamai"
+retryable = false
+notes = ""

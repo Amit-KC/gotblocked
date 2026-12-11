@@ -20,6 +20,7 @@ from gotblocked.capture import (
     fetch,
     scrub_headers,
     scrub_text,
+    trim_html,
     write_fixture,
 )
 from gotblocked.cli import main
@@ -44,6 +45,26 @@ TODAY = dt.date(2026, 12, 11)
             f"/cdn-cgi/challenge-platform/h/b?ray={REDACTED}&t={REDACTED}",
         ),
         ("token: 'eyJhbGciOiJIUzI1NiJ9abcdefghijklmnop123'", f"token: '{REDACTED}'"),
+        # DataDome per-visitor values, shorter than the generic token rule
+        (
+            "var dd={'cid':'AHrlqAAAAAMA7fNW8CNj_TsAGyJAUQ==','host':'geo.captcha-delivery.com'}",
+            f"var dd={{'cid':'{REDACTED}','host':'geo.captcha-delivery.com'}}",
+        ),
+        # AWS WAF keys contain / and +
+        ('"key":"AQIDAHjcYu/GjX+QlghicBgQ/7bFaQZ+m5FKCMDnO+vTbNg96AG"', f'"key":"{REDACTED}"'),
+        # Akamai reference numbers, plain and entity-encoded
+        ("Reference #18.cf0ec417.1796990008.8772b1f", f"Reference #{REDACTED}"),
+        ("&#35;18&#46;cf0ec417&#46;1796990008&#46;8772b1f <P>", f"&#35;{REDACTED} <P>"),
+        ("Incident Number: 0.67f63717.1796990009.a5c2445<", f"Incident Number: {REDACTED}<"),
+        # geolocation sites embed from the requester's IP
+        (
+            '{"country_code":"NP","city":"Kathmandu","latitude":27.7108,"longitude":-85.3}',
+            f'{{"country_code":"{REDACTED}","city":"{REDACTED}","latitude":0,"longitude":0}}',
+        ),
+        (
+            "geo = {city: 'Pokhara', timeZone: 'Asia/Kathmandu'}",
+            f"geo = {{city: '{REDACTED}', timeZone: '{REDACTED}'}}",
+        ),
     ],
 )
 def test_scrub_redacts(text: str, expected: str) -> None:
@@ -65,6 +86,13 @@ def test_scrub_redacts(text: str, expected: str) -> None:
         "?v=1.2.3&lang=en",  # short query values are kept
         "deadbeefdeadbeefdeadbeef",  # hex without digits isn't an ID
         "this-is-a-very-long-css-class-name-without-any-digits",
+        "'https://ct.captcha-delivery.com/c.js'",  # quoted URLs are kept
+        '"/WAFfailoverassets/Style2Main.css"',  # quoted paths are kept
+        "'challenge-platform'",
+        # code between two quoted strings is not a quoted value
+        'p.get("tracer"),m="api-",v=m+"ixn-";function b(t,r,n,o){x("tracer")}',
+        '"country": "", "lat": 0',  # empty / zero location values
+        '"Just a moment..."',
     ],
 )
 def test_scrub_keeps(text: str) -> None:
@@ -100,6 +128,21 @@ def test_scrub_headers() -> None:
         ("cf-mitigated", "challenge"),
         ("x-custom", "keep me"),
     ]
+
+
+def test_scrub_headers_merges_repeats_into_valid_toml() -> None:
+    headers = [
+        ("Server-Timing", "cdn-cache; desc=MISS"),
+        ("server-timing", "edge; dur=1"),
+        ("Cache-Control", "max-age=0"),
+        ("cache-control", "no-cache"),
+    ]
+    assert scrub_headers(headers) == [
+        ("server-timing", REDACTED),
+        ("cache-control", "max-age=0, no-cache"),
+    ]
+    fx = build_fixture(_resp(headers=headers), vendor="x", category="challenge", today=TODAY)
+    assert tomllib.loads(fx.meta)["headers"]["cache-control"] == "max-age=0, no-cache"
 
 
 # ----------------------------------------------------------------- decode
@@ -212,6 +255,36 @@ def test_meta_escapes_strings() -> None:
         today=TODAY,
     )
     assert tomllib.loads(fx.meta)["headers"]["server"] == 'we "quote"\\ and\nnewline'
+
+
+def test_build_accepts_blocked_kind_as_not_retryable() -> None:
+    fx = build_fixture(_resp(), vendor="akamai", category="challenge", kind="blocked", today=TODAY)
+    assert tomllib.loads(fx.meta)["expected"]["retryable"] is False
+
+
+def test_build_trims_large_pages_unless_asked_not_to() -> None:
+    body = b"<html>" + b"<p>x</p>" * 20_000 + b"<script src=vendor.js></script></html>"
+    trimmed = build_fixture(_resp(body=body), vendor="x", category="challenge", today=TODAY)
+    assert len(trimmed.html) < 90_000
+    assert trimmed.html.endswith("<script src=vendor.js></script></html>")
+    assert any("trimmed" in w for w in trimmed.warnings)
+    whole = build_fixture(
+        _resp(body=body), vendor="x", category="challenge", trim=False, today=TODAY
+    )
+    assert len(whole.html) == len(body)
+
+
+# ----------------------------------------------------------------- trim
+
+
+def test_trim_cuts_at_tag_boundaries() -> None:
+    html = "<a>" + "<b>yy</b>" * 100 + "<c>"
+    out = trim_html(html, head=40, tail=20)
+    head, marker, tail = out.split("\n")
+    assert head.endswith(">")
+    assert tail.startswith("<")
+    assert marker.startswith("<!-- gotblocked: trimmed ")
+    assert trim_html("<p>short</p>", head=40, tail=20) == "<p>short</p>"
 
 
 # ----------------------------------------------------------------- write

@@ -1,0 +1,24 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://stockx.com/"
+status = 403
+captured = 2026-12-11
+original_charset = "utf-8"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html"
+"cf-ray" = "REDACTED"
+"cache-control" = "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0"
+"x-frame-options" = "SAMEORIGIN"
+"server" = "cloudflare"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "blocked"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = false
+notes = ""
