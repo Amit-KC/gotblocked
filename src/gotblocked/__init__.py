@@ -9,14 +9,18 @@
 It detects and reports. It never fetches, retries or bypasses anything.
 """
 
-from importlib.metadata import PackageNotFoundError, version
-
+from gotblocked.adapters import inspect_response, inspect_response_async
 from gotblocked.core import inspect
 from gotblocked.verdict import Confidence, Kind, Verdict
 
-try:
-    __version__ = version("gotblocked")
-except PackageNotFoundError:  # pragma: no cover - running from a source tree without install
-    __version__ = "0.0.0"
+__version__ = "0.0.0"  # the single source: hatchling reads it at build time
 
-__all__ = ["Confidence", "Kind", "Verdict", "__version__", "inspect"]
+__all__ = [
+    "Confidence",
+    "Kind",
+    "Verdict",
+    "__version__",
+    "inspect",
+    "inspect_response",
+    "inspect_response_async",
+]

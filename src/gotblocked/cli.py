@@ -1,9 +1,11 @@
-"""Command line: `gotblocked capture`."""
+"""Command line: `gotblocked check` and `gotblocked capture`."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+import tomllib
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -20,6 +22,8 @@ from gotblocked.capture import (
     fetch,
     write_fixture,
 )
+from gotblocked.core import inspect
+from gotblocked.verdict import Verdict
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -38,6 +42,31 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"gotblocked {__version__}")
     sub = parser.add_subparsers(required=True, metavar="command")
+
+    chk = sub.add_parser(
+        "check",
+        help="tell whether a page (file or URL) is really the page",
+        description=(
+            "Print the verdict for a URL (fetched once), a saved file, or '-' for stdin. "
+            "A corpus fixture's .meta.toml next to the file supplies its status and headers. "
+            "Exit status: 0 the page, 1 not the page, 2 error."
+        ),
+    )
+    chk.add_argument("target", help="http(s) URL, file path, or - for stdin")
+    chk.add_argument("--status", type=int, help="status for a file (default: 200)")
+    chk.add_argument(
+        "--header",
+        action="append",
+        default=[],
+        metavar="'NAME: VALUE'",
+        help="a response header for a file (repeatable)",
+    )
+    chk.add_argument("--url", help="the page's final URL, for a file")
+    chk.add_argument("--expect", choices=("html", "json"), help="what the endpoint should return")
+    chk.add_argument("--json", action="store_true", help="print the verdict as JSON")
+    chk.add_argument("--user-agent", default=DEFAULT_USER_AGENT)
+    chk.add_argument("--timeout", type=float, default=30.0, help="seconds (default: 30)")
+    chk.set_defaults(func=_check)
 
     cap = sub.add_parser(
         "capture",
@@ -100,6 +129,77 @@ def _parser() -> argparse.ArgumentParser:
     cap.add_argument("--force", action="store_true", help="overwrite an existing fixture")
     cap.set_defaults(func=_capture)
     return parser
+
+
+def _check(args: argparse.Namespace) -> int:
+    try:
+        status, headers, body, url = _check_input(args)
+    except (CaptureError, OSError, ValueError, tomllib.TOMLDecodeError) as err:
+        print(f"gotblocked: error: {err}", file=sys.stderr)
+        return 2
+    verdict = inspect(status, headers, body, url=url, expect=args.expect)
+    print(json.dumps(verdict_dict(verdict, status)) if args.json else format_verdict(verdict))
+    return 0 if verdict.ok else 1
+
+
+def _check_input(
+    args: argparse.Namespace,
+) -> tuple[int, list[tuple[str, str]], bytes, str | None]:
+    target: str = args.target
+    headers = [_parse_header(h) for h in args.header]
+    if target.startswith(("http://", "https://")):
+        resp = fetch(target, user_agent=args.user_agent, timeout=args.timeout)
+        return resp.status, resp.headers + headers, resp.body, resp.final_url
+    if "://" in target:
+        raise ValueError(f"only http(s) URLs can be fetched, not {target!r}")
+
+    if target == "-":
+        return args.status or 200, headers, sys.stdin.buffer.read(), args.url
+    path = Path(target)
+    body = path.read_bytes()
+    status, url = args.status, args.url
+    meta_path = path.with_name(path.stem + ".meta.toml")
+    if meta_path.exists():  # a corpus fixture: use its recorded response
+        meta = tomllib.loads(meta_path.read_text("utf-8"))
+        source = meta.get("source", {})
+        status = status or source.get("status")
+        url = url or source.get("final_url") or source.get("url")
+        headers = [(str(k), str(v)) for k, v in meta.get("headers", {}).items()] + headers
+    return status or 200, headers, body, url
+
+
+def _parse_header(text: str) -> tuple[str, str]:
+    name, sep, value = text.partition(":")
+    if not sep or not name.strip():
+        raise ValueError(f"--header must look like 'Name: value', not {text!r}")
+    return name.strip(), value.strip()
+
+
+def verdict_dict(verdict: Verdict, status: int) -> dict[str, object]:
+    return {
+        "ok": verdict.ok,
+        "kind": verdict.kind.value,
+        "vendor": verdict.vendor,
+        "retryable": verdict.retryable,
+        "retry_after": verdict.retry_after,
+        "confidence": verdict.confidence.value,
+        "evidence": list(verdict.evidence),
+        "status": status,
+    }
+
+
+def format_verdict(verdict: Verdict) -> str:
+    head = verdict.kind.value
+    if verdict.vendor:
+        head += f" ({verdict.vendor})"
+    lines = [f"{head}  [{verdict.confidence.value} confidence]"]
+    if not verdict.ok:
+        retry = "yes" if verdict.retryable else "no"
+        if verdict.retry_after is not None:
+            retry += f", after {verdict.retry_after:g}s"
+        lines.append(f"retry     {retry}")
+    lines.append(f"evidence  {', '.join(verdict.evidence)}")
+    return "\n".join(lines)
 
 
 def _capture(args: argparse.Namespace) -> int:

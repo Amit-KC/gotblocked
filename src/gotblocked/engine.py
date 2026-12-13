@@ -28,8 +28,7 @@ import re
 import tomllib
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
-from importlib.resources import files
-from importlib.resources.abc import Traversable
+from pathlib import Path
 from typing import Any, cast
 
 from gotblocked.page import Page
@@ -156,7 +155,7 @@ def parse_rules(text: str, source: str) -> list[Rule]:
     return rules
 
 
-def load_rules(sources: Iterable[Traversable]) -> tuple[Rule, ...]:
+def load_rules(sources: Iterable[Path]) -> tuple[Rule, ...]:
     """Load rule files. Vendor files come first; `generic.toml` (sites' own pages) last."""
     ordered = sorted(sources, key=lambda f: (f.name == "generic.toml", f.name))
     rules: list[Rule] = []
@@ -170,9 +169,9 @@ def load_rules(sources: Iterable[Traversable]) -> tuple[Rule, ...]:
     return tuple(rules)
 
 
-def builtin_rule_files() -> list[Traversable]:
-    folder = files("gotblocked") / "rules"
-    return [f for f in folder.iterdir() if f.name.endswith(".toml")]
+def builtin_rule_files() -> list[Path]:
+    # A plain path, not importlib.resources: that import alone costs ~20 ms.
+    return sorted(Path(__file__).with_name("rules").glob("*.toml"))
 
 
 RULES: tuple[Rule, ...] = load_rules(builtin_rule_files())

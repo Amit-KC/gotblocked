@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import datetime as dt
-from email.utils import parsedate_to_datetime
 
 from gotblocked.verdict import Kind
 
@@ -17,6 +16,8 @@ def parse_retry_after(value: str | None, now: dt.datetime | None = None) -> floa
         return max(0.0, float(value))
     except ValueError:
         pass
+    from email.utils import parsedate_to_datetime  # lazy: costs ~20 ms at import
+
     try:
         when = parsedate_to_datetime(value)
     except (TypeError, ValueError, IndexError):
