@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `examples/`: a polite httpx crawler with capped backoff, a Scrapy spider, a RAG
+  filter and a LangChain loader. Tests run each one against a local server.
+- Docs: Scrapy drops non-2xx responses before your callback, so the verdict check in
+  `parse()` is what catches challenges served with a 200.
+- CONTRIBUTING: the `--body-file` example is one line that works in PowerShell too.
+
 ## 0.1.1
 
 - New rule: Amazon's 503 "automated access" notice is `rate_limited` (it was a

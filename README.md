@@ -107,6 +107,11 @@ Every response gets its verdict in `response.meta["gotblocked"]`, and the stats 
 - `GOTBLOCKED_DROP = ["blocked", "gone"]` drops those pages with `IgnoreRequest`.
 - `meta={"gotblocked_expect": "json"}` on a request marks it as an API call.
 
+Scrapy drops non-2xx responses before your callback, so check the verdict in
+`parse()`: that's where a challenge served with a 200 would otherwise become an item.
+See [examples/](https://github.com/Amit-KC/gotblocked/tree/main/examples) for a full
+spider, a polite httpx crawler and a RAG filter.
+
 ## How it decides
 
 1. **Vendor rules.** Each rule names a specific challenge or block page. A vendor's

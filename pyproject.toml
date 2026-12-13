@@ -40,6 +40,7 @@ dev = [
   "requests>=2.34.2",
   "aiohttp>=3.14.5",
   "scrapy>=2.20.0",
+  "langchain-core>=1.9.4",
 ]
 
 [build-system]
@@ -53,12 +54,12 @@ path = "src/gotblocked/__init__.py"
 packages = ["src/gotblocked"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/gotblocked", "tests", "benchmarks", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"]
+include = ["src/gotblocked", "tests", "benchmarks", "examples", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "LICENSE"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "examples"]
 
 [tool.ruff.lint]
 select = [
@@ -74,7 +75,8 @@ select = [
 ]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "examples"]
+extraPaths = ["examples"]
 pythonVersion = "3.11"
 typeCheckingMode = "strict"
 venvPath = "."

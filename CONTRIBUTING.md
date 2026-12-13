@@ -42,9 +42,13 @@ uv run gotblocked capture <url> --vendor <vendor> --category <challenge|healthy>
 browser or in your own crawler, save the response there and pass it in:
 
 ```
-uv run gotblocked capture <url> --vendor akamai --category challenge --kind blocked \
-    --body-file page.html --status 403 --client "scrapling impersonate chrome"
+uv run gotblocked capture "<url>" --vendor akamai --category challenge --kind blocked --body-file path/to/saved.html --status 403 --client "scrapling impersonate chrome"
 ```
+
+Replace `<url>` with the page's real URL, and `path/to/saved.html` with the file you
+saved. `--body-file` reads an existing file. The commands run through `uv run`
+because `gotblocked` is installed in the project's virtual environment, not on your
+`PATH`.
 
 Always record the client with `--client`. The same URL can be fine for one client and
 blocked for another.

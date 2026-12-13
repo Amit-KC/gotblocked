@@ -22,6 +22,10 @@ Settings:
 
 Per request: `meta={"gotblocked_expect": "json"}` for API endpoints.
 
+Scrapy's HttpErrorMiddleware drops non-2xx responses before your callback, so in
+`parse()` the check that matters is for success statuses that aren't the page: 200
+challenges, JavaScript shells, soft-404s.
+
 Statuses in RETRY_HTTP_CODES (429, 503, ...) are left to Scrapy's RetryMiddleware, so
 they're never retried twice. Retrying doesn't wait: pair it with AutoThrottle or a
 DOWNLOAD_DELAY, because a block is a request to slow down.
