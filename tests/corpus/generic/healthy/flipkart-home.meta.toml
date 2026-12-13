@@ -1,0 +1,23 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.flipkart.com/"
+status = 200
+captured = 2026-12-13
+original_charset = "utf-8"
+client = "gotblocked capture (python urllib)"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html; charset=utf-8"
+"x-request-id" = "REDACTED"
+"cache-control" = "private, no-cache, no-store, must-revalidate"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "ok"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = false
+notes = ""

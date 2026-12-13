@@ -14,6 +14,7 @@ from gotblocked.capture import (
     Response,
     ScrubReport,
     _response,  # pyright: ignore[reportPrivateUsage]
+    brand_of,
     build_fixture,
     decode_body,
     default_name,
@@ -105,6 +106,43 @@ def test_scrub_reports_counts() -> None:
     assert report.counts == {"IPv4 addresses": 2, "emails": 1}
     assert report.summary() == "2 IPv4 addresses, 1 emails"
     assert ScrubReport().summary() == "nothing redacted"
+
+
+@pytest.mark.parametrize(
+    ("host", "brand"),
+    [
+        ("www.amazon.in", "amazon"),
+        ("amazon.com", "amazon"),
+        ("www.daraz.com.np", "daraz"),
+        ("shop.example.co.uk", "example"),
+        ("www.co.com", "co"),
+        ("localhost", None),
+    ],
+)
+def test_brand_of(host: str, brand: str | None) -> None:
+    assert brand_of(host) == brand
+
+
+def test_scrub_keeps_the_sites_own_emails() -> None:
+    text = "contact api-services-support@amazon.com or me@person.dev"
+    assert scrub_text(text, site_brands={"amazon"}) == (
+        f"contact api-services-support@amazon.com or {REDACTED_EMAIL}"
+    )
+    assert scrub_text(text) == f"contact {REDACTED_EMAIL} or {REDACTED_EMAIL}"
+
+
+def test_build_keeps_site_email_across_country_domains() -> None:
+    body = b"<!-- automated access: api-services-support@amazon.com --> me@person.dev"
+    fx = build_fixture(
+        _resp(
+            url="https://www.amazon.in/s?k=x", final_url="https://www.amazon.in/s?k=x", body=body
+        ),
+        vendor="generic",
+        category="challenge",
+        today=TODAY,
+    )
+    assert "api-services-support@amazon.com" in fx.html
+    assert "me@person.dev" not in fx.html
 
 
 # ----------------------------------------------------------------- headers
@@ -277,6 +315,27 @@ def test_build_trims_large_pages_unless_asked_not_to() -> None:
 # ----------------------------------------------------------------- trim
 
 
+def test_trim_keeps_full_head_when_page_is_one_big_blob() -> None:
+    # Flipkart: a little HTML, then a huge inline JSON blob with no '>' in it
+    html = "<html><script>" + '{"k":"v",' * 20_000 + "}</script></html>"
+    out = trim_html(html)
+    assert len(out) > 75_000  # not cut back to the last '>' near the start
+
+
+def test_trim_keeps_text_around_markers_in_the_middle() -> None:
+    html = "<p>" + "a" * 200_000 + "loginCaptchaSetting" + "b" * 200_000 + "</p>"
+    out = trim_html(html, keep=["captcha", "absent"])
+    assert "loginCaptchaSetting" in out
+    assert out.count("gotblocked: trimmed") == 2
+    assert len(out) < 90_000
+    assert "loginCaptcha" not in trim_html(html)
+
+
+def test_trim_merges_overlapping_keep_snippets() -> None:
+    html = "x" * 100_000 + "captcha captcha" + "y" * 100_000
+    assert trim_html(html, keep=["captcha"]).count("gotblocked: trimmed") == 2
+
+
 def test_trim_cuts_at_tag_boundaries() -> None:
     html = "<a>" + "<b>yy</b>" * 100 + "<c>"
     out = trim_html(html, head=40, tail=20)
@@ -340,7 +399,31 @@ def test_cli_body_file(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> No
     meta = tomllib.loads((corpus / "akamai" / "challenge" / "denied.meta.toml").read_text("utf-8"))
     assert meta["source"]["status"] == 403
     assert "user_agent" not in meta["source"]
-    assert "todo" in capsys.readouterr().out
+    assert "client" not in meta["source"]
+    out = capsys.readouterr().out
+    assert "set [expected] kind" in out
+    assert "--client" in out
+
+
+def test_cli_body_file_records_client(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    page = tmp_path / "saved.html"
+    page.write_bytes(b"<html><title>ok</title></html>")
+    code = main(
+        [
+            "capture",
+            "https://shop.example/",
+            "--vendor=akamai",
+            "--category=healthy",
+            "--name=home",
+            f"--corpus={tmp_path}",
+            f"--body-file={page}",
+            "--client=scrapling impersonate chrome",
+        ]
+    )
+    assert code == 0
+    meta = tomllib.loads((tmp_path / "akamai" / "healthy" / "home.meta.toml").read_text("utf-8"))
+    assert meta["source"]["client"] == "scrapling impersonate chrome"
+    assert "--client" not in capsys.readouterr().out
 
 
 def test_cli_reports_errors(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

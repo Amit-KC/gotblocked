@@ -1,0 +1,24 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.alibaba.com/products/phone_case.html"
+status = 200
+captured = 2026-12-13
+original_charset = "utf-8"
+client = "gotblocked capture (python urllib)"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html;charset=UTF-8"
+"server" = "Tengine"
+"cache-control" = "max-age=0, no-cache, no-store"
+"server-timing" = "REDACTED"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "challenge"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = "alibaba"
+retryable = true
+notes = ""

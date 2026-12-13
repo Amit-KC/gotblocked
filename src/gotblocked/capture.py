@@ -53,11 +53,15 @@ RETRYABLE_BY_DEFAULT = frozenset({"challenge", "rate_limited"})
 
 DEFAULT_USER_AGENT = f"gotblocked-capture/{__version__} (+https://github.com/Amit-KC/gotblocked)"
 MAX_BODY_BYTES = 5 * 1024 * 1024
+FETCH_CLIENT = "gotblocked capture (python urllib)"
 
 # Large pages are trimmed to their start and end. The engine scans the first ~64 KB;
 # the end is kept too because vendor scripts are often loaded at the bottom of <body>.
 TRIM_HEAD_CHARS = 64 * 1024
 TRIM_TAIL_CHARS = 16 * 1024
+TRIM_BOUNDARY_SLACK = 2 * 1024  # how far back/forward to look for a tag boundary
+KEEP_TEXT_CONTEXT = 300  # characters kept on each side of a --keep-text match
+KEEP_TEXT_MAX_SNIPPETS = 20
 
 REDACTED = "REDACTED"
 REDACTED_IPV4 = "192.0.2.1"  # TEST-NET-1, RFC 5737
@@ -269,9 +273,28 @@ def _looks_random(s: str) -> bool:
     )
 
 
-def scrub_text(text: str, report: ScrubReport | None = None) -> str:
-    """Redact IPs, emails, IDs and token-like values from `text`."""
+# Second-level labels under a two-letter country TLD: amazon.co.uk, daraz.com.np.
+_SECOND_LEVEL_LABELS = frozenset({"ac", "co", "com", "edu", "gov", "net", "org"})
+
+
+def brand_of(host: str) -> str | None:
+    """The registrable name of `host`: www.amazon.in and amazon.com give "amazon"."""
+    labels = host.lower().rstrip(".").split(".")
+    if len(labels) >= 3 and labels[-2] in _SECOND_LEVEL_LABELS and len(labels[-1]) == 2:
+        return labels[-3]
+    return labels[-2] if len(labels) >= 2 else None
+
+
+def scrub_text(
+    text: str, report: ScrubReport | None = None, *, site_brands: Iterable[str] = ()
+) -> str:
+    """Redact IPs, emails, IDs and token-like values from `text`.
+
+    Emails on a domain in `site_brands` are kept: a site's own support address (Amazon's
+    api-services-support@amazon.com) is a marker, not personal data.
+    """
     report = report if report is not None else ScrubReport()
+    brands = frozenset(site_brands)
 
     text, n = _AKAMAI_REF_RE.subn(REDACTED, text)
     report.add("reference numbers", n)
@@ -308,6 +331,8 @@ def scrub_text(text: str, report: ScrubReport | None = None) -> str:
 
     def email(m: re.Match[str]) -> str:
         if m.group(2).lower() in _ASSET_SUFFIXES:  # logo@2x.png is not an email
+            return m.group(0)
+        if brand_of(m.group(1)) in brands:  # the site's own address
             return m.group(0)
         report.add("emails", 1)
         return REDACTED_EMAIL
@@ -370,18 +395,61 @@ def decode_body(body: bytes, headers: Iterable[tuple[str, str]]) -> tuple[str, s
     return body.decode("utf-8", errors="replace"), "utf-8"  # pragma: no cover
 
 
-def trim_html(html: str, head: int = TRIM_HEAD_CHARS, tail: int = TRIM_TAIL_CHARS) -> str:
-    """Keep the first `head` and last `tail` characters, cut at tag boundaries."""
+def trim_html(
+    html: str,
+    head: int = TRIM_HEAD_CHARS,
+    tail: int = TRIM_TAIL_CHARS,
+    keep: Iterable[str] = (),
+) -> str:
+    """Keep the first `head` and last `tail` characters.
+
+    Matches of any `keep` string (case-insensitive) in the cut middle are kept too,
+    with some context around each, so a marker deep in a large page survives.
+
+    Cuts at a tag boundary when one is near the limit. Otherwise (inside a long
+    inline script or JSON blob) cuts at the limit, so the kept size stays close to
+    `head` + `tail`.
+    """
     if len(html) <= head + tail:
         return html
-    head_end = html.rfind(">", 0, head) + 1 or head
-    tail_start = html.find("<", len(html) - tail)
+    slack = min(TRIM_BOUNDARY_SLACK, head // 4, tail // 4)
+    head_end = html.rfind(">", head - slack, head) + 1 or head
+    tail_from = len(html) - tail
+    tail_start = html.find("<", tail_from, tail_from + slack)
     if tail_start == -1:
-        tail_start = len(html) - tail
-    removed = tail_start - head_end
-    return (
-        f"{html[:head_end]}\n<!-- gotblocked: trimmed {removed} characters -->\n{html[tail_start:]}"
-    )
+        tail_start = tail_from
+    spans = _keep_spans(html, head_end, tail_start, keep)
+    parts = [html[:head_end]]
+    cursor = head_end
+    for start, end in [*spans, (tail_start, tail_start)]:
+        parts.append(f"\n<!-- gotblocked: trimmed {start - cursor} characters -->\n")
+        parts.append(html[start:end])
+        cursor = end
+    parts.append(html[tail_start:])
+    return "".join(parts)
+
+
+def _keep_spans(html: str, lo: int, hi: int, keep: Iterable[str]) -> list[tuple[int, int]]:
+    """Merged (start, end) ranges around `keep` matches inside html[lo:hi]."""
+    spans: list[tuple[int, int]] = []
+    middle = html[lo:hi].lower()
+    for text in keep:
+        needle = text.lower()
+        if not needle:
+            continue
+        at = middle.find(needle)
+        while at != -1:
+            start = max(lo, lo + at - KEEP_TEXT_CONTEXT)
+            end = min(hi, lo + at + len(needle) + KEEP_TEXT_CONTEXT)
+            spans.append((start, end))
+            at = middle.find(needle, at + len(needle))
+    merged: list[tuple[int, int]] = []
+    for start, end in sorted(spans):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], end))
+        else:
+            merged.append((start, end))
+    return merged[:KEEP_TEXT_MAX_SNIPPETS]
 
 
 def build_fixture(
@@ -392,7 +460,9 @@ def build_fixture(
     kind: str | None = None,
     keep_headers: Iterable[str] = (),
     user_agent: str | None = None,
+    client: str | None = None,
     trim: bool = True,
+    keep_text: Iterable[str] = (),
     today: dt.date | None = None,
 ) -> Fixture:
     """Scrub `response` and render its `.html` and `.meta.toml` contents."""
@@ -406,14 +476,16 @@ def build_fixture(
 
     report = ScrubReport()
     text, charset = decode_body(response.body, response.headers)
-    html = scrub_text(text, report)
+    hosts = (urlsplit(u).hostname for u in (response.url, response.final_url))
+    brands = {b for h in hosts if h and (b := brand_of(h))}
+    html = scrub_text(text, report, site_brands=brands)
     headers = scrub_headers(response.headers, keep_headers)
 
     warnings: list[str] = []
     if response.truncated:
         warnings.append(f"body was cut at {MAX_BODY_BYTES} bytes")
     if trim:
-        trimmed = trim_html(html)
+        trimmed = trim_html(html, keep=keep_text)
         if trimmed != html:
             warnings.append(f"trimmed from {len(html)} to {len(trimmed)} characters")
             html = trimmed
@@ -424,6 +496,7 @@ def build_fixture(
         status=response.status,
         charset=charset,
         user_agent=user_agent,
+        client=client,
         headers=headers,
         vendor=vendor,
         category=category,
@@ -440,6 +513,7 @@ def render_meta(
     status: int,
     charset: str,
     user_agent: str | None,
+    client: str | None = None,
     headers: list[tuple[str, str]],
     vendor: str,
     category: str,
@@ -464,6 +538,8 @@ def render_meta(
         f"captured = {today.isoformat()}",
         f"original_charset = {_toml_str(charset)}",
     ]
+    if client is not None:
+        lines.append(f"client = {_toml_str(client)}")
     if user_agent is not None:
         lines.append(f"user_agent = {_toml_str(user_agent)}")
     lines += ["", "[headers]"]

@@ -1,0 +1,24 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.daraz.com.np/products/REDACTED.html"
+status = 404
+captured = 2026-12-13
+original_charset = "utf-8"
+client = "gotblocked capture (python urllib)"
+user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html; charset=utf-8"
+"x-frame-options" = "SAMEORIGIN"
+"cache-control" = "no-cache, no-store, private"
+"server" = "Tengine/Aserver"
+
+[expected]
+# kind: ok, challenge, rate_limited, soft_404, js_required, login_wall, empty, gone, blocked
+kind = "gone"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = false
+notes = "Removed Daraz listing; still loads baxiaCommon.init, which must not read as a challenge"

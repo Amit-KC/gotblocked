@@ -4,14 +4,15 @@
 [source]
 url = "https://discord.com/"
 status = 200
-captured = 2026-12-11
+captured = 2026-12-13
 original_charset = "utf-8"
+client = "gotblocked capture (python urllib)"
 user_agent = "gotblocked-capture/0.0.0 (+https://github.com/Amit-KC/gotblocked)"
 
 [headers]
 "content-type" = "text/html; charset=utf-8"
 "cf-ray" = "REDACTED"
-"cf-cache-status" = "HIT"
+"cf-cache-status" = "REVALIDATED"
 "cache-control" = "no-cache"
 "server" = "cloudflare"
 "x-frame-options" = "DENY"

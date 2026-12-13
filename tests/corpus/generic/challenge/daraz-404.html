@@ -1,0 +1,516 @@
+
+<!DOCTYPE HTML>
+<html><head>
+<meta name="page-url" content=https://www.daraz.com.np/wow/gcp/route/daraz/np/upr/router?hybrid=1&data_prefetch=true&prefetch_replace=1&at_iframe=1&wh_pid=REDACTED /><script>window.gcpMarks = {};
+            window.gcpMarks.htmlStart = Date.now();</script><script>
+      (function () {
+        try {
+          if (location.href.indexOf('disable_localStorage_hook=true') >= 0) {
+            return;
+          }
+          if (window.localStorageHooked === true) {
+            return;
+          }
+          window.localStorageHooked = true;
+          // 判断是否显示调试日志
+          var showDebug = location.href.indexOf('show_debug=true') >= 0;
+          // 调试日志函数
+          function debugLog() {
+            if (showDebug) {
+              console.log.apply(console, arguments);
+            }
+          }
+          var iosVersion = -1;
+          var userAgent = window.navigator.userAgent;
+          if (/iPad|iPhone|iPod/.test(userAgent)) {
+            var iosMatch = userAgent.match(/OS (\d+)_(\d+)_?(\d+)?/);
+            if (iosMatch && iosMatch.length > 1) {
+              iosVersion = parseInt(iosMatch[1], 10);
+            }
+          }
+          if (iosVersion < 18) {
+            return;
+          }
+          debugLog('通过ua判断系统为ios26，开始劫持localStorage');
+          var localStorageData = {};
+          for (var i = 0; i < localStorage.length; i++) {
+            var key = localStorage.key(i);
+            localStorageData[key] = localStorage.getItem(key);
+          }
+          window.gcpSetLocalStorageData = function(data) {
+            console.log('gcpSetLocalStorageData', data);
+            localStorageData = data || localStorageData;
+          };
+          debugLog('localStorageData', localStorageData);
+          var taskQueue = [];
+          function processTaskQueue() {
+            while (taskQueue.length > 0) {
+              var task = taskQueue.shift();
+              try {
+                if (task.type === 'setItem') {
+                  localStorage.setItemOriginal(task.key, task.value);
+                  debugLog(`处理任务${task.type}: ${task.key} = ${task.value}`);
+                } else if (task.type === 'removeItem') {
+                  localStorage.removeItemOriginal(task.key);
+                  debugLog(`处理任务${task.type}: ${task.key}`);
+                } else {
+                  debugLog(`处理任务unknown:${task}`);
+                }
+              } catch (error) {
+                console.warn(`处理任务时发生错误: ${task.type}, key: ${task.key}`, error);
+              }
+            }
+          }
+          setInterval(processTaskQueue, 500);
+          var originalSetItem = Storage.prototype.setItem;
+          Storage.prototype.setItem = function(key, value) {
+            debugLog(`劫持到数据setItem:${key} = ${value}`);
+            // 完善类型判断，localStorage 只能存储字符串
+            var storageValue;
+            if (value === null || value === undefined) {
+              storageValue = '';
+            } else if (typeof value === 'string') {
+              storageValue = value;
+            } else if (typeof value === 'object' || typeof value === 'number' || typeof value === 'boolean') {
+              storageValue = JSON.stringify(value);
+            } else {
+              // function, symbol 等类型转为字符串
+              storageValue = String(value);
+            }
+            localStorageData[key] = storageValue;
+            taskQueue.push({ type: 'setItem', key, value: storageValue });
+            return;
+          };
+          Storage.prototype.setItemOriginal = function(key, value) {
+            return originalSetItem.call(this, key, value);
+          };
+          var originalGetItem = Storage.prototype.getItem;
+          Storage.prototype.getItem = function(key) {
+            var value = localStorageData.hasOwnProperty(key) ? localStorageData[key] : null;
+            debugLog(`劫持到数据getItem:${key} = ${value}`);
+            return value;
+          };
+          Storage.prototype.getItemOriginal = function(key) {
+            return originalGetItem.call(this, key);
+          };
+          var originalRemoveItem = Storage.prototype.removeItem;
+          Storage.prototype.removeItem = function(key) {
+            debugLog(`劫持到数据removeItem:${key}`);
+            delete localStorageData[key];
+            taskQueue.push({ type: 'removeItem', key });
+            return;
+          };
+          Storage.prototype.removeItemOriginal = function(key) {
+            return originalRemoveItem.call(this, key);
+          };
+        } catch (error) {
+          console.log('Error hook localStorage', error);
+        }
+      })();
+    </script>
+<link href="//g.lazcdn.com/" rel="preconnect" importance="high"><link href="//lzd-img-global.slatic.net/" rel="preconnect" importance="high"><link href="//acs-m.daraz.com.np" rel="preconnect"><link rel="preload" href="//g.lazcdn.com/res-d/alilog/mlog/aplus/202980191.js" as="script"><link rel="preload" crossorigin="anonymous" href="//g.lazcdn.com/g/woodpeckerx/itrace-next/??itrace-jserror.iife.js,itrace-interface.iife.js,itrace-perf.iife.js,itrace-flow.iife.js,itrace-blank.iife.js,itrace-resource.iife.js,itrace.iife.js" as="script"><link rel="preload" crossorigin="anonymous" href="https://g.lazcdn.com/res-o/lzdfe/lzd-h5-itrace/index-module.js" as="script"><link rel="preload" crossorigin="anonymous" href="//g.lazcdn.com/res-o/lzd_sec/LWSC/index.js" as="script">
+    <link rel="preload" href="//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Regular.woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2" as="font" crossorigin="anonymous">
+    <link rel="preload" href="//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2" as="font" crossorigin="anonymous">
+<meta charset="utf-8"><meta name="aplus-waiting" content="MAN"><meta name="aplus-vt-cfg" content="1"><meta name="aplus-version" content="202980191"><meta name="aplus-cpvdata" content="{&quot;daraz_web_version&quot;:&quot;2.0.0&quot;}"><meta name="aplus-exdata" content="{&quot;daraz_web_version&quot;:&quot;2.0.0&quot;}"><meta name="wpk-bid" content="t8h20ib5-k98ohdir"><meta name="wpk-ctrid" content="lzdgcpmp"><link rel="manifest" id="manifest-placeholder"><meta name="lzd-itrace-close-auto-monitor" content="selfDefineFSP,webVitals"><meta name="keywords" content=""><meta name="description" content=""><meta name="wh-pid" content=""><meta name="itrace-importing-rate" content="0.1"><title>error</title>
+<link rel="shortcut icon" href="https://laz-img-cdn.alicdn.com/imgextra/i1/O1CN01V8uEDV1jdZ9U2wL90_!!6000000004571-73-tps-64-64.ico"><script>
+try {
+  function getURLParameters(search) {
+    var params = {};
+    search = search.substring(1);
+    var definitions = search.split('&');
+    definitions.forEach(function(val, key) {
+      var parts = val.split('=', 2);
+      params[parts[0]] = parts[1];
+    });
+    return params;
+  }
+  var pathname = window.location.pathname;
+  var search = window.location.search;
+  var params = getURLParameters(search);
+  var wh_pid = params['wh_pid'] || '';
+  if (pathname.includes('-mybiz') || (wh_pid && wh_pid.includes('-mybiz'))) {
+    var shortcutIcons = document.querySelectorAll('link[rel="shortcut icon"], link[rel="icon"]');
+    shortcutIcons.forEach(function(icon) {
+      icon.href = 'https://img.alicdn.com/imgextra/i2/O1CN01PYXBuM20gdTGNZBka_!!6000000006879-73-tps-64-63.ico';
+    });
+  }
+} catch(err) {
+  console.error(err);
+}
+</script><script>
+window.g_config = window.g_config || {};
+window.g_config.language = "en";
+window.g_config.regionID = "NP";
+</script>
+    <style>
+      @font-face {
+        font-family: "NotoSans-Regular";
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Regular.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Regular";
+        font-weight: 400;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Regular.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Regular";
+        font-weight: 500;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Regular";
+        font-weight: 600;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Regular";
+        font-weight: 700;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-SemiBold";
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-SemiBold";
+        font-weight: 500;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Medium.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-SemiBold";
+        font-weight: 600;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-SemiBold";
+        font-weight: 700;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Bold";
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+      @font-face {
+        font-family: "NotoSans-Bold";
+        font-weight: 700;
+        src:url('//g.lazcdn.com/g/lzd/assets/1.2.13/font/EuclidCircularA-Bold.woff2') format('woff2');
+        font-display: fallback;
+      }
+    </style>
+<style>
+  *[style*=NotoSans-Regular i] {
+    font-family: NotoSans-Regular,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Helvetica,Tahoma,Arial,"PingFang SC","Microsoft YaHei",sans-serif !important;
+    font-weight: 400;
+  }
+  *[style*=NotoSans-SemiBold i] {
+    font-family: NotoSans-SemiBold,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Helvetica,Tahoma,Arial,"PingFang SC","Microsoft YaHei",sans-serif !important;
+    font-weight: 500;
+  }
+  *[style*=NotoSans-Bold i] {
+    font-family: NotoSans-Bold,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Helvetica,Tahoma,Arial,"PingFang SC","Microsoft YaHei",sans-serif !important;
+    font-weight: 700;
+  }
+</style>
+<style>
+  *[style*=NotoSans-SemiBold i], *[style*=NotoSans-Bold i] {
+    letter-spacing: -0.5px;
+  }
+</style>
+<style>*{margin:0;padding:0}a{text-decoration:none}button,hr,input{overflow:visible}progress,sub,sup{vertical-align:baseline}[type=checkbox],[type=radio],legend{box-sizing:border-box;padding:0}a,a:hover{text-decoration:none}a,html{-webkit-tap-highlight-color:transparent}body{font-family:NotoSans-Regular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,Helvetica,Tahoma,Arial,PingFang SC,Microsoft YaHei,sans-serif!important;margin:0}details,main{display:block}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0}code,kbd,pre,samp{font-family:NotoSans-Regular;font-size:1em}a{background-color:transparent}abbr[title]{border-bottom:none;text-decoration:underline;-webkit-text-decoration:underline dotted;text-decoration:underline dotted}b,strong{font-weight:bolder}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;margin:0}button,select{text-transform:none}[type=button],[type=reset],[type=submit],button{-webkit-appearance:button}[type=button]::-moz-focus-inner,[type=reset]::-moz-focus-inner,[type=submit]::-moz-focus-inner,button::-moz-focus-inner{border-style:none;padding:0}[type=button]:-moz-focusring,[type=reset]:-moz-focusring,[type=submit]:-moz-focusring,button:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:.35em .75em .625em}legend{color:inherit;display:table;max-width:100%;white-space:normal}textarea{overflow:auto}[type=number]::-webkit-inner-spin-button,[type=number]::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}[type=search]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}[hidden],template{display:none}table{border-collapse:separate;border-spacing:0}caption,td,th{text-align:left;font-weight:400}table,td,th{vertical-align:middle}blockquote:after,blockquote:before,q:after,q:before{content:""}blockquote,q{quotes:"" ""}a img{border:none}html{font-family:NotoSans-Regular,-apple-system,BlinkMacSystemFont,Roboto,Helvetica Neue,Helvetica,Tahoma,Arial,PingFang SC,Microsoft YaHei,sans-serif;font-weight:400;font-size:100%;line-height:1.15}.lzd-font-thin{font-weight:300}.lzd-font-normal{font-weight:400}.lzd-font-bold{font-weight:500}.lzd-font-bolder{font-weight:600}.lzd-font-small{font-size:12px}.lzd-font-normal{font-size:14px}.lzd-font-large{font-size:16px}.lzd-font-larger{font-size:18px}.lzd-theme-color{color:#ff330c}.lzd-text-overflow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lzd-base-mask{position:absolute;top:0;bottom:0;left:0;right:0;width:100%;height:100%;background:rgba(0,0,0,.03)}.lzd-base-center{display:flex;align-items:center;justify-content:center}.lzd-icon-navigation-arrow:hover{background:rgba(0,0,0,.15)!important}.laz-icon-navigation-hover:hover{color:#fe4960!important}.lzd-voucher-arrow:hover{background:rgba(0,0,0,.3)!important}.lzd-two-line-ellipsis{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.lzd-item-hover-mask:hover{opacity:1!important}.product-list .product-row:last-child{margin-bottom:0!important}.elevator-tab-item:hover{background-image:linear-gradient(136deg,#ff933f,#f93782 67%,#f93782)!important}.elevator-tab-item span:hover{color:#fff!important}.lzd-rwb-bottom-bar-placeholder{height:52px}@media only screen and (device-width:375px) and (device-height:812px),screen and (device-width:414px) and (device-height:896px){.lzdrwb-navigation-base{padding-bottom:17px}.lzd-rwb-bottom-bar-placeholder{height:69px}}.rax-view-v2{box-sizing:border-box;display:flex;flex-direction:column;flex-shrink:0;align-content:flex-start;border:0 solid #000;margin:0;padding:0;min-width:0}.circle{display:block;width:46px;height:46px;margin:5px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.circle-loading{width:100%;height:100%;position:absolute;border-radius:50%;transition:-webkit-clip-path .2s;transition:clip-path .2s;transition:clip-path .2s,-webkit-clip-path .2s;background:conic-gradient(#fff,50%,#f06);--mask:radial-gradient(closest-side,transparent 88.5%,#000 0);-webkit-mask-image:var(--mask);mask-image:var(--mask);animation:spin 1s linear infinite}.circle img{display:block;width:100%;height:100%}.lzd-gcp-load-more-wrapper{width:100vw;height:52px}.lzd-gcp-load-more-circle,.lzd-gcp-load-more-wrapper{display:flex;justify-content:center;align-items:center}.lzd-gcp-load-more-circle{background-color:#fff;height:40px;width:40px;border-radius:50%;position:relative}.lzd-gcp-load-more-circle-ext{width:95%;height:95%;position:absolute;background-color:hsla(0,0%,100%,0);border-radius:50%;z-index:1}.lzd-gcp-load-more-circle-loading{width:90%;height:90%;position:absolute;border-radius:50%;transition:-webkit-clip-path .2s;transition:clip-path .2s;transition:clip-path .2s,-webkit-clip-path .2s;background:conic-gradient(#fff,60%,#f06);animation:spin 1s linear infinite;will-change:transform}.lzd-gcp-load-more-wrapper img{width:80%;height:80%;background-color:#fff;border-radius:50%;position:relative}@keyframes spin{0%{transform:rotate(0deg)}to{transform:rotate(1turn)}}.__hide_scrollbar__::-webkit-scrollbar{display:none}.gcp-loading-wrapper{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;justify-content:center;align-items:center;width:51px;height:51px;background-color:#fff;border-radius:100%;z-index:999}.gcp-loading-daraz-icon{width:46px;height:46px}.gcp-loading-daraz-icon .st0{fill:#f57224}.gcp-loading-daraz-icon .st1{fill:url(#lzd-loader-spinner_1_)}.gcp-loading-daraz-icon .st2{-webkit-clip-path:url(#SVGID_2_);clip-path:url(#SVGID_2_)}.gcp-loading-daraz-icon .st3{-webkit-clip-path:url(#SVGID_4_);clip-path:url(#SVGID_4_);fill:#fff}.gcp-loading-daraz-icon .st4{-webkit-clip-path:url(#SVGID_6_);clip-path:url(#SVGID_6_)}.gcp-loading-daraz-icon .st5{-webkit-clip-path:url(#SVGID_8_);clip-path:url(#SVGID_8_);fill:#fff}.gcp-loading-daraz-icon .st6{fill:#fff}.gcp-loading-daraz-icon .loading-circle-daraz_normal{animation:spinner-rotate-daraz 1s ease-in-out infinite;transform-origin:center}.gcp-loading-daraz-icon .loading-circle-daraz,.gcp-loading-daraz-mybiz-icon .loading-circle-daraz-mybiz{animation:spinner-rotate-daraz .6s linear infinite;transform-origin:center center;transform-box:fill-box}@keyframes spinner-rotate-daraz{0%{transform:rotate(0)}to{transform:rotate(1turn)}}.rax-scrollview-vertical{display:flex;flex-direction:column}.rax-scrollview-horizontal{display:flex;flex-direction:row}.rax-scrollview-content-container-horizontal{flex-direction:column;flex-direction:row}.rax-scrollview-content-container-horizontal,.rax-scrollview-webcontainer{align-content:flex-start;border:0 solid #000;box-sizing:border-box;display:flex;flex-shrink:0;margin:0;min-width:0;padding:0}.rax-scrollview-webcontainer{display:block;flex-direction:column}</style><style id="css-container">
+.CommonError_558b6504{align-items:center;background:transparent;display:flex;flex-direction:column;justify-content:center;padding-bottom:4rem;width:100%}.CommonErrorImg_558b6504{margin-bottom:2rem;margin-top:60px;width:300px}.CommonErrorTitle_558b6504{color:#333;font-size:1.5rem;margin:0 auto}.CommonErrorInfo_558b6504,.CommonErrorTitle_558b6504{font-family:Helvetica;line-height:1.5;padding:0 1rem;text-align:center}.CommonErrorInfo_558b6504{color:#666;font-size:1rem;font-weight:400}.CommonErrorBtn_558b6504{align-items:center;border:1px solid #f57224;border-radius:.5rem;color:#f57224;display:flex;justify-content:center;margin:1rem auto 0;max-width:20rem;min-width:10rem;padding:.5rem 2rem}.CommonErrorBtn_558b6504 a,.CommonErrorBtn_558b6504 a:active,.CommonErrorBtn_558b6504 a:hover,.CommonErrorBtn_558b6504 a:visited{border:none;box-shadow:none;color:#f57224;outline:0;-webkit-outline-style:none;-moz-outline-style:none}
+.rax-text-v2{box-sizing:border-box;display:block;font-size:4.26667vw;white-space:pre-wrap}.rax-text-v2--overflow-hidden{overflow:hidden}.rax-text-v2--singleline{white-space:nowrap}.rax-text-v2--multiline{display:-webkit-box;-webkit-box-orient:vertical}
+.rax-view-v2{box-sizing:border-box;display:flex;flex-direction:column;flex-shrink:0;align-content:flex-start;border:0 solid #000;margin:0;padding:0;min-width:0}</style><script>window.gcpMarks.styleLoaded = Date.now();</script></head><body class="gcp-daraz-page">
+<script>
+try {
+  var isPrehot = window.location.href.indexOf('lzd_open_type=pre_hot') >= 0;
+  if (!isPrehot) {
+    function getURLParameters(search) {
+      var params = {};
+      search = search.substring(1); // remove the ?
+      var definitions = search.split('&');
+      definitions.forEach(function(val, key) {
+        var parts = val.split('=', 2);
+        params[parts[0]] = parts[1];
+      });
+      return params;
+    }
+    var pathname = window.location.pathname;
+    var search = window.location.search;
+    var params = getURLParameters(search);
+    var wh_pid = params['wh_pid'] || '';
+    if (pathname.includes('-mybiz') || (wh_pid && wh_pid.includes('-mybiz'))) {
+      var body = document.querySelector('body');
+      var bodyClass = body.className || '';
+      body.className = bodyClass.replace('gcp-daraz-page', 'gcp-daraz-mybiz-page');
+    }
+  }
+} catch (e) {
+  console.error(e);
+}
+</script><script>
+try {
+  var hidePCNavbar = window.location.search.indexOf('?lzd_pc_navbar_hidden=true') >= 0 || window.location.search.indexOf('&lzd_pc_navbar_hidden=true') >= 0;
+  if(hidePCNavbar) {
+      var autoShowStyleNode = document.createElement('style');
+      autoShowStyleNode.innerHTML = "#J_LzdSiteNav{ display: none } .desktop-footer{ display: none } #New_LzdSiteNav{ display: none } .new-desktop-footer{ display: none }";
+      document.head.appendChild(autoShowStyleNode);
+  }
+} catch (e) {
+  console.warn('[hide-pc-title-error]', e.message);
+}
+</script>
+	<script>
+    window.g_config = window.g_config || {};
+    window.g_config.wh_project = "daraz";
+    window.g_config.pageType = "default";
+    window.g_config.channel = "default";
+    window.g_config.language = "en";
+    window.g_config.regionID = "NP";
+    window.g_config.channelEnv = "product";
+    window.g_config.showPcSearchboxHotWords = false;
+    window.g_config.newPcHeadFoot = true;
+  </script><link rel="stylesheet" type="text/css" href="//g.lazcdn.com/g/psolution/lzd-head-foot/1.4.5/css/615.css"/><link rel="stylesheet" type="text/css" href="//g.lazcdn.com/g/psolution/lzd-head-foot/1.4.5/css/p_index-index.css"/>
+    <script>
+      console.log('[header debug data]:', 'header start');
+    </script>
+    <script>
+    (function() {
+      try {
+        if (window.aplusPageIdSetComplete || /AliApp/i.test(navigator.userAgent)) {
+          return;
+        }
+        var get_cookie = function (sName) {
+          var sRE = '(?:; )?' + sName + '=([^;]*);?';
+          var oRE = new RegExp(sRE);
+          if (oRE.test(document.cookie)) {
+          var str = decodeURIComponent(RegExp['$1']) || '';
+          if (str.trim().length > 0) {
+            return str;
+          } else {
+            return '-';
+          }
+          } else {
+            return '-';
+          }
+        };
+        var getRand = function () {
+          var page_id = get_cookie('cna') || '001';
+          page_id = page_id.toLowerCase().replace(/[^a-zd]/g, '');
+          page_id = page_id.substring(0, 16);
+          var d = (new Date()).getTime();
+          var randend = [
+            page_id,
+            d.toString(16)
+          ].join('');
+          for (var i = 1; i < 10; i++) {
+            var _r = parseInt(Math.round(Math.random() * 10000000000), 10).toString(16);
+            randend += _r;
+          }
+          randend = randend.substr(0, 42);
+          return randend;
+        };
+        var pageid = getRand();
+        var aq = (window.aplus_queue || (window.aplus_queue = []));
+        aq.push({
+          'action':'aplus.appendMetaInfo',
+          'arguments':['aplus-cpvdata', {"pageid":pageid}]
+        });
+        aq.push({
+          'action':'aplus.appendMetaInfo',
+          'arguments':['aplus-exdata',{"st_page_id":pageid}]
+        });
+        // 兼容老版本aplus
+        var gq = (window.goldlog_queue || (window.goldlog_queue = []));
+        gq.push({
+          'action':'goldlog.appendMetaInfo',
+          'arguments':['aplus-cpvdata', {"pageid":pageid}]
+        });
+        gq.push({
+          'action':'goldlog.appendMetaInfo',
+          'arguments':['aplus-exdata',{"st_page_id":pageid}]
+        });
+        window.aplusPageIdSetComplete = true;
+      } catch(err) {
+        console.error(err);
+      }
+    })();
+    </script>
+	<div id="New_LzdSiteNav" class="site-nav J_NavScroll"><div id="topActionHeaderWrapper" class="lzd-header" data-spm="header" data-tag="links"><div id="topActionHeader" class="lzd-header-content-wrap J_NavScroll"><div class="lzd-header-content daraz-pc-theme-style"><div class="lzd-links-bar daraz-pc-theme-style" id="topActionLinks"><div class="links-list header-content NP en">
+        <div class="top-links-item white" id="topActionDownload" data-spm-click="gostr=/lzdpub.header.tbar;locaid=app_download">
+          <span>Save More on App</span>
+          <div class="lzd-download-popup top-popup-wrap" id="lzdDownloadPopup">
+            <div class="top-popup-content lzd-download-content">
+              <div class="get-the-app-scope">
+                <div class="get-the-app">
+                  <div class="get-the-app-title">Download the App</div>
+                  <div class="get-the-app-promotion">
+                      <div class="get-the-app-lazada-qr-wrap">
+                        <img class="get-the-app-lazada-qr" src="https://gw.alicdn.com/imgextra/i2/O1CN01da6D0K1Khogk708ZP_!!6000000001196-0-tps-150-150.jpg" alt="">
+                      </div>
+                    <div class="promotion-text" >
+                      <a href="https://www.daraz.com.np/mobile-apps/">
+                        <div class="get-the-app-download-text">
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="app-stores">
+                    <a href="https://apps.apple.com/us/app/daraz-online-shopping-app/id978058048" class="store-link">
+                      <i class="app-apple"></i>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=REDACTED" class="store-link">
+                      <i class="app-google"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <div class="top-links-item" id="topActionSell">
+        <a class="white" href="https://sellercenter.daraz.com.np/v2/seller/login?regist=true"  data-spm-click="gostr=/lzdpub.header.tbar;locaid=sell_on">Become a Seller</a>
+      </div>
+        <div class="top-links-item white" id="topActionCustomCare"  data-spm-click="gostr=/lzdpub.header.tbar;locaid=customer_care">
+          <span>Help &amp; Support</span>
+          <div class="lzd-customcare-popup top-popup-wrap">
+            <div class="top-popup-content l-customcare-content">
+              <ul class="care-list">
+                  <li class="care-item">
+                        <a href="https://buyer-helpcenter.daraz.com.np/s/page" class="care-item-anchor">
+                          <span class="care-icon help-center"></span>
+                          Help Center
+                        </a>
+                  </li>
+                  <li class="care-item">
+                        <a href="https://ai.alimebot.daraz.com.np/intl/index.htm?from=RZ5M5iHeMy&amp;_lang=en-NP" class="care-item-anchor">
+                          <span class="care-icon chatbot"></span>
+                          Contact Customer Care
+                        </a>
+                  </li>
+                  <li class="care-item">
+                        <a href="https://helpcenter.daraz.com.np/page/knowledge?pageId=13&amp;category=1000001270&amp;language=en" class="care-item-anchor">
+                          <span class="care-icon shipping-delivery"></span>
+                          Shipping &amp; Delivery
+                        </a>
+                  </li>
+                  <li class="care-item">
+                        <a href="https://helpcenter.daraz.com.np/page/knowledge?pageId=13&amp;category=1000001266" class="care-item-anchor">
+                          <span class="care-icon order-payment"></span>
+                          Payment
+                        </a>
+                  </li>
+                  <li class="care-item">
+                        <a href="https://helpcenter.daraz.com.np/page/knowledge?pageId=13&amp;category=1000001261&amp;language=en" class="care-item-anchor">
+                          <span class="care-icon returns-refunds"></span>
+                          Order
+                        </a>
+                  </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+		<div class="top-links-item  white" id="anonLogin">
+			<a class="white"  href="https://member.daraz.com.np/user/login" data-spm-click="gostr=/lzdpub.header.tbar;locaid=login">Login</a>
+		</div>
+  <div class="top-links-item  white" id="anonSignup">
+    <a class="white" href="https://member.daraz.com.np/user/register" data-spm-click="gostr=/lzdpub.header.tbar;locaid=signup">Sign Up</a>
+  </div>
+    <div class="top-links-item top-links-item-hidden" id="topActionUserAccont"  data-spm-click="gostr=/lzdpub.header.tbar;locaid=account">
+      <span id="myAccountTrigger" class="white top-links-item-text-limit"></span>
+      <div class="lzd-account-popup top-popup-wrap" id="lzdMyAccountPop">
+        <div class="top-popup-content lzd-account-content">
+          <ul class="account-list">
+              <li class="account-item">
+                  <a href="//member.daraz.com.np/user/profile#/" class="account-item-anchor" id="account-popup-manage-account">
+                    <span class="account-icon test manage-account"></span>Manage My Account
+                  </a>
+              </li>
+              <li class="account-item">
+                  <a href="//my.daraz.com.np/customer/order/index/" class="account-item-anchor">
+                    <span class="account-icon test my-orders"></span>My Orders
+                  </a>
+              </li>
+              <li class="account-item">
+                  <a href="//my.daraz.com.np/wishlist/index" class="account-item-anchor">
+                    <span class="account-icon test wishlist"></span>My Wishlist &amp; Followed Stores
+                  </a>
+              </li>
+              <li class="account-item">
+                  <a href="https://my.daraz.com.np/customer/myReview/my-reviews" class="account-item-anchor">
+                    <span class="account-icon test my-reviews"></span>My Reviews
+                  </a>
+              </li>
+              <li class="account-item">
+                  <a href="//my.daraz.com.np/customer/returns/index?requestType=return" class="account-item-anchor">
+                    <span class="account-icon test returns"></span>My Returns &amp; Cancellations
+                  </a>
+              </li>
+              <li class="account-item">
+                  <a href="//member.daraz.com.np/user/logout" class="account-item-anchor" id="account-popup-logout">
+                    <span class="account-icon test logout"></span>Log out
+                  </a>
+              </li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    <div class="top-links-item white" id="topActionSwitchLang" data-spm-click="gostr=/lzdpub.header.tbar;locaid=change_language">
+      <span>भाषा परिवर्तन</span>
+      <div class="lzd-switch-popup top-popup-wrap" id="lzdSwitchPop">
+        <div class="top-popup-content lzd-switch-content">
+            <div class="lzd-switch-item currentSelected" data-lang="en">
+              <span class="lzd-switch-icon-daraz lzd-switch-icon lzd-switch-icon-en"></span>
+              EN / English
+              <div class="lzd-switch-checked"></div>
+            </div>
+            <div class="lzd-switch-item " data-lang="ne">
+              <span class="lzd-switch-icon-daraz lzd-switch-icon lzd-switch-icon-ne"></span>
+              NE / Nepali
+            </div>
+        </div>
+      </div>
+    </div>
+	</div></div><div class="lzd-logo-bar default"><div class="logo-bar-content header-content">
+    <div class="lzd-logo-content"><a href="https://www.daraz.com.np/" data-spm="dhome"><img src="https://lzd-img-global.slatic.net/us/domino/REDACTED.png" alt="Online Shopping Daraz Logo" /></a></div>
+  <div class="lzd-nav-search"  data-spm="search">
+    <div id="button" data-spm-click="gostr=/lzdpub.header.search;locaid=d_go"></div>
+  </div>
+  <div class="lzd-nav-cart">
+    <a href="https://cart.daraz.com.np/cart" data-spm="dcart">
+        <span class="cart-icon-daraz">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M4.51345 5H1.33325V3H6.15306L7.21972 8.33333H30.5315L27.5012 25H8.51345L4.51345 5ZM7.61972 10.3333L10.1531 23H25.832L28.135 10.3333H7.61972Z" fill="white"/>
+          <path d="M11.9999 28C11.9999 28.7364 11.403 29.3333 10.6666 29.3333C9.93021 29.3333 9.33325 28.7364 9.33325 28C9.33325 27.2636 9.93021 26.6667 10.6666 26.6667C11.403 26.6667 11.9999 27.2636 11.9999 28Z" fill="white"/>
+          <path d="M25.3333 29.3333C26.0696 29.3333 26.6666 28.7364 26.6666 28C26.6666 27.2636 26.0696 26.6667 25.3333 26.6667C24.5969 26.6667 23.9999 27.2636 23.9999 28C23.9999 28.7364 24.5969 29.3333 25.3333 29.3333Z" fill="white"/>
+          </svg>
+        </span>
+      <span class="cart-num daraz-pc-theme-style" id="topActionCartNumber"></span>
+    </a>
+  </div>
+  <div class="lzd-header-banner" id="topActionLiveUpBanner">
+  </div></div></div></div><div class="lzd-site-nav-menu lzd-site-nav-menu-active" data-config="{}"><div class="lzd-site-menu-nav-container"><div class="lzd-site-menu-nav-category">
+	<div class="lzd-site-menu-nav-category-label">
+			<span class="lzd-site-menu-nav-category-text">Categories</span>
+	</div>
+	</div>
+  <nav class="lzd-menu-labels" data-spm="menu">
+  </nav></div></div></div></div></div><script src="//g.lazcdn.com/g/mtb/lib-mtop/2.7.3/mtop.js"></script>
+	<script src="https://g.lazcdn.com/g/lzd/assets/1.2.13/??react/16.8.0/react.production.min.js,react-dom/16.8.0/react-dom.production.min.js"></script><script src="//g.lazcdn.com/g/lzd/??polyfill/0.0.1/index.js"></script><script src="//g.lazcdn.com/g/lzd/assets/0.0.5/next/0.19.21/next.min.js"></script>
+	<script>
+		console.log('[header debug data]:', 'header end');
+	</script>
+      <section id="content">
+<div class="mui-zebra-page"><div style="position:static;top:0;right:0;left:0;bottom:0;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column;background-color:transparent" spm-id="a2a0e.tm80330805" append="tree"><div id="recyclerview" style="position:relative;flex:1;-webkit-overflow-scrolling:touch;overflow-x:hidden;overflow-y:scroll" scrollEventThrottle="50" class="rax-scrollview rax-scrollview-vertical rax-scrollview"><div class="rax-scrollview-webcontainer"><div id="2118341140" data-spm="2118341140" data-uuid="2118341140" mod-name="lzdrwb-error-notice" data-version="0.0.6" data-tracker="2118341140" trackinfo="lzdrwb-error-notice.2118341140.0" data-module="lzdrwb-error-notice.2118341140.0" mod-spm="a2a0e.tm80330805.2118341140" data-spm-anchor-id="a2a0e.tm80330805.2118341140.0.0" class="mui-zebra-module aplus-common-module-data-tracker" style="box-sizing:border-box;display:flex;flex-direction:column;align-content:flex-start;flex-shrink:0;border:0px solid black"><div><div class="REDACTED"><img class="REDACTED" src="https://gw.alicdn.com/imgextra/i3/O1CN012f276t1zJuDINv48i_!!6000000006694-2-tps-600-600.png" alt="error png"/><div class="REDACTED" data-spm-anchor-id="REDACTED">We’re Sorry, an error has occurred</div><div class="REDACTED">We seem to have lost this page but we don’t want to lose you.</div><div class="REDACTED"><a class="J_BackToHP" href="/">BACK TO HOMEPAGE</a></div></div></div></div><div id="3779732970" data-spm="3779732970" data-uuid="3779732970" mod-name="lzdrwb-just-for-you" data-version="2.3.1" data-tracker="3779732970" trackinfo="lzdrwb-just-for-you.3779732970.1" data-module="lzdrwb-just-for-you.3779732970.1" mod-spm="a2a0e.tm80330805.3779732970" data-spm-anchor-id="a2a0e.tm80330805.3779732970.0.0" class="mui-zebra-module aplus-common-module-data-tracker" style="box-sizing:border-box;display:flex;flex-direction:column;align-content:flex-start;flex-shrink:0;border:0px solid black"><div class="rax-view lzdrwb-just-for-you" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:auto;margin-bottom:0vw;margin-left:auto;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;width:1188px"><div class="rax-view lzd-jfy-container" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw"><div class="rax-view row" style="box-sizing:border-box;display:flex;position:relative;flex-direction:row;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:12px;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw"><a href="//www.daraz.com.np/products/REDACTED.html?search=campaign&amp;clickTrackInfo=REDACTED" data-tracker="lzdrwb-just-for-you" trackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22175784806%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.6131762676030557%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%220%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.6132%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" clicktrackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22175784806%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.6131762676030557%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%220%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.6132%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" data-item-id="175784806" data-seller-id="900216848020" class="itemWrapper aplus-common-data-tracker" style="width:228px;margin-right:12px;text-decoration:none;background-color:rgb(255,255,255);border-radius:4px;display:flex;flex-direction:column"><div class="rax-view lzd-item" style="box-sizing:border-box;display:inline-block;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;background-color:rgb(255,255,255);border-radius:4px;width:228px;height:228px;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"><span class="rax-text " style="box-sizing:border-box;display:flex;font-size:14px;white-space:pre-wrap;position:absolute;top:0vw;right:0vw;width:45px;height:22px;line-height:22px;align-items:center;justify-content:center;text-align:center;background-size:100% 100%;background-image:url(//lzd-img-global.slatic.net/g/tps/tfs/REDACTED.png);background-repeat:no-repeat;color:rgb(255,255,255);font-family:NotoSans-SemiBold;font-weight:bold">-35%</span><img data-once="true" src="https://img.drz.lazcdn.com/static/np/p/REDACTED.jpg_460x460q80.jpg" style="width:100%;height:100%;border-radius:4px;object-fit:contain;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw;resize-mode:contain"/><a class="lzd-item-hover-mask" style="position:absolute;top:0vw;left:0vw;right:0vw;bottom:0vw;width:100%;height:100%;background:rgba(0, 0, 0, 0.15);border-radius:4px;opacity:0;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"></a></div><div class="rax-view descWrapper" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:6px;padding-bottom:12px;padding-left:6px;min-width:0vw;flex:1;border-bottom-left-radius:4px;border-bottom-right-radius:4px;background-size:cover"><span class="rax-text-v2 product-jfy-item-title rax-text-v2--overflow-hidden rax-text-v2--multiline" style="font-family:NotoSans-Regular;font-size:14px;color:rgb(51,51,51);letter-spacing:0vw;line-height:20px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:40px;word-break:break-all;margin-top:6px;line-clamp:2">QC 3.0 Dual USB Car Charger C-Igarette Lighter Socket 12V Charger</span><div class="rax-view lzd-price" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:6px;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;align-items:flex-start"><span style="font-size:16px;color:rgb(254,73,96);line-height:24px;font-family:NotoSans-Bold;font-weight:bold;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rs.<!-- -->22,695</span><span style="font-family:NotoSans-Regular;font-size:12px;line-height:14px;color:rgb(153,153,153);max-width:100%;text-decoration:line-through;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rs.<!-- -->35,177</span></div></div></a><a href="//www.daraz.com.np/products/REDACTED.html?search=campaign&amp;clickTrackInfo=REDACTED" data-tracker="lzdrwb-just-for-you" trackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22100362423%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.3627329105150543%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%221%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.3627%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" clicktrackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22100362423%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.3627329105150543%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%221%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.3627%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" data-item-id="100362423" data-seller-id="1002199" class="itemWrapper aplus-common-data-tracker" style="width:228px;margin-right:12px;text-decoration:none;background-color:rgb(255,255,255);border-radius:4px;display:flex;flex-direction:column"><div class="rax-view lzd-item" style="box-sizing:border-box;display:inline-block;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;background-color:rgb(255,255,255);border-radius:4px;width:228px;height:228px;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"><img data-once="true" src="https://img.drz.lazcdn.com/static/np/p/REDACTED.jpg_460x460q80.jpg" style="width:100%;height:100%;border-radius:4px;object-fit:contain;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw;resize-mode:contain"/><a class="lzd-item-hover-mask" style="position:absolute;top:0vw;left:0vw;right:0vw;bottom:0vw;width:100%;height:100%;background:rgba(0, 0, 0, 0.15);border-radius:4px;opacity:0;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"></a></div><div class="rax-view descWrapper" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:6px;padding-bottom:12px;padding-left:6px;min-width:0vw;flex:1;border-bottom-left-radius:4px;border-bottom-right-radius:4px;background-size:cover"><span class="rax-text-v2 product-jfy-item-title rax-text-v2--overflow-hidden rax-text-v2--multiline" style="font-family:NotoSans-Regular;font-size:14px;color:rgb(51,51,51);letter-spacing:0vw;line-height:20px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:40px;word-break:break-all;margin-top:6px;line-clamp:2">Jack Daniel&#x27;s Fire Tennessee Whisky - 750 ml -By Cheers Online</span><div class="rax-view lzd-price" style="box-sizing:border-box;display:flex;position:relative;flex-direction:row;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:6px;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;align-items:center;justify-content:flex-start"><span style="font-size:16px;color:rgb(254,73,96);line-height:24px;font-family:NotoSans-Bold;font-weight:bold;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rs.<!-- -->6,690</span></div></div></a><a href="//www.daraz.com.np/products/REDACTED.html?search=campaign&amp;clickTrackInfo=REDACTED" data-tracker="lzdrwb-just-for-you" trackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22128932589%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.222607431854044%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%222%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.2226%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" clicktrackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22128932589%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.222607431854044%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%222%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.2226%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" data-item-id="128932589" data-seller-id="900155733377" class="itemWrapper aplus-common-data-tracker" style="width:228px;margin-right:12px;text-decoration:none;background-color:rgb(255,255,255);border-radius:4px;display:flex;flex-direction:column"><div class="rax-view lzd-item" style="box-sizing:border-box;display:inline-block;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;background-color:rgb(255,255,255);border-radius:4px;width:228px;height:228px;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"><span class="rax-text " style="box-sizing:border-box;display:flex;font-size:14px;white-space:pre-wrap;position:absolute;top:0vw;right:0vw;width:45px;height:22px;line-height:22px;align-items:center;justify-content:center;text-align:center;background-size:100% 100%;background-image:url(//lzd-img-global.slatic.net/g/tps/tfs/REDACTED.png);background-repeat:no-repeat;color:rgb(255,255,255);font-family:NotoSans-SemiBold;font-weight:bold">-48%</span><img data-once="true" src="https://img.drz.lazcdn.com/static/np/p/REDACTED.jpg_460x460q80.jpg" style="width:100%;height:100%;border-radius:4px;object-fit:contain;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw;resize-mode:contain"/><a class="lzd-item-hover-mask" style="position:absolute;top:0vw;left:0vw;right:0vw;bottom:0vw;width:100%;height:100%;background:rgba(0, 0, 0, 0.15);border-radius:4px;opacity:0;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"></a></div><div class="rax-view descWrapper" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:6px;padding-bottom:12px;padding-left:6px;min-width:0vw;flex:1;border-bottom-left-radius:4px;border-bottom-right-radius:4px;background-size:cover"><div class="rax-view lzd-base-badge" style="box-sizing:border-box;display:flex;position:relative;flex-direction:row;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:6px;margin-right:4px;margin-bottom:6px;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;align-items:center"><img data-once="true" src="https://img.lazcdn.com/us/lazgcp/REDACTED.png_x30q80.png" style="height:18px;margin-right:6px;resize-mode:contain;object-fit:contain"/></div><span class="rax-text-v2 product-jfy-item-title rax-text-v2--overflow-hidden rax-text-v2--multiline" style="font-family:NotoSans-Regular;font-size:14px;color:rgb(51,51,51);letter-spacing:0vw;line-height:20px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:40px;word-break:break-all;margin-top:0vw;line-clamp:2">Oil Dispenser Transparent Plastic Oil Bottle Clear 1 Litre</span><div class="rax-view lzd-price" style="box-sizing:border-box;display:flex;position:relative;flex-direction:row;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:6px;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;align-items:center;justify-content:flex-start"><span style="font-size:16px;color:rgb(254,73,96);line-height:24px;font-family:NotoSans-Bold;font-weight:bold;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rs.<!-- -->259</span><span style="font-family:NotoSans-Regular;font-size:12px;line-height:14px;color:rgb(153,153,153);max-width:50%;text-decoration:line-through;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:8px">Rs.<!-- -->500</span></div></div></a><a href="//www.daraz.com.np/products/REDACTED.html?search=campaign&amp;clickTrackInfo=REDACTED" data-tracker="lzdrwb-just-for-you" trackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22129071498%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.19478569411891%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%223%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.1948%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" clicktrackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22129071498%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.19478569411891%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%223%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.1948%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" data-item-id="129071498" data-seller-id="900155427453" class="itemWrapper aplus-common-data-tracker" style="width:228px;margin-right:12px;text-decoration:none;background-color:rgb(255,255,255);border-radius:4px;display:flex;flex-direction:column"><div class="rax-view lzd-item" style="box-sizing:border-box;display:inline-block;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;background-color:rgb(255,255,255);border-radius:4px;width:228px;height:228px;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"><img data-once="true" src="https://img.drz.lazcdn.com/static/np/p/REDACTED.jpg_460x460q80.jpg" style="width:100%;height:100%;border-radius:4px;object-fit:contain;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw;resize-mode:contain"/><a class="lzd-item-hover-mask" style="position:absolute;top:0vw;left:0vw;right:0vw;bottom:0vw;width:100%;height:100%;background:rgba(0, 0, 0, 0.15);border-radius:4px;opacity:0;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"></a></div><div class="rax-view descWrapper" style="box-sizing:border-box;display:flex;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:6px;padding-bottom:12px;padding-left:6px;min-width:0vw;flex:1;border-bottom-left-radius:4px;border-bottom-right-radius:4px;background-size:cover"><span class="rax-text-v2 product-jfy-item-title rax-text-v2--overflow-hidden rax-text-v2--multiline" style="font-family:NotoSans-Regular;font-size:14px;color:rgb(51,51,51);letter-spacing:0vw;line-height:20px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:40px;word-break:break-all;margin-top:6px;line-clamp:2">Oral Histories of Tibetan Women: Whispers from the Roof of the World (Routledge Research in Gender and History) by Lily Xiao Hong Lee</span><div class="rax-view lzd-price" style="box-sizing:border-box;display:flex;position:relative;flex-direction:row;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:6px;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;align-items:center;justify-content:flex-start"><span style="font-size:16px;color:rgb(254,73,96);line-height:24px;font-family:NotoSans-Bold;font-weight:bold;max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Rs.<!-- -->1,360</span></div></div></a><a href="//www.daraz.com.np/products/REDACTED.html?search=campaign&amp;clickTrackInfo=REDACTED" data-tracker="lzdrwb-just-for-you" trackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22482049205%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.1776301800550848%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%224%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.1776%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" clicktrackinfo="%7B%22mc_app_bztag%22%3A%22%22%2C%22rs%22%3A%220%22%2C%22app_bztag%22%3A%22%22%2C%22spma%22%3A%22a2o2r7%22%2C%22moduleUUID%22%3A%223779732970%22%2C%22ifHitHot%22%3A%221%22%2C%22spmb%22%3A%22tm80330805%22%2C%22type%22%3A%22itemFall%22%2C%22pageTypeTop%22%3A%22Home%22%2C%22userid%22%3A%220%22%2C%22platform%22%3A%22pc%22%2C%22itemid%22%3A%22482049205%22%2C%22gmv%22%3A%220.0%22%2C%22bs%22%3A%221.1776301800550848%22%2C%22ctr_score%22%3A%221.0E-6%22%2C%22ts2%22%3A%220.0%22%2C%22ind_id%22%3A%220%22%2C%22ccr_score%22%3A%221.0E-6%22%2C%22pvid%22%3A%REDACTED%22%2C%22pos%22%3A%224%22%2C%22cvr_score%22%3A%221.0E-6%22%2C%22juno_layer_bucket%22%3A%22%22%2C%22scm%22%3A%221007.41208.490003%22%2C%22bztag%22%3A%22%22%2C%22pageTypeOne%22%3A%22Home%22%2C%22mc_is_bs%22%3A%220%22%2C%22linkInfo%22%3A%22null%22%2C%22enable_smui_template%22%3A%22%22%2C%22utdid%22%3A%22-1%22%2C%22ms%22%3A%221.1776%22%2C%22mt%22%3A%22HOT%22%2C%22i14d%22%3A%220.0%22%2C%22is%22%3A%22null%22%2C%22tr_id%22%3A%220%22%2C%22traffic_source%22%3A%22paid%22%2C%22venture%22%3A%22NP%22%2C%22i30d%22%3A%220.0%22%2C%22smui_template%22%3A%22-1%22%2C%22domain%22%3A%22bumblebee%22%2C%22i7d%22%3A%220.0%22%2C%22pg%22%3A%2280330805%22%2C%22ids%22%3A%22null%22%2C%22rank1_score%22%3A%229.REDACTED-7%22%2C%22mc_bztag%22%3A%22%22%2C%22i3d%22%3A%220.0%22%2C%22config%22%3A%2226817034%22%2C%22i1d%22%3A%220.0%22%2C%22enable_smui%22%3A%22false%22%7D" data-item-id="482049205" data-seller-id="900198784013" class="itemWrapper aplus-common-data-tracker" style="width:228px;margin-right:12px;text-decoration:none;background-color:rgb(255,255,255);border-radius:4px;display:flex;flex-direction:column"><div class="rax-view lzd-item" style="box-sizing:border-box;display:inline-block;position:relative;flex-direction:column;flex-shrink:0;align-content:flex-start;border-width:0vw;border-style:solid;border-color:black;margin-top:0vw;margin-right:0vw;margin-bottom:0vw;margin-left:0vw;padding-top:0vw;padding-right:0vw;padding-bottom:0vw;padding-left:0vw;min-width:0vw;background-color:rgb(255,255,255);border-radius:4px;width:228px;height:228px;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw"><img data-once="true" src="https://img.drz.lazcdn.com/static/np/p/REDACTED.jpg_460x460q80.jpg" style="width:100%;height:100%;border-radius:4px;object-fit:contain;border-bottom-left-radius:0vw;border-bottom-right-radius:0vw;resize-mode:contain"/>
+<!-- gotblocked: trimmed 95574 characters -->
+.member.user.biz.verifyPhoneCode","mtop.lazada.member.user.biz.verifyEmailCode","mtop.lazada.member.user.biz.validatedevice","mtop.lazada.member.user.biz.changeQuickLoginStatus","mtop.lazada.member.user.biz.bindSocialAccount","mtop.lazada.member.user.biz.unbindSocialAccountByToken","mtop.lazada.member.user.biz.unbindSocialAccount","mtop.lazada.member.user.biz.resetPassword","mtop.lazada.member.user.kyc.checkOcrResult","mtop.lazada.member.user.verificationToken","mtop.lazada.member.user.sendConfirmationMessage","mtop.lazada.member.user.loginByToken","mtop.lazada.member.biz.verifyuseridentity","/user/api/login","/user/api/register","/user/api/loginByToken","/user/api/getTngAuthURL","/user/api/tngSilentLogin","/user/api/tngAuthLogin","/user/api/verifyPhoneCode","/user/api/danaAuthLogin","/user/api/danaSilentLogin","/user/api/loginByOAuthCode","/user/api/changePassword","/user/api/verifyEmailCode","/user/api/resetPassword","/user/api/applyResetPasswordWithSecurity"],r=document.createElement("script");r.src=e||"//g.lazcdn.com/res-o/lzd_sec/LWSC/index.js",r.crossOrigin="anonymous",document.body.appendChild(r);var i={appendTo:"header",umOptions:{serviceLocation:"lazada"},checkApiPath:function(e){return n.filter((function(t){return e.indexOf(t)>-1})).length>0}};window.location.hostname.indexOf("lazada.")>-1&&(i.uabOptions={location:"lazada"}),r.onload=function(){window.baxiaCommon&&window.baxiaCommon.init(i)}}}},function(e,t,n){"use strict";var r=n(0);t.a=function(){document.addEventListener("click",(function(n){var i=e(n,"a"),o=i&&i.href;o&&0=REDACTED"https://")&&(o=function(e){try{if(e.indexOf("&prePvid=")>=0||e.indexOf("?prePvid=")>=0)return e;var n=Object(r.a)("clickTrackInfo");if(!n)return e;(n=JSON.parse(n)).pvid&&(e=t(e,"prePvid",n.pvid)),n.itemid&&(e=t(e,"preItemid",n.itemid)),n.app_bztag&&(e=t(e,"preBztag",n.app_bztag)),n.juno_layer_bucket&&(e=t(e,"preJbk",n.juno_layer_bucket))}catch(e){console.warn("add pre-click-track-info to url error:"+e)}return e}(o=function(e,n){try{if(e.indexOf("&spm=")>=0||e.indexOf("?spm=")>=0)return e;var r=[];if(n&&window.g_SPM&&window.g_SPM.getParam){var i=window.g_SPM.getParam(n);i&&Object.keys(i).sort().forEach((function(e){r.push(i[e])}))}r.length||window.aplus&&window.aplus.spm_ab&&(r=window.aplus.spm_ab),r&&r.length||window.__SPM_AB&&Object.keys(window.__SPM_AB).sort().forEach((function(e){"x"!==window.__SPM_AB[e]&&r.push(window.__SPM_AB[e])})),r.length&&(r.push("0","0","0","0"),r=r.slice(0,4),e=t(e,"spm",r.join("."),!0))}catch(e){console.warn("add spm to url error:"+e)}return e}(o,i)),i.href=o)}));var e=function(e,t){var n=e.target;do{if((!n.nodeName||n.nodeName.toLowerCase()==t)&&n.href)return n}while(n=n.parentNode)};function t(e,t,n,r){var i=e;return n=encodeURIComponent(n),i=e.indexOf("?")>=0?e.replace("?","?"+t+"="+n+"&"):e.indexOf("#")>=0?e.replace("#","?"+t+"="+n+"#"):e+"?"+t+"="+n,r?i:i.length>2048?e:i}}},function(e,t,n){"use strict";var r=n(1);n(0);t.a=function(e){return e.uprPreload.js.push("//g.lazcdn.com/g/??"+["rax-pkg/rax-children/1.0.0/index.js","rax-pkg/rax-clone-element/1.0.0/index.js","rax-pkg/rax-create-class/1.0.0/index.js","rax-pkg/rax-create-factory/1.0.0/index.js","rax-pkg/rax-create-portal/1.0.0/index.js","rax-pkg/rax-find-dom-node/1.0.0/index.js","rax-pkg/rax-is-valid-element/1.0.0/index.js","rax-pkg/rax-unmount-component-at-node/1.0.0/index.js"].join(",")),e.vconsoleInit=r.a,e}},function(e,t,n){"use strict";var r=!1;t.a=function(){r||(r=!0,function(){var e=-1!=location.href.indexOf("jt_debug=fsp"),t=function(){},n=e?console.log.bind(console.log,"jt_sfsp: "):t,r=["mousedown","touchstart"];if("undefined"!=typeof window&&"undefined"!=typeof performance&&"undefined"!=typeof MutationObserver&&"undefined"!=typeof screen){var i={SCRIPT:1,LINK:1,HEAD:1,MATE:1,TITLE:1,STYLE:1,BR:1,SVG:2,IMG:2,CANVAS:2,VIDEO:2},o=screen,a=o.width,c=o.height,s=document.documentElement,u=s.clientWidth,l=s.clientHeight,d=Math.round(Math.max(.02*Math.min(a,c),12)),f=Math.round(.05*c),m=Math.min(l,c),p=Math.min(u,a),g=[],h=null,v=!1,w=null,b=null,y=null,T=!1,_=0,S={version:"20221212",listeners:[],lazy:function(){h||M()},on:function(e){-1===this.listeners.indexOf(e)&&this.listeners.push(e)},un:function(e){if(e){var t=this.listeners.indexOf(e);this.listeners.splice(t,1)}},forceStop:function(){P({type:"force"})},_fn:function(e){var t;for(var n in this.listeners)(t=this.listeners[n])&&t(e);this.listeners=[]},getFrames:function(){return g},getIgnoreNodes:function(){return w},install:function(){M()},getXPATH:V},E=!1;window._JT_FSP?(S.listeners=window._JT_FSP.listeners,S.forceStop=window._JT_FSP.forceStop,v=!0):(window._JT_FSP=S,E=!0);var x=new MutationObserver((function(e){if(v)return;B(e,(function(e){var t=e.target,n=e.addedNodes,r=t.nodeName;if(1!==i[r]&&!q(w,(function(e){return e&&e.contains&&e.contains(t)}))){if(g.length>0&&"HTML"!==r&&"BODY"!==r){var o=t.getBoundingClientRect(),a=o.top,c=o.left,s=o.bottom,u=o.right;if(s<f||a>m-f||u<f||c>p-f)return}B(n,(function(e){try{if(!e.parentElement)return;var t=e;if(function(e){return 3===e.nodeType&&!/^[\r\n\s]*$/.test(e.wholeText)}(e)&&1=REDACTED&&(t=e.parentElement),1!==t.nodeType&&9!==t.nodeType)return;if(1===i[t.nodeName])return;!q(L,(function(e){return e.contains(t)}))&&L.push(t)}catch(e){}}))}})),L.length>0&&null===C&&(C=setTimeout((function(){I(L),L=[],C=null}),1e3/60))})),C=null,L=[];e&&(S.findViewRectInFirstScreen=z,S.createScreenBox=A,S.findMeaningfulDom=j)}function M(){if(E&&!h&&!v){w=[],y=function(){var n=null,r=null;if(!e)return t;var i=function e(){v||(r=requestAnimationFrame(e),n&&(n.innerHTML=""+Date.now()))},o=function(){if(!r){n=document.createElement("div");var e={position:"fixed",bottom:"6px",right:"6px",color:"#fff",padding:"0 4px",backgroundColor:"rgba(0, 0, 0, 0.6)",zIndex:99999990,textAlign:"center",fontSize:"12px"};for(var t in e)n.style[t]=e[t];document.body.appendChild(n),requestAnimationFrame(i)}};document.body?o():window.addEventListener("DOMContentLoaded",o);return function(e){if(n){var t=Date.now();if(e){cancelAnimationFrame(r);var i=(performance.timeOrigin||performance.timing.navigationStart)+e;t=Math.round(i),n.style.color="#0ff"}n.innerHTML=t+" | "+Math.round(e||performance.now())}}}();var n=document.firstElementChild;if(document.body)document.querySelectorAll("BODY > *").length>0&&(B(document.querySelectorAll("[ignorefspcollection]"),(function(e){w.push(e),T=!0})),I(document.querySelectorAll("BODY IMG")));y(),x.observe(n,{childList:!0,subtree:!0});var i=function(){r.forEach((function(e){return n.addEventListener(e,P,!0)}))};"loading"!==document.readyState?i():document.addEventListener("DOMContentLoaded",i),h=setTimeout((function(){P({type:"timeout"})}),3e4)}}function k(e,t){if(!v){y(),t=t||R();var n=e.top,r=e.left,i=e.bottom,o=e.right,a=Math.abs(i-n),c=Math.abs(o-r);e.lastTime=Math.max(t,e.lastTime),e.v=Math.floor(a*c/(m*p)*1e4)/1e4,b&&clearTimeout(b),b=setTimeout((function(){P({type:"idle"})}),3e3);var s=g.length;if(!(s<4))for(var u=0,l=0,f=0,h={},w=0;w<s;w++){var T=g[w];if(T.g=T.g||w+1,!(T.bottom-T.top<d||T.right-T.left<d)){if(u+=Math.min(T.v,1),T.v>=f&&(f=T.v,l=w),u>4){P({type:"sum_area",p:l});break}for(var _=0;_<w;_++){var S=g[_];if(!(S.bottom-S.top<d||S.right-S.left<d))if(D(T,S,d)){var E=T.g=S.g;h[E]=(h[E]||0)+1,h[E]>=3&&P({type:"tail",p:E-1});break}}}}}}function I(e){try{var t=z(e),r=t.meaningfulList,i=t.box,o=t.cost;if(!i||!i.count)return;g.push(i),_+=o,n("makeFrames cost:"+o+"ms; frames count: "+g.length,i),i.wait=0,i.imgSeq=[],B(r,(function(e){var t=e.nodeName;if("IMG"===t){i.wait+=1;var r=e.complete?1:0,o=e.src;e.addEventListener("load",(function t(){if(v)e.removeEventListener("load",t,!0);else{if(r>0){if(e.src===o)return;n("img change src",o,e.src,R())}++r>2&&i.startTime>1e3||function e(t,n){n&&n.then&&n.catch?n.then((function(){e(t)})).catch((function(){e(t)})):window.requestAnimationFrame?requestAnimationFrame(t):setTimeout(t,0)}((function(){var t=e.getBoundingClientRect(),n=t.top,r=t.left,o=t.bottom,a=t.right,c=t.width,s=t.height;c<d||s<d||o<f||n>m-f||a<f||r>p-f||(i.left=Math.min(r,i.left),i.top=Math.min(n,i.top),i.bottom=Math.max(i.bottom,n+s),i.right=Math.max(i.right,r+c),i.imgSeq.push({node:e,time:R()}),k(i))}),null)}}),!0)}else"VIDEO"===t&&e.poster&&i.bgImg.push(e.poster)})),k(i)}catch(e){}}function O(e,t,r){var i=function(){var e=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||null;if(e)return e;var t=performance.timing;return{loadEventStart:t.loadEventStart-t.navigationStart,domContentLoadedEventStart:t.domContentLoadedEventStart-t.navigationStart}}().loadEventStart;if(!0!==r&&i<=0)!function(e){var t=null,n=0,r=function r(){t&&clearTimeout(t),window.removeEventListener("load",r),0==n++&&e()};t=setTimeout(r,3e4-R()),window.addEventListener("load",r)}((function(){return O(e,t,!0)}));else{var o={},a=-1,c=-1,s=0,u=null;B(performance.getEntries(),(function(e){var t=e.entryType,n=e.name,r=e.startTime,i=e.duration;if("paint"==t)switch(n){case"first-contentful-paint":a=r;break;case"first-paint":c=r}else/\.css$/i.test(n)?s=REDACTED l={},f=0;if(e&&e.length>0&&B(e,(function(e){e=H(e),o[e]&&(n("check img from resourceTiming: ",e,o[e]),l[e]=o[e],f=Math.max(l[e],f))})),i>0){var m=[],p=document.body&&document.body.querySelectorAll("*[style]"),g=function(e,t,r){if((t=H(t))&&!/^data:/i.test(t)){var a=o[t];if(!(a>i)){var c=A(e,r);if(c){var l=c.width,f=c.height;0==c.isCutoff&&l>d&&f>d?s<a&&(s=a,u=e):n("small size img",e)}}}};p&&p.length>0&&B(p,(function(e){var t=/url\(['"]?(.*?)['"]?\)/i.exec(e.style&&e.style.backgroundImage||"");t=t&&t[1],g(e,t,m)})),B(document.images,(function(e){return g(e,e.src,m)}))}t({ssrTime:Math.max(s,a,c),fcp:a,fp:c,ssrLastImg:u,checkResult:l,checkResultMaxValue:f})}}function P(t){if(!v){var i=t.type,o=t.p,a=0,c=R();try{var s=performance.getEntriesByName("first-contentful-paint")[0];if(s&&s.startTime&&(a=s.startTime),-1!=r.indexOf(i)&&(0===a||R()-a<200))return void n("no fcp, ignore mousedown",c)}catch(e){}h&&clearTimeout(h),b&&clearTimeout(b),v=!0,x&&(x.disconnect(),x.takeRecords(),x=null);var u=null,l=[];switch(i){case"tail":case"sum_area":u=L(g.slice(0,o));break;default:var f=L(g),m=f.length;if(m>=2){m--;var p=0;do{if(!D(f[m],f[m-1],d))break;p++}while(--m>0);p>0&&(0===m&&n("Full Screen Reflash x 2."),f=f.slice(0,m||1))}u=f}var E=0,C=null;u.length?B(u,(function(e){e.lastTime>E&&(E=e.lastTime,C=e)})):E=a,O(l,(function(t){try{var o=t.ssrTime,a=t.fcp,c=t.fp,s=t.ssrLastImg,l=t.checkResult,d=t.checkResultMaxValue;d>E&&(E=d);var f=(performance.timeOrigin||performance.timing.navigationStart)+E;n("stopHandleBy "+i+", sfsp: "+E+", checkImg: "+d+", ssrTime: "+o+", fcp: "+a+", fp: "+c+", ssrLastImg: ",s,u,l);var m=C||{},p=m.domSize,h=m.imgSeq,v="";try{h&&h.length>0&&(v=V(h[h.length-1].node))}catch(e){}var b={endType:-1!=r.indexOf(i)?r[0]:i,timestamp:f,cost:E,domSize:p,validFrames:u,ssrTime:o,ssrLastImg:s,bgImgRecord:l,bgImgMaxTime:d,fcp:a,fp:c,haveIgnoreAttr:T,lastImg:v,execCost:_,version:S.version};if(window.dispatchEvent&&window.CustomEvent){var x=new CustomEvent("jstracker.fsp",{detail:b});window.dispatchEvent(x)}try{S._fn(b)}catch(e){}y(E),e||(g.length=0,w&&(w.length=0,w=null))}catch(e){}}),"force"===i)}function L(e){var t=[];if(e.length<=1){var n=((t=e.slice(0))[0]||{}).bgImg;n&&B(n,(function(e){return l.push(e)}))}else B(e,(function(e){var n=e.v,r=e.bgImg;n<.02||(r&&B(r,(function(e){return l.push(e)})),t.push(e))}));return t}}function z(e,t){void 0===t&&(t=[]);var n=R(),r={startTime:n,lastTime:n,left:Number.MAX_SAFE_INTEGER,top:Number.MAX_SAFE_INTEGER,right:0,bottom:0,count:0,searchNodes:0,bgImg:[],domSize:document.all?document.all.length:document.getElementsByTagName("*").length},o=r.meaningfulList=[],a=function(e){r.searchNodes++;var n=A(e,t);return n?(function(e,t){if(e){var n=e.top,i=e.left,a=e.width,c=e.height,s=e.backgroundImage;r.left=Math.min(i,r.left),r.top=Math.min(n,r.top),r.bottom=Math.max(r.bottom,n+c),r.right=Math.max(r.right,i+a),o.push(t),r.count++,s&&r.bgImg.push(s)}}(n,e),!0):n};return B(e,(function(e){(i[e.nodeName]||3)<2||0!==a(e)&&B(j(e,[]),a)})),{meaningfulList:o,cacheObj:t,box:r,cost:R()-n}}function A(e,t){var n=null;if(t||(t=[]),n=F(t,e)){if(n.result)return n.result}else{if(n=N(e),t.push(n),n.ignore)return w.push(e),n.result=0;if(q(w,(function(t){return t&&t.contains&&t.contains(e)})))return n.result=0}var r=n,i=r.backgroundImage,o=void 0===i?null:i,s=r.pBox,u=s.top,l=s.left,g=s.bottom,h=s.right,v=s.width,b=s.height,y=!1,T=!0;if("IMG"!==e.nodeName||!0===e.complete||0!==v&&0!==b){if(v<d||b<d)return n.result=!1;if(g<f||u>c-f||h<f||l>a-f)return n.result=0}else T=!1;for(var _=e.parentElement,S=null,E=document.scrollingElement||document.documentElement;_;){if((S=F(t,_))||((S=N(_)).ignore&&w.push(_),t.push(S)),S.ignore)return n.result=0;var x=S,C=x.scrollTop,L=x.scrollLeft,M=x.scrollHeight,k=x.scrollWidth,I=x.clientHeight,O=x.clientWidth,P=x.overflowX,z=x.overflowY;if(M>I&&(_===E||"visible"!==z)||k>O&&(_===E||"visible"!==P)){u+=C,g+=C,l+=L,h+=L;var A=S.box?S.box:_.getBoundingClientRect();if(S.box=S.box||A,u-A.bottom>4||l-A.right>4||A.top-g>4||A.left-h>4)return n.result=!1}_=_.parentElement,S=null}return y=y||u>=m||l>=p,n.result=(!T||!(g<f||u>m-f||h<f||l>p-f))&&{top:u,left:l,width:v,height:b,isCutoff:y,backgroundImage:o}}function D(e,t,n){void 0===n&&(n=8);var r=Math.sqrt(Math.pow(e.top-t.top,2)+Math.pow(e.left-t.left,2)),i=Math.sqrt(Math.pow(e.bottom-t.bottom,2)+Math.pow(e.right-t.right,2));return r<2*n&&i<2*n}function j(e,t){t=t||[];var n=e.firstChild;if(n)do{switch(n.nodeType){case 1:if(1===(i[n.nodeName]||0))break;if("IMG"===n.nodeName||"VIDEO"===n.nodeName){t.push(n);break}if(0===n.childElementCount){t.push(n);break}j(n,t);break;case 3:/^[\r\n\s]*$/.test(n.wholeText)||t.push(e)}}while(n=n.nextSibling);return t}function F(e,t){for(var n=e.length-1;n>=0;n--){var r=e[n];if(r.key===t)return r}return null}function N(e){var t={key:e,pBox:e.getBoundingClientRect(),scrollTop:e.scrollTop,scrollLeft:e.scrollLeft,scrollHeight:e.scrollHeight,scrollWidth:e.scrollWidth,clientHeight:e.clientHeight,clientWidth:e.clientWidth,isNew:!0};if("BODY"!==e.tagName){if(window.getComputedStyle){var n=window.getComputedStyle(e,null);t.display=n.display,t.position=n.position,t.overflow=n.overflow,t.overflowX=n.overflowX,t.overflowY=n.overflowY,t.transform=n.transform;var r=/url\(['"]?(.*?)['"]?\)/i,i=n.backgroundImage;r.test(i)&&(i=i.replace(r,"$1"),/^data:/i.test(i)||(t.backgroundImage=i)),("fixed"===n.position||g.length>0&&("none"===n.display||"0"===n.opacity||"hidden"===n.visibility))&&(t.ignore=!0)}e.hasAttribute("ignorefspcollection")&&(t.ignore=!0,T=!0)}return t}function R(){return performance.now()}function B(e,t){if(t&&e)for(var n=e.length||0,r=0;r<n;r++)t(e[r],r)}function q(e,t){if(t&&e){for(var n=e.length||0,r=0;r<n;r++)if(t(e[r],r))return!0;return!1}}function H(e){return e?e.replace(/^https?:\/\//i,"//"):e}function V(e){var t=[],n=function(e){return e.className?e.tagName+'[@class="'+e.className+'"]':e.tagName},r=function(e){for(var r=n(e),i=1,o=e;o=o.previousElementSibling;)n(o)===r&&i++;t.push(r+"["+i+"]")},i=e;do{r(i)}while("BODY"!==i.tagName&&(i=i.parentElement));return t.push("/"),t.reverse().join("/")}}(),window.location.href.indexOf("lzd_open_type=pre_hot")>=0||(window._JT_FSP.install(),window._JT_FSP.listeners=[function(e){window.gcpIsDebug&&console.log("[fsp-report-in-solution]",e),window.__FSPV2=e}],window.gcpIsDebug&&console.log("[fsp-registered-in-solution]")))}},function(e,t,n){},function(e,t,n){},,,,,,,,,,,,,,function(e,t,n){e.exports=n(28)},function(e,t,n){},,function(e,t,n){"use strict";n.r(t);var r=n(4),i=n(5),o=n(6),a=n(7),c=n(8),s=n(2),u=n(3),l=n(9),d=(n(26),n(10),n(11),Object(c.a)(window.gcpStartConfig||{})),f=d.platform,m=d.baxiaEnabled,p=d.jsUrls,g=d.business;Object(r.a)(f,g),Object(s.a)(),Object(u.a)(),Object(l.a)(),Object(a.a)(),Object(i.a)(d),window.gcpIsNewPCHeaderFooter||function(e){window.pcFooterConfig=function(){var e;feloader&&(e=feloader,window.g_config=window.g_config||{},window.g_config.seed=window.g_config.seed||{},e.config(window.g_config.seed),e.config("combine",!0))};var t=document.createElement("script"),n=document.getElementsByTagName("body")[0];t.innerHTML="window.pcFooterConfig();",n.appendChild(t),t=document.createElement("script"),n=document.getElementsByTagName("body")[0],t.src=e,n.appendChild(t)}(p.lzdmodLoader),m&&Object(o.a)(p.baxia,!0)}]);</script></body></html>

@@ -11,6 +11,7 @@ from gotblocked import __version__
 from gotblocked.capture import (
     CATEGORIES,
     DEFAULT_USER_AGENT,
+    FETCH_CLIENT,
     KINDS,
     CaptureError,
     Response,
@@ -69,6 +70,14 @@ def _parser() -> argparse.ArgumentParser:
         help="also keep this response header (repeatable); cookies are never kept",
     )
     cap.add_argument("--user-agent", default=DEFAULT_USER_AGENT)
+    cap.add_argument(
+        "--client",
+        help=(
+            "what fetched the page, e.g. 'curl', 'scrapling impersonate chrome', "
+            "'chrome 131 (manual)', 'commercial scraping API' "
+            f"(default when capture fetches: {FETCH_CLIENT!r})"
+        ),
+    )
     cap.add_argument("--timeout", type=float, default=30.0, help="seconds (default: 30)")
     cap.add_argument(
         "--body-file",
@@ -80,6 +89,13 @@ def _parser() -> argparse.ArgumentParser:
     )
     cap.add_argument(
         "--no-trim", action="store_true", help="keep the whole page (default: trim large pages)"
+    )
+    cap.add_argument(
+        "--keep-text",
+        action="append",
+        default=[],
+        metavar="TEXT",
+        help="when trimming, also keep the text around each match of TEXT (repeatable)",
     )
     cap.add_argument("--force", action="store_true", help="overwrite an existing fixture")
     cap.set_defaults(func=_capture)
@@ -97,8 +113,10 @@ def _capture(args: argparse.Namespace) -> int:
             raise CaptureError(f"can't read {body_file}: {err}") from err
         response = Response(url=url, final_url=url, status=args.status, headers=[], body=body)
         user_agent = None
+        client: str | None = args.client
     else:
         user_agent = args.user_agent
+        client = args.client or FETCH_CLIENT
         response = fetch(url, user_agent=args.user_agent, timeout=args.timeout)
 
     fixture = build_fixture(
@@ -108,7 +126,9 @@ def _capture(args: argparse.Namespace) -> int:
         kind=args.kind,
         keep_headers=args.keep_header,
         user_agent=user_agent,
+        client=client,
         trim=not args.no_trim,
+        keep_text=args.keep_text,
     )
     html_path, meta_path = write_fixture(
         fixture,
@@ -127,5 +147,7 @@ def _capture(args: argparse.Namespace) -> int:
         print(f"note     {warning}")
     if args.kind is None and args.category != "healthy":
         print("todo     set [expected] kind in the .meta.toml")
+    if client is None:
+        print("todo     record what fetched the page: re-run with --client, or add client = ...")
     print("review   check the .html for anything personal before committing")
     return 0
