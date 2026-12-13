@@ -2,13 +2,176 @@
 
 **HTTP 200 doesn't mean you got the page.**
 
-`gotblocked` tells you whether a response is the content you asked for, or a bot
-challenge, captcha, soft-404, JavaScript-only shell or login wall dressed up as a
-success. It's a small, pure-Python library with no dependencies.
+Many failures arrive as `200 OK` with a full HTML body that isn't the page you asked
+for. `gotblocked` tells you which one you got.
 
-It detects and reports. It never fetches, retries or bypasses anything.
+| What you get back | Status | What it really is | `kind` |
+|---|---|---|---|
+| Vendor bot check ("Just a moment...") | 200 or 403 | A challenge. Back off, retry later. | `challenge` |
+| "Access Denied" from the edge | 403, 200, even 444 | A refusal. Retrying the same way won't help. | `blocked` |
+| Captcha or slider "punish" page | 200 | Rate-limited by behaviour. Slow down. | `challenge` |
+| "Please enable JavaScript" app shell | 200 | Needs a browser. Retrying won't help. | `js_required` |
+| "Not found" page styled like a real one | 200 | A soft-404. Don't retry. | `soft_404` |
+| Redirect to a login page | 200 | Gated content. | `login_wall` |
+| The real page | 200 | Success. | `ok` |
 
-> Status: early development, not yet released.
+```python
+import httpx
+from gotblocked import inspect_response
+
+v = inspect_response(httpx.get("https://www.npmjs.com/"))
+print(v.kind, v.vendor, v.retryable)  # challenge cloudflare True
+```
+
+**It detects and reports. It never fetches, retries, solves or bypasses anything.**
+It's a pure function with no dependencies: you keep your HTTP client and your retry
+policy, and `gotblocked` tells your crawler when to slow down.
+
+## Install
+
+```
+pip install gotblocked
+```
+
+Python 3.11 or newer. No dependencies.
+
+## Usage
+
+With the raw parts of any response:
+
+```python
+from gotblocked import inspect
+
+v = inspect(status=403, headers={"cf-mitigated": "challenge"}, body=html)
+```
+
+`headers` can be a dict or a list of `(name, value)` pairs, and `body` can be `str`
+or `bytes`. Two optional keyword arguments help with specific cases:
+
+- `url=`: the final URL after redirects, which catches redirects to a login page.
+- `expect="json"`: for API calls. An HTML page where JSON was expected is reported as
+  blocked, and a JSON body is never read as a block page.
+
+Or pass the response object from httpx, requests, aiohttp or Scrapy:
+
+```python
+from gotblocked import inspect_response, inspect_response_async
+
+v = inspect_response(requests.get(url))
+
+async with session.get(url) as resp:  # aiohttp
+    v = await inspect_response_async(resp)  # reads the body for you
+```
+
+### The verdict
+
+| Field | Meaning |
+|---|---|
+| `kind` | `ok`, `challenge`, `blocked`, `rate_limited`, `soft_404`, `js_required`, `login_wall`, `empty`, `gone`, `error` |
+| `ok` | `True` when you got the page |
+| `vendor` | `"cloudflare"`, `"akamai"`, `"datadome"`, `"perimeterx"`, `"aws_waf"`, `"alibaba"`, or `None` |
+| `retryable` | Whether trying again later, more slowly, may succeed |
+| `retry_after` | Seconds to wait, from a `Retry-After` header, or `None` |
+| `evidence` | What matched, e.g. `("rule:cloudflare-challenge",)` or `("status:404",)` |
+| `confidence` | `high` (status code or vendor rule) or `low` (generic heuristic) |
+
+`evidence` is there so you can see why a page was flagged. Report a false positive
+with it.
+
+### Command line
+
+```
+$ gotblocked check https://www.npmjs.com/
+challenge (cloudflare)  [high confidence]
+retry     yes
+evidence  rule:cloudflare-challenge
+```
+
+`check` takes a URL, a saved HTML file (with `--status` and `--header "Name: value"`)
+or `-` for stdin, and `--json` for machine-readable output. It exits with 0 for the
+page, 1 for not the page and 2 for an error.
+
+### Scrapy
+
+```python
+# settings.py
+DOWNLOADER_MIDDLEWARES = {"gotblocked.contrib.scrapy.GotBlockedMiddleware": 585}
+```
+
+Every response gets its verdict in `response.meta["gotblocked"]`, and the stats count
+`gotblocked/kind/<kind>` and `gotblocked/vendor/<vendor>`. Optional settings:
+
+- `GOTBLOCKED_RETRY = True` retries retryable verdicts using Scrapy's own retry budget
+  (`RETRY_TIMES`, `dont_retry`). Pair it with AutoThrottle or a download delay,
+  because Scrapy retries immediately.
+- `GOTBLOCKED_DROP = ["blocked", "gone"]` drops those pages with `IgnoreRequest`.
+- `meta={"gotblocked_expect": "json"}` on a request marks it as an API call.
+
+## How it decides
+
+1. **Vendor rules.** Each rule names a specific challenge or block page. A vendor's
+   page explains a 403 better than the status code does, so rules run first.
+2. **Status code.** 404 and 410 are `gone`. 429, and 503 with `Retry-After`, are
+   `rate_limited`. 408 and 5xx are retryable errors; other 4xx are not.
+3. **Generic heuristics,** always `low` confidence: an empty body, a redirect to a
+   login URL, a page that asks for JavaScript and has almost nothing else to read, and
+   "Access Denied" or "Not Found" titles on a 200.
+
+**Rules match the challenge, never the vendor.** Protection vendors load their
+scripts on every page, healthy ones included. Cloudflare's
+`/cdn-cgi/challenge-platform/` script is on healthy Discord and Medium pages, and
+Alibaba's `baxia` SDK is on every healthy Daraz page. One rule that matched a
+vendor's SDK name flagged 100% of a site's healthy pages as blocked. Its crawler
+then charged a block penalty on every fetch and throttled itself forever. Every rule
+here names the challenge page itself, and CI proves it matches no healthy page in the
+corpus.
+
+When unsure, `gotblocked` says `ok` or gives a `low` confidence verdict. Calling a
+healthy page blocked is worse than missing a block.
+
+It scans the first 64 KB of the body, plus the `<title>`. A call takes about 0.3 ms
+on average, and under 1 ms for 95% of the test pages.
+
+## Supported vendors
+
+| Vendor | Detects | Test pages (blocked / healthy) |
+|---|---|---|
+| Cloudflare | Managed, JS and custom-designed challenges | 5 / 4 |
+| Akamai | "Access Denied" edge pages, WAF failover pages | 7 / 3 |
+| DataDome | Captcha and interstitial pages | 5 / 1 |
+| PerimeterX (HUMAN) | Press-and-hold captcha | 2 / 3 |
+| AWS WAF | JS challenge and captcha | 1 / 3 |
+| Alibaba | Slider-captcha "punish" page | 1 / 3 |
+
+The rules also cover some sites' own block pages: Amazon's captcha, Reddit's
+proof-of-work page, TikTok's WAF challenge, StockX and Canva. Healthy pages from
+Imperva, Flipkart and others guard against false positives.
+
+Coverage grows one captured page at a time. Five vendors done well beats twenty done
+badly.
+
+## Limits
+
+- **Soft-404s on single-page apps can't be seen from one response.** Instagram,
+  Twitch and Pinterest send the same app shell for real and missing pages. Only
+  comparing with a known-missing URL can tell them apart, which is planned.
+- **Content loaded after the page mounts** (an empty product grid that fills in
+  from an API) looks like a normal page.
+- **Blocks can be intermittent and client-specific.** The same URL can be fine for
+  one client and blocked for another, so a verdict describes one response.
+
+## Contributing a block page
+
+Found a block page `gotblocked` misses, or a healthy page it flags? Capture it:
+
+```
+gotblocked capture <url> --vendor cloudflare --category challenge --kind challenge
+```
+
+This saves a scrubbed copy of the page and its metadata to `tests/corpus/`. For a page
+your crawler or browser saved, add `--body-file page.html --status 403 --client "..."`.
+Review the page for anything personal, then open a pull request. See
+[CONTRIBUTING.md](https://github.com/Amit-KC/gotblocked/blob/main/CONTRIBUTING.md).
 
 ## License
 

@@ -1,0 +1,57 @@
+name: Block page missed or healthy page flagged
+description: gotblocked gave the wrong verdict for a page.
+labels: ["corpus"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A captured page is the most useful thing you can send: it becomes a test.
+        See CONTRIBUTING.md for `gotblocked capture`. **Remove anything personal** (your IP,
+        city, account details) before attaching a page.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What went wrong
+      options:
+        - A block or challenge page was reported as ok
+        - A healthy page was reported as blocked or challenged
+        - The vendor or kind is wrong
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: URL
+      description: The page you requested. Remove personal tokens from the query string.
+    validations:
+      required: true
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Verdict
+      description: Output of `gotblocked check --json` on the saved page, or the Verdict you got.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected verdict
+      placeholder: "challenge, vendor datadome"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      description: What fetched the page. The same URL can be blocked for one client and fine for another.
+      placeholder: "httpx 0.28 / scrapy 2.20 / chrome via playwright"
+  - type: textarea
+    id: page
+    attributes:
+      label: Captured page
+      description: |
+        Attach the .html and .meta.toml from `gotblocked capture`, or the saved HTML,
+        status and response headers.
+    validations:
+      required: true
