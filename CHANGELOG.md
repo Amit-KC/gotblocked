@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.1
+
+- New rule: Amazon's 503 "automated access" notice is `rate_limited` (it was a
+  generic `error`). It requires status 503, since Amazon's 404 pages carry the same
+  contact address.
+- Corpus: a real Akamai "Access Denied" from a large e-commerce site, the Amazon 503
+  notice, and a full copy of the Alibaba punish page (the old one was cut short by a
+  trimming bug in `capture`, fixed before 0.1.0).
+- README no longer names the sites behind its examples.
+
 ## 0.1.0
 
 First release.

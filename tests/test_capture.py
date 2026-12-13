@@ -113,7 +113,7 @@ def test_scrub_reports_counts() -> None:
     [
         ("www.amazon.in", "amazon"),
         ("amazon.com", "amazon"),
-        ("www.daraz.com.np", "daraz"),
+        ("www.shop.com.np", "shop"),
         ("shop.example.co.uk", "example"),
         ("www.co.com", "co"),
         ("localhost", None),

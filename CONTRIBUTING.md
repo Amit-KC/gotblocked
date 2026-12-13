@@ -98,7 +98,7 @@ any = [
 Three principles:
 
 1. **Match the challenge, not the vendor.** Vendor scripts, cookies and headers
-   (`cf-ray`, `_pxAppId`, `baxia`) are on healthy pages too. A rule must name
+   (`cf-ray`, `_pxAppId`, security SDK names) are on healthy pages too. A rule must name
    something only the challenge or block page has: its title, its captcha element, a
    header the vendor sends only when it blocks.
 2. **Precision over recall.** Calling a healthy page blocked is worse than missing a

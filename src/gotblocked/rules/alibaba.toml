@@ -1,5 +1,5 @@
-# Alibaba (alibaba.com, Daraz, ...). The baxia security SDK is on 100% of healthy
-# Daraz pages: a rule matching "baxia" once flagged every page as blocked. Only the
+# Alibaba's anti-bot platform, used by alibaba.com and other sites. Its security SDK
+# loads on healthy pages too, so the SDK's name is never a marker. Only the
 # slider-captcha "punish" page markers name the challenge.
 
 [[rule]]

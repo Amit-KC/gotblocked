@@ -19,8 +19,8 @@ for. `gotblocked` tells you which one you got.
 import httpx
 from gotblocked import inspect_response
 
-v = inspect_response(httpx.get("https://www.npmjs.com/"))
-print(v.kind, v.vendor, v.retryable)  # challenge cloudflare True
+v = inspect_response(httpx.get(url))
+print(v.kind, v.vendor, v.retryable)  # e.g. challenge cloudflare True
 ```
 
 **It detects and reports. It never fetches, retries, solves or bypasses anything.**
@@ -81,7 +81,7 @@ with it.
 ### Command line
 
 ```
-$ gotblocked check https://www.npmjs.com/
+$ gotblocked check https://example.com/some/page
 challenge (cloudflare)  [high confidence]
 retry     yes
 evidence  rule:cloudflare-challenge
@@ -119,9 +119,9 @@ Every response gets its verdict in `response.meta["gotblocked"]`, and the stats 
 
 **Rules match the challenge, never the vendor.** Protection vendors load their
 scripts on every page, healthy ones included. Cloudflare's
-`/cdn-cgi/challenge-platform/` script is on healthy Discord and Medium pages, and
-Alibaba's `baxia` SDK is on every healthy Daraz page. One rule that matched a
-vendor's SDK name flagged 100% of a site's healthy pages as blocked. Its crawler
+`/cdn-cgi/challenge-platform/` script is on many healthy pages, and an e-commerce
+site's security SDK was on every one of its pages, healthy or not. One rule that
+matched that SDK's name flagged 100% of the site's healthy pages as blocked. Its crawler
 then charged a block penalty on every fetch and throttled itself forever. Every rule
 here names the challenge page itself, and CI proves it matches no healthy page in the
 corpus.
@@ -137,23 +137,23 @@ on average, and under 1 ms for 95% of the test pages.
 | Vendor | Detects | Test pages (blocked / healthy) |
 |---|---|---|
 | Cloudflare | Managed, JS and custom-designed challenges | 5 / 4 |
-| Akamai | "Access Denied" edge pages, WAF failover pages | 7 / 3 |
+| Akamai | "Access Denied" edge pages, WAF failover pages | 8 / 3 |
 | DataDome | Captcha and interstitial pages | 5 / 1 |
 | PerimeterX (HUMAN) | Press-and-hold captcha | 2 / 3 |
 | AWS WAF | JS challenge and captcha | 1 / 3 |
 | Alibaba | Slider-captcha "punish" page | 1 / 3 |
 
-The rules also cover some sites' own block pages: Amazon's captcha, Reddit's
-proof-of-work page, TikTok's WAF challenge, StockX and Canva. Healthy pages from
-Imperva, Flipkart and others guard against false positives.
+The rules also cover some large sites' own block pages: a retailer's captcha and
+its automated-access notice, a proof-of-work page, an in-house WAF challenge and two "you're a bot" pages. Healthy
+pages from other protected sites guard against false positives.
 
 Coverage grows one captured page at a time. Five vendors done well beats twenty done
 badly.
 
 ## Limits
 
-- **Soft-404s on single-page apps can't be seen from one response.** Instagram,
-  Twitch and Pinterest send the same app shell for real and missing pages. Only
+- **Soft-404s on single-page apps can't be seen from one response.** Many large
+  apps send the same app shell for real and missing pages. Only
   comparing with a known-missing URL can tell them apart, which is planned.
 - **Content loaded after the page mounts** (an empty product grid that fills in
   from an API) looks like a normal page.

@@ -1,7 +1,7 @@
 """Layer 2: vendor challenge rules, loaded from `rules/*.toml` and compiled at import.
 
 A rule names a *challenge or block page*, never mere vendor presence: vendor scripts
-and headers (cf-ray, _pxAppId, baxia) are on healthy pages too.
+and headers (cf-ray, _pxAppId, security SDKs) are on healthy pages too.
 
     [[rule]]
     id = "cloudflare-challenge"

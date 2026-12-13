@@ -1,0 +1,25 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.amazon.in/s?k=kurti"
+status = 503
+captured = 2026-12-13
+original_charset = "utf-8"
+client = "gotblocked capture (python urllib)"
+user_agent = "gotblocked-capture/0.1.0 (+https://github.com/Amit-KC/gotblocked)"
+
+[headers]
+"content-type" = "text/html"
+"server" = "Server"
+"x-cache" = "Error from cloudfront"
+"x-amz-cf-pop" = "REDACTED"
+"x-amz-cf-id" = "REDACTED"
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "rate_limited"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = true
+notes = ""

@@ -47,3 +47,15 @@ description = "Canva refuses clients it doesn't recognize."
 
 [rule.match]
 title_matches = "^Unsupported client"
+
+[[rule]]
+id = "amazon-automated-access"
+kind = "rate_limited"
+description = """Amazon's 503 "automated access" notice. The same contact address is in \
+Amazon's 404 pages too, so the status is part of the rule."""
+
+[rule.match]
+all = [
+  { status_in = [503] },
+  { body_contains = "api-services-support@amazon.com" },
+]

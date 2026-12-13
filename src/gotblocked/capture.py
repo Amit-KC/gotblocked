@@ -261,7 +261,7 @@ def _looks_random(s: str) -> bool:
     )
 
 
-# Second-level labels under a two-letter country TLD: amazon.co.uk, daraz.com.np.
+# Second-level labels under a two-letter country TLD: example.co.uk, example.com.np.
 _SECOND_LEVEL_LABELS = frozenset({"ac", "co", "com", "edu", "gov", "net", "org"})
 
 
