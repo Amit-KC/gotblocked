@@ -41,7 +41,7 @@ build-backend = "hatchling.build"
 packages = ["src/gotblocked"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/gotblocked", "tests", "README.md", "LICENSE"]
+include = ["src/gotblocked", "tests", "benchmarks", "README.md", "LICENSE"]
 
 [tool.ruff]
 line-length = 100

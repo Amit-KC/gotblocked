@@ -1,0 +1,49 @@
+# Sites' own block and challenge pages, with no protection vendor. Checked after
+# the vendor files.
+
+[[rule]]
+id = "amazon-captcha"
+kind = "challenge"
+description = """Amazon's captcha / "Continue shopping" interstitial. The form posts to \
+/errors/validateCaptcha or /errors_page/validateCaptcha."""
+
+[rule.match]
+any = [
+  { body_contains = "/validateCaptcha" },
+  { body_contains = "/validatecaptcha" },
+]
+
+[[rule]]
+id = "reddit-js-challenge"
+kind = "challenge"
+description = "Reddit's proof-of-work page that auto-submits a computed solution."
+
+[rule.match]
+all = [
+  { title_matches = "^Reddit$" },
+  { body_contains = 'name="solution"' },
+]
+
+[[rule]]
+id = "tiktok-waf-challenge"
+kind = "challenge"
+description = "TikTok's own WAF \"Please wait...\" challenge."
+
+[rule.match]
+body_contains = "_wafchallengeid"
+
+[[rule]]
+id = "stockx-bot-login"
+kind = "blocked"
+description = "StockX's \"Please log in to verify you are not a bot\" page."
+
+[rule.match]
+body_contains = 'class="bot-heading"'
+
+[[rule]]
+id = "canva-unsupported-client"
+kind = "blocked"
+description = "Canva refuses clients it doesn't recognize."
+
+[rule.match]
+title_matches = "^Unsupported client"

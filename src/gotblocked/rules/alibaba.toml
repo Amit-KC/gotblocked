@@ -1,0 +1,17 @@
+# Alibaba (alibaba.com, Daraz, ...). The baxia security SDK is on 100% of healthy
+# Daraz pages: a rule matching "baxia" once flagged every page as blocked. Only the
+# slider-captcha "punish" page markers name the challenge.
+
+[[rule]]
+id = "alibaba-punish"
+vendor = "alibaba"
+kind = "challenge"
+description = """Slider-captcha "punish" page, triggered by request rate. Slowing \
+down fixes it."""
+
+[rule.match]
+any = [
+  { body_contains = "_____tmd_____" },
+  { body_contains = "punish-component" },
+  { body_contains = "x5secdata" },
+]

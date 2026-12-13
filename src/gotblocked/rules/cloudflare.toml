@@ -1,0 +1,18 @@
+# Cloudflare. `cf-ray` and /cdn-cgi/challenge-platform/ are on healthy pages too
+# (discord, medium, vinted, priceline): never match them alone.
+
+[[rule]]
+id = "cloudflare-challenge"
+vendor = "cloudflare"
+kind = "challenge"
+description = """Managed, JS or interactive challenge, including custom-designed \
+challenge pages (indeed, glassdoor), which still send cf-mitigated: challenge."""
+
+[rule.match]
+any = [
+  { header_matches = ["cf-mitigated", "^challenge$"] },
+  { all = [
+    { title_matches = "^Just a moment" },
+    { body_contains = "/cdn-cgi/challenge-platform/" },
+  ] },
+]

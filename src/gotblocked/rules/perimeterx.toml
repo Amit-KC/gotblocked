@@ -1,0 +1,18 @@
+# PerimeterX / HUMAN. _pxAppId and the px-cdn.net client are on healthy pages
+# too (walmart): only the captcha element names the challenge.
+
+[[rule]]
+id = "perimeterx-captcha"
+vendor = "perimeterx"
+kind = "challenge"
+description = "Press-and-hold captcha block page."
+
+[rule.match]
+all = [
+  { body_contains = "px-captcha" },
+  { any = [
+    { body_contains = "_pxAppId" },
+    { body_contains = "px-cloud.net" },
+    { body_contains = "px-cdn.net" },
+  ] },
+]

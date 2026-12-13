@@ -1,0 +1,17 @@
+# AWS WAF. The challenge is a 202 with x-amzn-waf-action: challenge and a
+# challenge.js loader.
+
+[[rule]]
+id = "aws-waf-challenge"
+vendor = "aws_waf"
+kind = "challenge"
+description = "Silent JS challenge (or captcha) interstitial."
+
+[rule.match]
+any = [
+  { header_matches = ["x-amzn-waf-action", "^(challenge|captcha)$"] },
+  { all = [
+    { body_contains = "AwsWafIntegration" },
+    { body_contains = "challenge-container" },
+  ] },
+]

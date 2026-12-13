@@ -1,0 +1,14 @@
+# DataDome. Challenges come as 401, 403 or 405 with a tiny body that loads the
+# captcha from captcha-delivery.com. Healthy pages load js.datadome.co instead.
+
+[[rule]]
+id = "datadome-captcha"
+vendor = "datadome"
+kind = "challenge"
+description = "Captcha / interstitial page (the `var dd={...}` loader)."
+
+[rule.match]
+all = [
+  { body_contains = "captcha-delivery.com" },
+  { body_contains = "var dd=" },
+]

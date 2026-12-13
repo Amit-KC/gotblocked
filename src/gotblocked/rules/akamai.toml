@@ -1,0 +1,35 @@
+# Akamai. Denials arrive as 403, 200 and even 444, so rules don't rely on status.
+
+[[rule]]
+id = "akamai-access-denied"
+vendor = "akamai"
+kind = "blocked"
+description = """Edge "Access Denied" page with a reference number. Nothing to solve; \
+retrying with the same client doesn't help."""
+
+[rule.match]
+all = [
+  { title_matches = "^Access Denied$" },
+  { body_contains = "permission to access" },
+  { any = [
+    { body_contains = "errors.edgesuite.net" },
+    { header_present = "akamai-grn" },
+    { header_matches = ["server", "^AkamaiGHost$"] },
+  ] },
+]
+
+[[rule]]
+id = "akamai-waf-failover"
+vendor = "akamai"
+kind = "blocked"
+description = """A site's own deny page served from Akamai NetStorage when the WAF \
+refuses the request (adidas, fedex)."""
+
+[rule.match]
+all = [
+  { header_matches = ["server", "^AkamaiNetStorage$"] },
+  { any = [
+    { body_contains = "/WAFfailoverassets/" },
+    { body_contains = "/waf/failover-objects/" },
+  ] },
+]

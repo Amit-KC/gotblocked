@@ -28,28 +28,16 @@ from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from gotblocked import __version__
+from gotblocked.engine import RETRYABLE_KINDS
+from gotblocked.verdict import Kind
 
 CATEGORIES = ("challenge", "healthy")
 """`challenge` holds pages that are not the real content; `healthy` holds real pages."""
 
-KINDS = (
-    "ok",
-    "challenge",
-    "rate_limited",
-    "soft_404",
-    "js_required",
-    "login_wall",
-    "empty",
-    "gone",
-    "blocked",
-)
-"""Expected verdict kinds, as written in `.meta.toml`. Mirrors `Kind` (Phase 2).
+KINDS = tuple(kind.value for kind in Kind)
+"""Expected verdict kinds, as written in `.meta.toml`: the values of `Kind`."""
 
-`challenge` can be passed (captcha, JS check); `blocked` is a refusal with nothing to
-pass ("Access Denied").
-"""
-
-RETRYABLE_BY_DEFAULT = frozenset({"challenge", "rate_limited"})
+RETRYABLE_BY_DEFAULT = frozenset(kind.value for kind in RETRYABLE_KINDS)
 
 DEFAULT_USER_AGENT = f"gotblocked-capture/{__version__} (+https://github.com/Amit-KC/gotblocked)"
 MAX_BODY_BYTES = 5 * 1024 * 1024
