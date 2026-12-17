@@ -25,6 +25,10 @@ jobs:
 
   test:
     runs-on: ${{ matrix.os }}
+    # macOS is optional: GitHub's macOS runners are sometimes unavailable for long
+    # stretches, and that shouldn't fail the build. gotblocked is pure Python, so
+    # Linux and Windows cover it; a real macOS failure still shows on the job.
+    continue-on-error: ${{ matrix.optional == true }}
     strategy:
       fail-fast: false
       matrix:
@@ -33,8 +37,11 @@ jobs:
         include:
           - os: windows-latest
             python: "3.11"
-          - os: macos-latest
+          # Pinned: macos-latest (macOS 26) ran short of runners in December 2026.
+          # Bump when GitHub retires macos-15.
+          - os: macos-15
             python: "3.14"
+            optional: true
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
