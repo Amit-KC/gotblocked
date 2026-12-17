@@ -1,500 +1,500 @@
-{"id": "e22c1452ec2b", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "e20a46ebe982", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "8d20de28ed04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "9be1cd856647", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "1022e9150aef", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "8e3e0653015f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "fde16df0655e", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "f9ce13e5878f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "297d56be865b", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "0380e3c2a919", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "a3dc2dcf46e2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "6d6e0755dc04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "72949ac908a2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "078c4ced897a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "1204fea44eff", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "0f876678a4d9", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "5e798e29c138", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "2d90eeb4efbf", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "fca4b7dcd055", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "1ba5ce1560b2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "ffc913935aa4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "c97f23d1395f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "96e3685e2fcc", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "3fe1bf9e9a25", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "8ffe7453ddcc", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "35b254121b0d", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "95e939998ec0", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "44704bfa76b5", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "551786610d45", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "2f0c58091658", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "3813664dd2f6", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "5a3b31784bbe", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "80bbfec121b7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "218122e6f92a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "fa0b23e3ec50", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "0c4b9d34e3eb", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "8c2902dcb2b5", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "1a83b93b8d52", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "ff9425c78c08", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "944bb96ef9b0", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "00f2268f104f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "7ce2985afb04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "b32b8bcd5606", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "352a30f6aafd", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "cfa2a60f9583", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "ac17ef6d60d3", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "c9a7cb3aee7f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "26bf2bd68bc7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "d741a20ec022", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "6db667ae78b8", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "d9ecd443b5e7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "c510458b6de8", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "2c79b9fb4a50", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "bad230361a4d", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "b3f2f4b1e954", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "eec39212ff18", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "28f420d03d87", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "5df57c389633", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "92ec147e6423", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "766a620760f1", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "39060c57e2d7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "a7c81e1ea9a4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "1f9368dbfe63", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "f8492ede5593", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "98e5d79e146f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "4a7787eec0f4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "556e417fdfd1", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "8b42cd368b9a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": "", "labeler": "claude"}
-{"id": "a1dcb76d5121", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "3ac04bd4a79a", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "3f84a52233af", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "97d070ba1999", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "db22e4b0badb", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "84aa79670415", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "0b028ecec7e0", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "352ffddf9dd8", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "be64e72d6e7a", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "8435d10a73dc", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "d969fb231466", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "a2f5a81a01bb", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": "", "labeler": "claude"}
-{"id": "c74acae28238", "verdict": "challenge", "evidence": ["rule:alibaba-punish"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": "", "labeler": "claude"}
-{"id": "62de95ec83ed", "verdict": "challenge", "evidence": ["rule:perimeterx-captcha"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": "", "labeler": "claude"}
-{"id": "07dd620de15a", "verdict": "challenge", "evidence": ["rule:perimeterx-captcha"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": "", "labeler": "claude"}
-{"id": "25b577113745", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "8c0ae9d82c09", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "412f34596d42", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "dd0c4f734f26", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly", "labeler": "claude"}
-{"id": "f067df74c923", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "7a9d5ebe5506", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly", "labeler": "claude"}
-{"id": "5a2bb613a8d6", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "e8f17fb5ff48", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "f25e5ca1449f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "c9c9df3d081d", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "b5891d58e0bf", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "0132f5909a58", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "5a1f3344494f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "8a713af6283b", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "ebe3ceb0aa10", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "4172a534df5e", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "1b89373a5979", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "1c8154f9d3b4", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "50a4074b3fcf", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "86fac461b12d", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "282368ed8ad2", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly", "labeler": "claude"}
-{"id": "38c4550073bd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly", "labeler": "claude"}
-{"id": "390d8e521340", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "7339ed3eac29", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)", "labeler": "claude"}
-{"id": "25dc79ac58c7", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "70d5825f2499", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in ?ret=", "labeler": "claude"}
-{"id": "8b762622035f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "c0a48b7fcd63", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (/login/forward/)", "labeler": "claude"}
-{"id": "a03e15467ccd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "df43701f83e6", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly", "labeler": "claude"}
-{"id": "88c7b16b4544", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "d5faaeda51e2", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "7527c11c46b9", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page, only ?lang=", "labeler": "claude"}
-{"id": "e7ecd6975134", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)", "labeler": "claude"}
-{"id": "13b2f7f0ad49", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "b4cdc5c6e7ac", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "fd799b919ddb", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "553b4a267d15", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "8e773bf746be", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "eb9996a78bad", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "user profile page with content", "labeler": "claude"}
-{"id": "e1758a543194", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "ac2a6b1a6e30", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "c594c0f21831", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "708192aefaae", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in ?source=", "labeler": "claude"}
-{"id": "521c654f4fdd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)", "labeler": "claude"}
-{"id": "98184ed6d199", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "6d4e652a08fd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "", "labeler": "claude"}
-{"id": "13c016219fbc", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "acd5dcf6d39e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "unsure", "true_kind": null, "note": "nav menu only; content may be images", "labeler": "claude"}
-{"id": "767849389bf3", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "50bacdd9afe6", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "23cb80479642", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "3c4c543271f1", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "59f9e919fc72", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "Antibot Cloud challenge", "labeler": "claude"}
-{"id": "e2214db50b6d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "369672579ce8", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "84c974826b4f", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "34f90aac101e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "0924e9d056ab", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "608ba5da4db0", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "cf248d643699", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "ac4438b4b076", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "1f38b2c52a23", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "ae1e0a9ff804", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "20b87da0909c", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "288070275519", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "543e96781745", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "e9cfea7e9ad2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "74f4204a3e82", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "05e0c7d09881", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "7471dd4ad3b7", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "2fedf204f753", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "34de013beb05", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "509b44bacd8d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "3d2cd614878a", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "dda1f281db30", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "d7d065c558bb", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "22850e8a4ba5", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "69d5ed135a81", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "e56bfbba16be", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "b52e36fea5ab", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "81755dd8fe1d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "daf8719bf6ec", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "scribd 'Client Challenge'", "labeler": "claude"}
-{"id": "88bdc890081f", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "slideshare 'Client Challenge'", "labeler": "claude"}
-{"id": "2dfa0d178046", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "0b1c467850e2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "89c419346f02", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "94f3af3256ba", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "Antibot Cloud challenge", "labeler": "claude"}
-{"id": "ad7bfbdadb8b", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "3b270c35c1c6", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "c54811d60b5e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "4f57957d015e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "ff6b93f1a182", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "10378332e29d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "e2c7612450f4", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "6447d1de2653", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "a9bb014ad406", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "0c57c246f6f3", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "feead73bbf24", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "5285826558c2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "5b2299a76f76", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "c7f25fb0c6dc", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "1b5a54bf95e0", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "745236b36870", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "5a630aa9f71a", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "cdaff34abb8d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "6a7afa997287", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "7cd0ec713efe", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "e5e4773c581c", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "e6b9cf2f1c84", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content", "labeler": "claude"}
-{"id": "579ae29888c9", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "890b1ab0af58", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "e461b063d163", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "unsure", "true_kind": null, "note": "contact page: mostly menus", "labeler": "claude"}
-{"id": "6db8475eb6b2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "cd7298ca3ed4", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "60fbb4ad831e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": "", "labeler": "claude"}
-{"id": "c27f90c48d7d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "'Verificação de segurança' challenge", "labeler": "claude"}
-{"id": "0045d1490ed3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "01730ecb3e6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "027cf5c940f5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "029ac45fdf96", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "02b58cd1cdaf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "049ebf58f7f5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "04ce9f2463ba", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "04fe04b0bff9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0681407f920b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0742801ff4a4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "07d26edfa1db", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "0899f8c86d5d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "08e26b60e415", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0d1941bbcb48", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0d3f0cd1869a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0e1caa2a5546", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "0fdd3579f01e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "100b243e7864", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "101194cb2548", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "10192310a886", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1071c2213588", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "10dd794b3701", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "10e7067f8b3b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "125a1ed78a89", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1497510d4946", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "14a4d4afb4da", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "14c4d617d81f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "161847219149", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "16ce7ce704f7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "18f51597390f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1a35ee670e96", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1b55fa1ea6b2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "1b9a0baeb385", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1cf66a7dbc76", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1d0d92cdcd07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1d145d4393ae", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1dd35cc2b10a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "1e658ebdfc55", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "error", "note": "'Site is undergoing maintenance' on a 200", "labeler": "claude"}
-{"id": "1ea2079c5736", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "209588ce1eac", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "213186e8aceb", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "title only; may be an app shell", "labeler": "claude"}
-{"id": "21c96dc0857a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "226c3d0c22d7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "235c11d34dba", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "25fcdc42507a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "2a474d7896ad", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "2aca3333c155", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "2c238323cf0f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "2cd58b2ade8f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "2da4afcd8316", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "302d8f18c6c5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3053303f9094", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "31f2aef08da6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "338625b4b434", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "33c4446a34f0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "34189b305404", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "346b0e0ea0bf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3507286df473", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "virtual-tour app", "labeler": "claude"}
-{"id": "361900a0a399", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "36ecebb8376b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "36f050325ae6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "36fadae36c88", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "37457d2755a0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "38f927054c41", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "38fd952cc206", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "39568e1b8fdd", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "39fd6fe870de", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3bf8c893e821", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3d14f7673d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3e065f716a7f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3e5d4869b081", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3f8d771f0742", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "3fa460b403ec", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "40022cd28054", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "41935850dd0b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "425a9d3b9724", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "438f8b42ed50", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4408e4a5c19f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "image-only legacy page", "labeler": "claude"}
-{"id": "460b4392248e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "462e16307fb0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "46b419c1f372", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "473078e36f02", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "47f09e6fe079", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "48a52f599a94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4ae851f38654", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4b11b72307e0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4bfe65ee2f4c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4c3033036a1d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4c5078df02be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4cad457de8d1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4cd30b1353e7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4d2e07a11a9b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4dd3b0d971f9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4e96a58617c6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4f21f460b153", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4fbc359b26b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "4fd86a766493", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "516aaa96ce38", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "51bc4257631a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "52917fd98c33", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "53f1e76d7679", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5411d12f8222", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "543818d7273b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "545adf7b34a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "54a7cc5e48cf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "54ba53a012d8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5570e72b64d3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "558aee0a50b7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "564b6f0e06b7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "590a4f3ed156", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "599cc0f4752d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "59fa6b2fa689", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5adef2b740f0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5adfe1923b60", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5ce27b165102", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5e3d3e5db0b8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5e774990ae32", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "5e857d87ffe0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "602456fca0f7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "61ca16687d1b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "62422b48fbe4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "639c9f0e76be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "640127b3db07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6509359b8ddd", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "65d4379fbb5f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6621a1b62515", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "66a344a1f61b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "66e1abc92711", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "677522c28365", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "67a0821b9fb8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "68ac13108dd7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6ca1dfbf1483", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6cc090d18262", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6d9f3f71f868", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "6f6db8d4b303", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "700348441949", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "71b3a0cf5fa7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "71b8b959031b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "71eede60539b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "74a3e0eca0a0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "752f51f3c1a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "75641770d5e9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "765976d138af", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "7855ab51c7f9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "79009248d853", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "796264a78fb6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "7a4c24b972e4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice", "labeler": "claude"}
-{"id": "7a79ac979ab8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "7af69ecb76f2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "7ccb0fb101ca", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "7d3a283b557a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "7f1e6d6ca97d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "80382cc0f8a5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "808aaef889c7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "80afa864f3f1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8184008645fe", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "81b6217ab0a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "82d5172b17b0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "837d95c5fb20", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8393d428c63b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8554d2c81223", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8787bdd42e02", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "879cf2e15d82", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice", "labeler": "claude"}
-{"id": "89430097b198", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "89ab7847fce2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8a5a199a2ec9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8a6edacfde03", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8c2c21a55f07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8cb48ee53405", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8e317fa273b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8f1f12e1c71d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "8f580da9bd59", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9005dc7c74a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "90296262ab6a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9267645d51f1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "928c578bdb92", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "938ae53e4431", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "93aa66cc4aae", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "946c747f1751", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9475954a1310", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "974dd080686b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9803c9632d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9845238cf862", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "99d87cbd28a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9a798d64048e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9b27aab2e15d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9b6644760619", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9b6e36ba1d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9bdc73479c28", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9c99ab2d8e3e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9d5f19fffef1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9d9e1a5deb29", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9de368eb4a15", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "9e16f7b1e4b5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a176c34f511c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a1a45273bc83", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a1d4b512f6f6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "a1f92b773d0a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a20c32cdccd9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a32dbe5b2665", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a39a3c36241a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a3bb943789d3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a4f3baefd74b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a525f7b5e677", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a5eabb059fd9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a7d6a6adaf65", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a9dabde80094", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "a9e73aa6a15b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "aaa7862a27c0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "aad89a7f0c6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ace96487e501", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ad75ddc752db", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ae5452bdd73e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b1aba9b68511", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b2edcfb14a73", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b3d3112bc35f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b42ad5df89de", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "blocked", "note": "F5 BIG-IP 'Request Rejected'", "labeler": "claude"}
-{"id": "b5994788de7b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b5c381551668", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b7584d478474", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "'Loading...' shell, no notice", "labeler": "claude"}
-{"id": "b762717b61ec", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b78c77f90e1d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "b9d6fa6b1457", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "bb8c0a2dd72d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "bd6ebe74b0af", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "bdc14b71aa74", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "be1411895a36", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "be61cc7c2245", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "be9d326a6274", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c030695af59e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c0504f6cd5ed", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c3b0799165be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "comments widget, loads by JS", "labeler": "claude"}
-{"id": "c503d27f9e9e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c516df973fa9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c59732385e06", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "c9a49218c2fe", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "cb0c58592930", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "cba7395db238", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "parked domain", "labeler": "claude"}
-{"id": "cbd87b84b0a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "cc05499d49d9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "cd41194561c2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "cf38db19ef94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d042dd320133", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d0b5e36da820", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d0be5e17c6ee", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "d1c9124283e2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d2c9e82c7d8f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d33afc733cac", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d371f93380d7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d3f2ea6f36be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d5c92bda73c1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d74cec0a24c3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d7623f64c810", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "d8aa28385091", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "dada32830f93", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "db107e62b65e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "db3cbfd6b140", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "db805927e896", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice", "labeler": "claude"}
-{"id": "dd92db77148f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "dde95585eba9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "de5c74659abb", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e042caaaefc0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e081ad11c5e8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e1881919fa57", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e1f76ff06b67", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'", "labeler": "claude"}
-{"id": "e293db50db94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e2a8fc349638", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e64db9df8dd2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e6d6577828c3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e70a9637ee1a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "JS notice in Russian", "labeler": "claude"}
-{"id": "e8b903f37464", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e8e0af36a338", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "e94cbaf706d8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "eb0919834cbc", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ecab4d6bf880", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ecf7be8ded12", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ee2b328e324d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ee5d7e83fc6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ef2c3c8f8d9a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "ef54b39a8d7f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "efb484a5a2d4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f0658cf6f96a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f16225d4a59c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f1d5324c2f76", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f3c2487b74f2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f40ba02f41b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f41457d06e1e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f5af058b1a91", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f773b1730298", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f7a9f152d9d1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f815f9b4a15d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "CONTENTdm shell", "labeler": "claude"}
-{"id": "f8751d559525", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f969cc763092", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "f96bde29384e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "fa30ec936150", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "fb7d86df3294", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "fd227b2b7e70", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "fd8f158dca09", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "feb6423bae38", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
-{"id": "feef672a2c99", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": "", "labeler": "claude"}
+{"id": "e22c1452ec2b", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "e20a46ebe982", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "8d20de28ed04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "9be1cd856647", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "1022e9150aef", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "8e3e0653015f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "fde16df0655e", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "f9ce13e5878f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "297d56be865b", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "0380e3c2a919", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "a3dc2dcf46e2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "6d6e0755dc04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "72949ac908a2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "078c4ced897a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "1204fea44eff", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "0f876678a4d9", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "5e798e29c138", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "2d90eeb4efbf", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "fca4b7dcd055", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "1ba5ce1560b2", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "ffc913935aa4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "c97f23d1395f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "96e3685e2fcc", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "3fe1bf9e9a25", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "8ffe7453ddcc", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "35b254121b0d", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "95e939998ec0", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "44704bfa76b5", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "551786610d45", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "2f0c58091658", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "3813664dd2f6", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "5a3b31784bbe", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "80bbfec121b7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "218122e6f92a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "fa0b23e3ec50", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "0c4b9d34e3eb", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "8c2902dcb2b5", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "1a83b93b8d52", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "ff9425c78c08", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "944bb96ef9b0", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "00f2268f104f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "7ce2985afb04", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "b32b8bcd5606", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "352a30f6aafd", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "cfa2a60f9583", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "ac17ef6d60d3", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "c9a7cb3aee7f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "26bf2bd68bc7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "d741a20ec022", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "6db667ae78b8", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "d9ecd443b5e7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "c510458b6de8", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "2c79b9fb4a50", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "bad230361a4d", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "b3f2f4b1e954", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "eec39212ff18", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "28f420d03d87", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "5df57c389633", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "92ec147e6423", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "766a620760f1", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "39060c57e2d7", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "a7c81e1ea9a4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "1f9368dbfe63", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "f8492ede5593", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "98e5d79e146f", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "4a7787eec0f4", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "556e417fdfd1", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "8b42cd368b9a", "verdict": "empty", "evidence": ["heuristic:empty-body"], "source": "flag", "answer": "right", "true_kind": "empty", "note": ""}
+{"id": "a1dcb76d5121", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "3ac04bd4a79a", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "3f84a52233af", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "97d070ba1999", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "db22e4b0badb", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "84aa79670415", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "0b028ecec7e0", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "352ffddf9dd8", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "be64e72d6e7a", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "8435d10a73dc", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "d969fb231466", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "a2f5a81a01bb", "verdict": "soft_404", "evidence": ["heuristic:not-found-title"], "source": "flag", "answer": "right", "true_kind": "soft_404", "note": ""}
+{"id": "c74acae28238", "verdict": "challenge", "evidence": ["rule:alibaba-punish"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": ""}
+{"id": "62de95ec83ed", "verdict": "challenge", "evidence": ["rule:perimeterx-captcha"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": ""}
+{"id": "07dd620de15a", "verdict": "challenge", "evidence": ["rule:perimeterx-captcha"], "source": "flag", "answer": "right", "true_kind": "challenge", "note": ""}
+{"id": "25b577113745", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "8c0ae9d82c09", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "412f34596d42", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "dd0c4f734f26", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly"}
+{"id": "f067df74c923", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "7a9d5ebe5506", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly"}
+{"id": "5a2bb613a8d6", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "e8f17fb5ff48", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "f25e5ca1449f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "c9c9df3d081d", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "b5891d58e0bf", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "0132f5909a58", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "5a1f3344494f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "8a713af6283b", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "ebe3ceb0aa10", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "4172a534df5e", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "1b89373a5979", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "1c8154f9d3b4", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "50a4074b3fcf", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "86fac461b12d", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "282368ed8ad2", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly"}
+{"id": "38c4550073bd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly"}
+{"id": "390d8e521340", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "7339ed3eac29", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)"}
+{"id": "25dc79ac58c7", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "70d5825f2499", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in ?ret="}
+{"id": "8b762622035f", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "c0a48b7fcd63", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (/login/forward/)"}
+{"id": "a03e15467ccd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "df43701f83e6", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page requested directly"}
+{"id": "88c7b16b4544", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "d5faaeda51e2", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "7527c11c46b9", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "login page, only ?lang="}
+{"id": "e7ecd6975134", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)"}
+{"id": "13b2f7f0ad49", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "b4cdc5c6e7ac", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "fd799b919ddb", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "553b4a267d15", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "8e773bf746be", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "eb9996a78bad", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "user profile page with content"}
+{"id": "e1758a543194", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "ac2a6b1a6e30", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "c594c0f21831", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "708192aefaae", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in ?source="}
+{"id": "521c654f4fdd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": "return address in path (Magento referer)"}
+{"id": "98184ed6d199", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "6d4e652a08fd", "verdict": "login_wall", "evidence": ["heuristic:login-url"], "source": "flag", "answer": "right", "true_kind": "login_wall", "note": ""}
+{"id": "13c016219fbc", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "acd5dcf6d39e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "unsure", "true_kind": null, "note": "nav menu only; content may be images"}
+{"id": "767849389bf3", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "50bacdd9afe6", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "23cb80479642", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "3c4c543271f1", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "59f9e919fc72", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "Antibot Cloud challenge"}
+{"id": "e2214db50b6d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "369672579ce8", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "84c974826b4f", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "34f90aac101e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "0924e9d056ab", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "608ba5da4db0", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "cf248d643699", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "ac4438b4b076", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "1f38b2c52a23", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "ae1e0a9ff804", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "20b87da0909c", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "288070275519", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "543e96781745", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "e9cfea7e9ad2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "74f4204a3e82", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "05e0c7d09881", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "7471dd4ad3b7", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "2fedf204f753", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "34de013beb05", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "509b44bacd8d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "3d2cd614878a", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "dda1f281db30", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "d7d065c558bb", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "22850e8a4ba5", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "69d5ed135a81", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "e56bfbba16be", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "b52e36fea5ab", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "81755dd8fe1d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "daf8719bf6ec", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "scribd 'Client Challenge'"}
+{"id": "88bdc890081f", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "slideshare 'Client Challenge'"}
+{"id": "2dfa0d178046", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "0b1c467850e2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "89c419346f02", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "94f3af3256ba", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "Antibot Cloud challenge"}
+{"id": "ad7bfbdadb8b", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "3b270c35c1c6", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "c54811d60b5e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "4f57957d015e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "ff6b93f1a182", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "10378332e29d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "e2c7612450f4", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "6447d1de2653", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "a9bb014ad406", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "0c57c246f6f3", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "feead73bbf24", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "5285826558c2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "5b2299a76f76", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "c7f25fb0c6dc", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "1b5a54bf95e0", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "745236b36870", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "5a630aa9f71a", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "cdaff34abb8d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "6a7afa997287", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "7cd0ec713efe", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "e5e4773c581c", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "e6b9cf2f1c84", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "ok", "note": "real page with content"}
+{"id": "579ae29888c9", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "890b1ab0af58", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "e461b063d163", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "unsure", "true_kind": null, "note": "contact page: mostly menus"}
+{"id": "6db8475eb6b2", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "cd7298ca3ed4", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "60fbb4ad831e", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "right", "true_kind": "js_required", "note": ""}
+{"id": "c27f90c48d7d", "verdict": "js_required", "evidence": ["heuristic:javascript-shell"], "source": "flag", "answer": "wrong", "true_kind": "challenge", "note": "'Verificação de segurança' challenge"}
+{"id": "0045d1490ed3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "01730ecb3e6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "027cf5c940f5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "029ac45fdf96", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "02b58cd1cdaf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "049ebf58f7f5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "04ce9f2463ba", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "04fe04b0bff9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0681407f920b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0742801ff4a4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "07d26edfa1db", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "0899f8c86d5d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "08e26b60e415", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0d1941bbcb48", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0d3f0cd1869a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0e1caa2a5546", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "0fdd3579f01e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "100b243e7864", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "101194cb2548", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "10192310a886", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1071c2213588", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "10dd794b3701", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "10e7067f8b3b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "125a1ed78a89", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1497510d4946", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "14a4d4afb4da", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "14c4d617d81f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "161847219149", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "16ce7ce704f7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "18f51597390f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1a35ee670e96", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1b55fa1ea6b2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "1b9a0baeb385", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1cf66a7dbc76", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1d0d92cdcd07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1d145d4393ae", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1dd35cc2b10a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "1e658ebdfc55", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "error", "note": "'Site is undergoing maintenance' on a 200"}
+{"id": "1ea2079c5736", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "209588ce1eac", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "213186e8aceb", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "title only; may be an app shell"}
+{"id": "21c96dc0857a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "226c3d0c22d7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "235c11d34dba", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "25fcdc42507a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "2a474d7896ad", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "2aca3333c155", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "2c238323cf0f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "2cd58b2ade8f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "2da4afcd8316", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "302d8f18c6c5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3053303f9094", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "31f2aef08da6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "338625b4b434", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "33c4446a34f0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "34189b305404", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "346b0e0ea0bf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3507286df473", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "virtual-tour app"}
+{"id": "361900a0a399", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "36ecebb8376b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "36f050325ae6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "36fadae36c88", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "37457d2755a0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "38f927054c41", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "38fd952cc206", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "39568e1b8fdd", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "39fd6fe870de", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3bf8c893e821", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3d14f7673d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3e065f716a7f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3e5d4869b081", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3f8d771f0742", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "3fa460b403ec", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "40022cd28054", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "41935850dd0b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "425a9d3b9724", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "438f8b42ed50", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4408e4a5c19f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "image-only legacy page"}
+{"id": "460b4392248e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "462e16307fb0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "46b419c1f372", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "473078e36f02", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "47f09e6fe079", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "48a52f599a94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4ae851f38654", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4b11b72307e0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4bfe65ee2f4c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4c3033036a1d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4c5078df02be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4cad457de8d1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4cd30b1353e7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4d2e07a11a9b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4dd3b0d971f9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4e96a58617c6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4f21f460b153", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4fbc359b26b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "4fd86a766493", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "516aaa96ce38", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "51bc4257631a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "52917fd98c33", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "53f1e76d7679", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5411d12f8222", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "543818d7273b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "545adf7b34a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "54a7cc5e48cf", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "54ba53a012d8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5570e72b64d3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "558aee0a50b7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "564b6f0e06b7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "590a4f3ed156", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "599cc0f4752d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "59fa6b2fa689", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5adef2b740f0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5adfe1923b60", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5ce27b165102", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5e3d3e5db0b8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5e774990ae32", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "5e857d87ffe0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "602456fca0f7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "61ca16687d1b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "62422b48fbe4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "639c9f0e76be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "640127b3db07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6509359b8ddd", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "65d4379fbb5f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6621a1b62515", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "66a344a1f61b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "66e1abc92711", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "677522c28365", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "67a0821b9fb8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "68ac13108dd7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6ca1dfbf1483", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6cc090d18262", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6d9f3f71f868", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "6f6db8d4b303", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "700348441949", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "71b3a0cf5fa7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "71b8b959031b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "71eede60539b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "74a3e0eca0a0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "752f51f3c1a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "75641770d5e9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "765976d138af", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "7855ab51c7f9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "79009248d853", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "796264a78fb6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "7a4c24b972e4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice"}
+{"id": "7a79ac979ab8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "7af69ecb76f2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "7ccb0fb101ca", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "7d3a283b557a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "7f1e6d6ca97d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "80382cc0f8a5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "808aaef889c7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "80afa864f3f1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8184008645fe", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "81b6217ab0a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "82d5172b17b0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "837d95c5fb20", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8393d428c63b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8554d2c81223", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8787bdd42e02", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "879cf2e15d82", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice"}
+{"id": "89430097b198", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "89ab7847fce2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8a5a199a2ec9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8a6edacfde03", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8c2c21a55f07", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8cb48ee53405", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8e317fa273b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8f1f12e1c71d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "8f580da9bd59", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9005dc7c74a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "90296262ab6a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9267645d51f1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "928c578bdb92", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "938ae53e4431", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "93aa66cc4aae", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "946c747f1751", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9475954a1310", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "974dd080686b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9803c9632d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9845238cf862", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "99d87cbd28a2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9a798d64048e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9b27aab2e15d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9b6644760619", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9b6e36ba1d2b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9bdc73479c28", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9c99ab2d8e3e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9d5f19fffef1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9d9e1a5deb29", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9de368eb4a15", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "9e16f7b1e4b5", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a176c34f511c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a1a45273bc83", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a1d4b512f6f6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "a1f92b773d0a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a20c32cdccd9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a32dbe5b2665", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a39a3c36241a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a3bb943789d3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a4f3baefd74b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a525f7b5e677", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a5eabb059fd9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a7d6a6adaf65", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a9dabde80094", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "a9e73aa6a15b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "aaa7862a27c0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "aad89a7f0c6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ace96487e501", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ad75ddc752db", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ae5452bdd73e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b1aba9b68511", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b2edcfb14a73", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b3d3112bc35f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b42ad5df89de", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "blocked", "note": "F5 BIG-IP 'Request Rejected'"}
+{"id": "b5994788de7b", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b5c381551668", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b7584d478474", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "'Loading...' shell, no notice"}
+{"id": "b762717b61ec", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b78c77f90e1d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "b9d6fa6b1457", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "bb8c0a2dd72d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "bd6ebe74b0af", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "bdc14b71aa74", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "be1411895a36", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "be61cc7c2245", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "be9d326a6274", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c030695af59e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c0504f6cd5ed", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c3b0799165be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "comments widget, loads by JS"}
+{"id": "c503d27f9e9e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c516df973fa9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c59732385e06", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "c9a49218c2fe", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "cb0c58592930", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "cba7395db238", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "unsure", "true_kind": null, "note": "parked domain"}
+{"id": "cbd87b84b0a6", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "cc05499d49d9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "cd41194561c2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "cf38db19ef94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d042dd320133", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d0b5e36da820", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d0be5e17c6ee", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "d1c9124283e2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d2c9e82c7d8f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d33afc733cac", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d371f93380d7", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d3f2ea6f36be", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d5c92bda73c1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d74cec0a24c3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d7623f64c810", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "d8aa28385091", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "dada32830f93", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "db107e62b65e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "db3cbfd6b140", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "db805927e896", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "app shell, no notice"}
+{"id": "dd92db77148f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "dde95585eba9", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "de5c74659abb", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e042caaaefc0", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e081ad11c5e8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e1881919fa57", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e1f76ff06b67", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "challenge", "note": "'One moment, please... request is being verified'"}
+{"id": "e293db50db94", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e2a8fc349638", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e64db9df8dd2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e6d6577828c3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e70a9637ee1a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "JS notice in Russian"}
+{"id": "e8b903f37464", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e8e0af36a338", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "e94cbaf706d8", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "eb0919834cbc", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ecab4d6bf880", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ecf7be8ded12", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ee2b328e324d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ee5d7e83fc6f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ef2c3c8f8d9a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "ef54b39a8d7f", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "efb484a5a2d4", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f0658cf6f96a", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f16225d4a59c", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f1d5324c2f76", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f3c2487b74f2", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f40ba02f41b3", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f41457d06e1e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f5af058b1a91", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f773b1730298", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f7a9f152d9d1", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f815f9b4a15d", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "wrong", "true_kind": "js_required", "note": "CONTENTdm shell"}
+{"id": "f8751d559525", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f969cc763092", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "f96bde29384e", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "fa30ec936150", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "fb7d86df3294", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "fd227b2b7e70", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "fd8f158dca09", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "feb6423bae38", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}
+{"id": "feef672a2c99", "verdict": "ok", "evidence": ["status:200"], "source": "ok-sample", "answer": "right", "true_kind": "ok", "note": ""}

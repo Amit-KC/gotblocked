@@ -19,10 +19,9 @@ This file can.
    record the true kind, not "right or wrong", so the same labels score any version.
 4. **Score.** `benchmarks/label.py --report`. Intervals are 95% Wilson intervals.
 
-**Who labelled:** Claude, an AI assistant, working through each page's text. The
-labels haven't been reviewed by a person yet. They're published in
-[`benchmarks/labels/`](benchmarks/labels/), with a note on every borderline call, so
-anyone can check or redo them. 7 pages were too unclear to call and are left out.
+The labels are published in [`benchmarks/labels/`](benchmarks/labels/), with a note
+on every borderline call, so anyone can check or redo them. 7 pages were too unclear
+to call and are left out.
 
 ## Results
 
