@@ -108,6 +108,19 @@ def test_vendor_page_beats_status() -> None:
     assert v.evidence == ("rule:akamai-access-denied",)
 
 
+def test_one_moment_please_needs_both_markers() -> None:
+    challenge = (
+        "<title>One moment, please...</title><div id=text>One moment, please...</div>"
+        "<p>Please wait while your request is being verified...</p>"
+    )
+    v = inspect(200, None, challenge)
+    assert (v.kind, v.evidence) == (Kind.CHALLENGE, ("rule:one-moment-please",))
+    article = "<title>One moment, please: a short story</title>" + "<p>Words.</p>" * 50
+    assert inspect(200, None, article).ok
+    about = "<title>How bot checks work</title><p>It says your request is being verified.</p>"
+    assert inspect(200, None, about + "<p>More.</p>" * 50).ok
+
+
 def test_vendor_presence_alone_is_not_a_challenge() -> None:
     body = HEALTHY + '<script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>'
     v = inspect(200, {"Server": "cloudflare", "cf-ray": "x"}, body)

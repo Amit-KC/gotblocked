@@ -59,3 +59,17 @@ all = [
   { status_in = [503] },
   { body_contains = "api-services-support@amazon.com" },
 ]
+
+[[rule]]
+id = "one-moment-please"
+kind = "challenge"
+description = """A hosting-level bot check served with a 200: "One moment, please...", a \
+spinner, and a script that reloads the page after a few seconds. A browser passes it; a \
+client without JavaScript gets this page every time. Both markers are required: the title \
+alone could be a real article."""
+
+[rule.match]
+all = [
+  { title_matches = "^One moment, please" },
+  { body_contains = "request is being verified" },
+]

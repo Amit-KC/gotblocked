@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New rule `one-moment-please`: a hosting-level bot check served with a 200 ("One
+  moment, please... Please wait while your request is being verified"). It was the
+  largest miss in the Common Crawl evaluation: the rule matches 510 of 21,733 pages
+  in one file and 77 of 21,791 in another, every one of them this challenge.
+
 - New optional argument `inspect(..., requested_url=...)`: the URL you asked for, when
   the client followed redirects. `inspect_response()`, the Scrapy middleware and
   `gotblocked check` fill it in from the redirect history.
@@ -13,8 +18,9 @@
     redirect from another URL, or a return-to parameter such as `?next=`.
 - `benchmarks/eval_commoncrawl.py` and `benchmarks/label.py`: run gotblocked over a
   Common Crawl WARC file and label a sample by hand to measure precision and misses.
-  First results, method and labels are in `EVALUATION.md`: 97.6% of flags were
-  really not the page (85.9% in 0.1.1), with a miss rate of about 5%.
+  Method, labels and results are in `EVALUATION.md`. On a held-out file, 97.2% of
+  flags were really not the page (85.9% for 0.1.1 on the first file), with a miss
+  rate of 3.3%.
 
 - `examples/`: a polite httpx crawler with capped backoff, a Scrapy spider, a RAG
   filter and a LangChain loader. Tests run each one against a local server.

@@ -136,9 +136,10 @@ corpus.
 When unsure, `gotblocked` says `ok` or gives a `low` confidence verdict. Calling a
 healthy page blocked is worse than missing a block.
 
-**Measured on the open web:** over 21,733 pages from Common Crawl, gotblocked flagged
-0.8%, and 97.6% of those flags really weren't the page. It also missed about 5% of
-non-pages, mostly one hosting-level challenge. Method, numbers and limits are in
+**Measured on the open web:** on a held-out sample of 21,791 Common Crawl pages,
+gotblocked flagged 1.0%, and 97.2% of those flags really weren't the page. It missed
+about 3% of pages that weren't the real page, mostly JavaScript app shells and one
+hosting-level challenge. Method, numbers and limits are in
 [EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
 
 It scans the first 64 KB of the body, plus the `<title>`. A call takes about 0.3 ms
@@ -155,8 +156,9 @@ on average, and under 1 ms for 95% of the test pages.
 | AWS WAF | JS challenge and captcha | 1 / 3 |
 | Alibaba | Slider-captcha "punish" page | 1 / 3 |
 
-The rules also cover some large sites' own block pages: a retailer's captcha and
-its automated-access notice, a proof-of-work page, an in-house WAF challenge and two "you're a bot" pages. Healthy
+The rules also cover a hosting-level "One moment, please..." bot check, common on
+small sites, and some large sites' own block pages: a retailer's captcha and its
+automated-access notice, a proof-of-work page, an in-house WAF challenge and two "you're a bot" pages. Healthy
 pages from other protected sites guard against false positives.
 
 Coverage grows one captured page at a time. Five vendors done well beats twenty done

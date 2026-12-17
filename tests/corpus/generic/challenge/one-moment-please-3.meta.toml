@@ -1,0 +1,19 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://www.danybar.co.il/m-gallery-migdal-david/"
+status = 200
+captured = 2026-12-17
+original_charset = "utf8"
+client = "Common Crawl (CC-MAIN-2026-47)"
+
+[headers]
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "challenge"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = true
+notes = ""
