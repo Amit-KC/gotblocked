@@ -48,7 +48,9 @@ v = inspect(status=403, headers={"cf-mitigated": "challenge"}, body=html)
 `headers` can be a dict or a list of `(name, value)` pairs, and `body` can be `str`
 or `bytes`. Two optional keyword arguments help with specific cases:
 
-- `url=`: the final URL after redirects, which catches redirects to a login page.
+- `url=` and `requested_url=`: the final URL, and the one you asked for if the client
+  followed redirects. Together they catch being sent to a login page.
+  `inspect_response()` fills both in for you.
 - `expect="json"`: for API calls. An HTML page where JSON was expected is reported as
   blocked, and a JSON body is never read as a block page.
 
@@ -133,6 +135,11 @@ corpus.
 
 When unsure, `gotblocked` says `ok` or gives a `low` confidence verdict. Calling a
 healthy page blocked is worse than missing a block.
+
+**Measured on the open web:** over 21,733 pages from Common Crawl, gotblocked flagged
+0.8%, and 97.6% of those flags really weren't the page. It also missed about 5% of
+non-pages, mostly one hosting-level challenge. Method, numbers and limits are in
+[EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
 
 It scans the first 64 KB of the body, plus the `<title>`. A call takes about 0.3 ms
 on average, and under 1 ms for 95% of the test pages.

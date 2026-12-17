@@ -24,7 +24,8 @@ from gotblocked.verdict import Verdict
 def inspect_response(response: object, *, expect: Expect | None = None) -> Verdict:
     """`inspect()` a response from httpx, requests, aiohttp (body already read) or Scrapy."""
     status, headers, body, url = _parts(response, _sync_body(response))
-    return inspect(status, headers, body, url=url, expect=expect)
+    requested = _requested_url(response)
+    return inspect(status, headers, body, url=url, requested_url=requested, expect=expect)
 
 
 async def inspect_response_async(response: object, *, expect: Expect | None = None) -> Verdict:
@@ -34,7 +35,8 @@ async def inspect_response_async(response: object, *, expect: Expect | None = No
     else:
         body = _sync_body(response)
     status, headers, body, url = _parts(response, body)
-    return inspect(status, headers, body, url=url, expect=expect)
+    requested = _requested_url(response)
+    return inspect(status, headers, body, url=url, requested_url=requested, expect=expect)
 
 
 def _is_aiohttp(response: object) -> bool:
@@ -71,6 +73,20 @@ def _parts(response: object, body: bytes) -> tuple[int, list[tuple[str, str]], b
         raise TypeError(f"{type(response).__name__} has no integer status_code or status")
     url = getattr(response, "url", None)
     return status, _headers(getattr(response, "headers", None)), body, str(url) if url else None
+
+
+def _requested_url(response: object) -> str | None:
+    """The URL first requested, when the client followed redirects to get here."""
+    history = getattr(response, "history", None)  # httpx, requests, aiohttp
+    if isinstance(history, list | tuple) and history:
+        first = getattr(cast(list[object], history)[0], "url", None)
+        return str(first) if first else None
+    meta = getattr(response, "meta", None)  # Scrapy keeps redirect_urls in the request meta
+    if isinstance(meta, dict):
+        redirects = cast(dict[str, object], meta).get("redirect_urls")
+        if isinstance(redirects, list) and redirects:
+            return str(cast(list[object], redirects)[0])
+    return None
 
 
 def _headers(headers: object) -> list[tuple[str, str]]:

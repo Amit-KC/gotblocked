@@ -95,12 +95,30 @@ def normalize_headers(headers: HeadersLike) -> dict[str, str]:
 class Page:
     """One response, decoded once. Expensive parts (title, visible text) are lazy."""
 
-    __slots__ = ("_body", "_title", "_visible", "headers", "raw", "status", "text", "url")
+    __slots__ = (
+        "_body",
+        "_title",
+        "_visible",
+        "headers",
+        "raw",
+        "requested_url",
+        "status",
+        "text",
+        "url",
+    )
 
-    def __init__(self, status: int, headers: HeadersLike, body: BodyLike, url: str | None) -> None:
+    def __init__(
+        self,
+        status: int,
+        headers: HeadersLike,
+        body: BodyLike,
+        url: str | None,
+        requested_url: str | None = None,
+    ) -> None:
         self.status = status
         self.headers = normalize_headers(headers)
         self.url = url
+        self.requested_url = requested_url
         self._body: str | bytes = body or ""
         self.raw = self._decode_window()
         """The first SCAN_CHARS of the body, as received."""
@@ -178,6 +196,29 @@ class Page:
             stripped = _TAG_RE.sub(" ", strip_invisible(self.raw))
             self._visible = _SPACE_RE.sub(" ", html.unescape(stripped)).strip()
         return self._visible
+
+    def full_visible_text(self) -> str:
+        """`visible_text` over the whole body, not just the scan window.
+
+        Slower on large pages: only for checks that are already almost decided, such
+        as "this page asks for JavaScript; is there really nothing else to read?". A
+        page with a huge <head> can have all its text after the window.
+        """
+        body = self._body
+        if len(body) <= SCAN_CHARS:
+            return self.visible_text
+        if isinstance(body, bytes):
+            text = body.decode("utf-8", errors="replace")
+            for charset in self._charsets(body[:SCAN_CHARS]):
+                try:
+                    text = body.decode(charset, errors="replace")
+                    break
+                except LookupError:
+                    continue
+        else:
+            text = body
+        stripped = _TAG_RE.sub(" ", strip_invisible(text))
+        return _SPACE_RE.sub(" ", html.unescape(stripped)).strip()
 
     def header(self, name: str) -> str | None:
         return self.headers.get(name)

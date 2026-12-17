@@ -133,39 +133,41 @@ def _parser() -> argparse.ArgumentParser:
 
 def _check(args: argparse.Namespace) -> int:
     try:
-        status, headers, body, url = _check_input(args)
+        status, headers, body, url, requested = _check_input(args)
     except (CaptureError, OSError, ValueError, tomllib.TOMLDecodeError) as err:
         print(f"gotblocked: error: {err}", file=sys.stderr)
         return 2
-    verdict = inspect(status, headers, body, url=url, expect=args.expect)
+    verdict = inspect(status, headers, body, url=url, requested_url=requested, expect=args.expect)
     print(json.dumps(verdict_dict(verdict, status)) if args.json else format_verdict(verdict))
     return 0 if verdict.ok else 1
 
 
 def _check_input(
     args: argparse.Namespace,
-) -> tuple[int, list[tuple[str, str]], bytes, str | None]:
+) -> tuple[int, list[tuple[str, str]], bytes, str | None, str | None]:
+    """(status, headers, body, final url, requested url) for the target."""
     target: str = args.target
     headers = [_parse_header(h) for h in args.header]
     if target.startswith(("http://", "https://")):
         resp = fetch(target, user_agent=args.user_agent, timeout=args.timeout)
-        return resp.status, resp.headers + headers, resp.body, resp.final_url
+        return resp.status, resp.headers + headers, resp.body, resp.final_url, resp.url
     if "://" in target:
         raise ValueError(f"only http(s) URLs can be fetched, not {target!r}")
 
     if target == "-":
-        return args.status or 200, headers, sys.stdin.buffer.read(), args.url
+        return args.status or 200, headers, sys.stdin.buffer.read(), args.url, None
     path = Path(target)
     body = path.read_bytes()
-    status, url = args.status, args.url
+    status, url, requested = args.status, args.url, None
     meta_path = path.with_name(path.stem + ".meta.toml")
     if meta_path.exists():  # a corpus fixture: use its recorded response
         meta = tomllib.loads(meta_path.read_text("utf-8"))
         source = meta.get("source", {})
         status = status or source.get("status")
         url = url or source.get("final_url") or source.get("url")
+        requested = source.get("url")
         headers = [(str(k), str(v)) for k, v in meta.get("headers", {}).items()] + headers
-    return status or 200, headers, body, url
+    return status or 200, headers, body, url, requested
 
 
 def _parse_header(text: str) -> tuple[str, str]:

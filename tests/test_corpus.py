@@ -44,8 +44,12 @@ class Fixture:
         source = self.meta["source"]
         return str(source.get("final_url", source["url"]))
 
+    @property
+    def requested_url(self) -> str:
+        return str(self.meta["source"]["url"])
+
     def page(self) -> Page:
-        return Page(self.status, self.headers, self.body, self.url)
+        return Page(self.status, self.headers, self.body, self.url, self.requested_url)
 
 
 def _metas() -> list[Path]:
@@ -105,7 +109,7 @@ def test_fixture_is_well_formed(fx: Fixture) -> None:
 @pytest.mark.parametrize("fx", _fixtures(), ids=_ids)
 def test_fixture_verdict(fx: Fixture) -> None:
     expected: dict[str, Any] = fx.meta["expected"]
-    v = inspect(fx.status, fx.headers, fx.body, url=fx.url)
+    v = inspect(fx.status, fx.headers, fx.body, url=fx.url, requested_url=fx.requested_url)
     got = (v.kind.value, v.vendor or "", v.retryable)
     want = (expected["kind"], expected["vendor"], expected["retryable"])
     assert got == want, f"evidence: {v.evidence}"
@@ -137,6 +141,6 @@ def test_every_rule_has_a_fixture(rule: Rule) -> None:
     ids=_ids,
 )
 def test_vendor_challenges_are_named_by_their_vendor(fx: Fixture) -> None:
-    v = inspect(fx.status, fx.headers, fx.body, url=fx.url)
+    v = inspect(fx.status, fx.headers, fx.body, url=fx.url, requested_url=fx.requested_url)
     assert v.vendor == fx.vendor
     assert v.kind is not Kind.OK

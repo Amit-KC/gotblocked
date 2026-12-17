@@ -145,3 +145,17 @@ def test_unknown_objects_are_rejected() -> None:
 
     with pytest.raises(TypeError, match="status"):
         inspect_response(NoStatus())
+
+
+def test_scrapy_redirect_to_login() -> None:
+    from scrapy import Request
+
+    request = Request(
+        "https://shop.example/login", meta={"redirect_urls": ["https://shop.example/orders"]}
+    )
+    resp = HtmlResponse(url=request.url, status=200, body=HEALTHY, request=request)
+    assert inspect_response(resp).kind is Kind.LOGIN_WALL
+    direct = Request("https://shop.example/login")
+    assert inspect_response(
+        HtmlResponse(url=direct.url, status=200, body=HEALTHY, request=direct)
+    ).ok

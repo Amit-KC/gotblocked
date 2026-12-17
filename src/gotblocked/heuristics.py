@@ -7,7 +7,7 @@ calling a healthy page blocked is worse than missing a block.
 from __future__ import annotations
 
 import re
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlsplit
 
 from gotblocked.page import Page
 from gotblocked.verdict import Kind
@@ -24,6 +24,10 @@ _JS_PHRASE_RE = re.compile(
 _LOGIN_PATH_RE = re.compile(
     r"/(?:log-?in|sign-?in|signin|login|auth/login|accounts/login|session/new|sso)(?:/|$)", re.I
 )
+_RETURN_TO_KEYS = frozenset(
+    {"next", "destination", "continue", "goto", "came_from", "service", "target", "from", "back"}
+)
+"""Query parameters that send you back after logging in: /login?next=/orders."""
 _DENIED_TITLE_RE = re.compile(r"^\s*(?:access denied|forbidden|403 forbidden)\b", re.I)
 _NOT_FOUND_TITLE_RE = re.compile(
     r"^\s*(?:error\s*)?(?:404\b|(?:the\s+)?page\s+(?:was\s+)?not\s+found|not\s+found\b)", re.I
@@ -45,19 +49,46 @@ def asks_for_javascript(text: str) -> bool:
     return False
 
 
+def _has_return_to(url: str) -> bool:
+    for key, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True):
+        k = key.lower()
+        if k in _RETURN_TO_KEYS or "redirect" in k or "return" in k or k.endswith(("url", "uri")):
+            return True
+    return False
+
+
+def _sent_to_login(page: Page) -> bool:
+    """Whether the response sends you to a login page instead of the content.
+
+    A redirect to a login URL is evidence on its own. A final URL that is a login page
+    counts when you asked for something else, or when it says where to send you back.
+    A crawler that requests /login itself got the page it asked for.
+    """
+    location = page.header("location")
+    if 300 <= page.status < 400 and location and _LOGIN_PATH_RE.search(urlsplit(location).path):
+        return True
+    url = page.url
+    if not (url and _LOGIN_PATH_RE.search(urlsplit(url).path)):
+        return False
+    requested = page.requested_url
+    if requested and not _LOGIN_PATH_RE.search(urlsplit(requested).path):
+        return True
+    return _has_return_to(url)
+
+
 def check(page: Page) -> tuple[Kind, str] | None:
     """(kind, evidence) for a page that isn't what it claims, else None."""
     if 200 <= page.status < 300 and page.status not in (204, 205) and page.is_empty:
         return Kind.EMPTY, "heuristic:empty-body"
 
-    for target in (page.url, page.header("location")):
-        if target and _LOGIN_PATH_RE.search(urlsplit(target).path):
-            return Kind.LOGIN_WALL, "heuristic:login-url"
+    if _sent_to_login(page):
+        return Kind.LOGIN_WALL, "heuristic:login-url"
 
     if (
         asks_for_javascript(page.raw)
         and len(page.visible_text) <= JS_SHELL_MAX_VISIBLE_CHARS
         and asks_for_javascript(page.visible_text)
+        and len(page.full_visible_text()) <= JS_SHELL_MAX_VISIBLE_CHARS
     ):
         return Kind.JS_REQUIRED, "heuristic:javascript-shell"
 

@@ -151,6 +151,44 @@ def test_login_redirects() -> None:
     assert inspect(200, None, HEALTHY, url="https://blog.example/loginless-design").ok
 
 
+def test_login_page_requested_directly_is_the_page() -> None:
+    assert inspect(200, None, HEALTHY, url="https://shop.example/login/").ok
+    assert inspect(200, None, HEALTHY, url="https://shop.example/signin?lang=en").ok
+    for query in ("next=%2Forders", "redirect_uri=x", "returnUrl=%2F", "destination=node/1"):
+        v = inspect(200, None, HEALTHY, url=f"https://shop.example/login?{query}")
+        assert v.kind is Kind.LOGIN_WALL, query
+
+
+def test_redirect_from_content_to_login() -> None:
+    v = inspect(
+        200,
+        None,
+        HEALTHY,
+        url="https://shop.example/login",
+        requested_url="https://shop.example/orders",
+    )
+    assert v.kind is Kind.LOGIN_WALL
+    same = "https://shop.example/login"
+    assert inspect(200, None, HEALTHY, url=same, requested_url=same).ok
+
+
+def test_location_only_counts_on_a_redirect() -> None:
+    assert inspect(200, {"Location": "/login"}, HEALTHY).ok
+    assert inspect(303, {"Location": "https://sso.example/login"}, "").kind is Kind.LOGIN_WALL
+
+
+def test_javascript_shell_looks_past_the_scan_window() -> None:
+    notice = "<noscript>Please enable JavaScript.</noscript>"
+    # The notice is early, but the content comes after the 64 KB window.
+    head = "<html><body>" + notice + "<script>" + "x" * 70_000 + "</script>"
+    real_page = head + "<p>Real words here.</p>" * 100 + "</body></html>"
+    assert inspect(200, None, real_page).ok
+    assert inspect(200, None, real_page.encode()).ok
+    # A real shell with a huge inline script after its notice is still a shell.
+    shell = "<html><body>" + notice + "<script>" + "x" * 70_000 + "</script></body></html>"
+    assert inspect(200, None, shell).kind is Kind.JS_REQUIRED
+
+
 def test_empty_body() -> None:
     v = inspect(200, None, "  \n ")
     assert (v.kind, v.retryable) == (Kind.EMPTY, True)

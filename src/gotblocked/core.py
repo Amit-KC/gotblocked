@@ -19,21 +19,24 @@ def inspect(
     body: BodyLike = None,
     *,
     url: str | None = None,
+    requested_url: str | None = None,
     expect: Expect | None = None,
 ) -> Verdict:
     """Tell whether a response is the page you asked for.
 
     `status`, `headers` and `body` come straight from your HTTP client: headers as
-    a dict or a list of (name, value) pairs, body as str or bytes. Pass the final
-    `url` (after redirects) to catch redirects to a login page. Pass
-    `expect="json"` for API calls: an HTML page where JSON was expected is then
-    reported as a block, and JSON bodies are never read as block pages.
+    a dict or a list of (name, value) pairs, body as str or bytes.
+
+    Pass the final `url` (after redirects), and the `requested_url` if the client
+    followed redirects, to catch being sent to a login page. Pass `expect="json"`
+    for API calls: an HTML page where JSON was expected is then reported as a
+    block, and JSON bodies are never read as block pages.
 
     Pure function: it never fetches, retries or waits.
     """
     if expect not in (None, "html", "json"):
         raise ValueError(f"expect must be 'html', 'json' or None, not {expect!r}")
-    page = Page(status, headers, body, url)
+    page = Page(status, headers, body, url, requested_url)
     retry_after = parse_retry_after(page.header("retry-after"))
 
     def verdict(
