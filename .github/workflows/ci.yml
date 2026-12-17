@@ -24,6 +24,7 @@ jobs:
       - run: uv run pyright
 
   test:
+    name: test (${{ matrix.os }}, ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
     # macOS is optional: GitHub's macOS runners are sometimes unavailable for long
     # stretches, and that shouldn't fail the build. gotblocked is pure Python, so
