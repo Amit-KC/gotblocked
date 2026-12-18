@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3
 
 New rules from a sweep of the top 500 sites (see `EVALUATION.md`):
 

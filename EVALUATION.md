@@ -6,8 +6,8 @@ This file can.
 
 ## Headline
 
-On a held-out sample of 21,791 pages from Common Crawl, the current version (on
-`main`, not yet released) flagged **1.0%** of pages. **97.2%** of those flags really
+On a held-out sample of 21,791 pages from Common Crawl, gotblocked (the code released
+as 0.1.2, measured just before its `one-moment-please` rule was added) flagged **1.0%** of pages. **97.2%** of those flags really
 weren't the page (95% CI 94.1–98.7%), and it missed **3.3%** of pages that weren't
 the page (95% CI 1.8–6.0%).
 
@@ -120,7 +120,7 @@ with plenty of readable text were accepted after automatic checks.
   challenge on two Russian registrars. **The 4 pages without their vendor** were a
   newer DataDome variant, two Akamai edge-generated deny pages with custom designs,
   and CloudFront's "Request blocked" page. Rules for all of these were added after
-  the sweep (unreleased), so the table above is for 0.1.2.
+  the sweep, in 0.1.3, so the table above is for 0.1.2.
 - **Soft-404s are the weak spot.** 56 of 65 made-up pages that answered with a 200
   look like normal pages from one response. Comparing against a known-missing page
   of the same site is the planned fix.
