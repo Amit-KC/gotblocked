@@ -12,7 +12,7 @@ for. `gotblocked` tells you which one you got.
 | Captcha or slider "punish" page | 200 | Rate-limited by behaviour. Slow down. | `challenge` |
 | "Please enable JavaScript" app shell | 200 | Needs a browser. Retrying won't help. | `js_required` |
 | "Not found" page styled like a real one | 200 | A soft-404. Don't retry. | `soft_404` |
-| Redirect to a login page | 200 | Gated content. | `login_wall` |
+| A sign-in form, or a redirect to one | 200 | Gated content. | `login_wall` |
 | The real page | 200 | Success. | `ok` |
 
 ```python
@@ -149,9 +149,10 @@ spider, a polite httpx crawler and a RAG filter.
 2. **Status code.** 404 and 410 are `gone`. 429, and 503 with `Retry-After`, are
    `rate_limited`. 408 and 5xx are retryable errors; other 4xx are not.
 3. **Generic heuristics,** always `low` confidence: an empty body, a redirect to a
-   login URL, a page that asks for JavaScript and has almost nothing else to read, a
-   JavaScript app shell with nothing but its title, and "Access Denied" or "Not Found"
-   titles on a 200.
+   login URL, a sign-in form served instead of the content (a password field, a sign-in
+   title and little else to read), a page that asks for JavaScript and has almost
+   nothing else to read, a JavaScript app shell with nothing but its title, and
+   "Access Denied" or "Not Found" titles on a 200.
 
 **Rules match the challenge, never the vendor.** Protection vendors load their
 scripts on every page, healthy ones included. Cloudflare's

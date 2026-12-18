@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.6
+
+- **Fix: the `app-shell` check missed app shells with inline scripts.** The faster
+  version shipped in 0.1.4 and 0.1.5 read `<` in script code (`if (i<n)`) as a tag and
+  counted the code as readable text. On Common Crawl it flagged 171 pages where the
+  check as measured flags 198. It now skips script, style and comment blocks whole.
+- **Login walls served with a 200** (`heuristic:sign-in-form`): a sign-in form at the
+  URL you asked for, instead of the content. It takes a password field, sign-in
+  wording in the title (20+ languages) and at most 3,000 characters of readable
+  text: about 8% of pages have a password field in a header or modal. A login page
+  you asked for directly stays `ok`.
+- **Login URLs** now include files like `login.php`, `wp-login.php` and
+  `login_form.jsp`, and `/sign_in` and `signon` paths, so redirects to them with a
+  return address are login walls.
+- On Common Crawl these flag 84 more pages, all login walls when checked; the share of
+  random `ok` pages that aren't the page fell to about 1.7%.
+
 ## 0.1.5
 
 - **Soft-404s: per-site baselines.** `Baseline.learn(missing=[...], real=[...])` learns

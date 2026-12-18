@@ -81,8 +81,19 @@ Across both files, 25 of 594 sampled `ok` pages weren't the real page:
   **Since added:** an `app-shell` heuristic for silent app shells: a JavaScript
   framework page with nothing but its title. Rescored on the labelled samples it
   catches 7 of the 12 shells missed above and flags none of the 569 labelled real
-  pages; on the full files it flags about 0.9% of pages, and 49 of 50 checked by hand
-  were app shells.
+  pages; on the full files it flags about 0.9% of pages, and 49 of 50 checked were
+  app shells. (0.1.4 and 0.1.5 shipped a faster version of it that counted script
+  code as text and flagged 28 fewer of these pages; fixed in 0.1.6.)
+
+  **Also added:** login walls served with a 200: a sign-in form at the URL asked for,
+  instead of the content. About 8% of all pages have a password field (header and
+  modal logins), so it also takes sign-in wording in the title and at most 3,000
+  characters of readable text. On the two files it flags 61 pages, all of them
+  sign-in walls when checked (forum logins, "Login Required" pages, single sign-on);
+  a wider login-URL pattern (`login.php`, `wp-login.php`, `/sign_in`) catches 23 more.
+  With these checks, about 1.7% of the random `ok` samples are still not the page
+  (from 3.3–5.1%). Its thresholds were chosen by looking at both files, so that
+  number isn't a held-out measurement.
 
   **Also added:** a `one-moment-please` rule. Over *every* page of both files, not
   just the samples, it matches 510 pages in file 1 (2.3%) and 77 in file 2, all of

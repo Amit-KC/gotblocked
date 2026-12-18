@@ -263,9 +263,84 @@ def test_not_app_shells(page: str) -> None:
     assert inspect(200, None, page).ok
 
 
+def test_app_shell_with_comparisons_in_its_script() -> None:
+    # script code full of "<" must not be counted as readable text
+    script = "<script>for(var i=0;i<n;i++){if(a<b){x=y}}/* <b>not text</b> */</script>"
+    shell = (
+        f'<html><title>Shop</title><body><div id="root"></div>{script}'
+        "<!-- <p>a comment, not text either, however long it is</p> --></body></html>"
+    )
+    assert inspect(200, None, shell).kind is Kind.JS_REQUIRED
+
+
 def test_app_shell_only_on_success() -> None:
     shell = '<html><title>X</title><body><div id="root"></div></body></html>'
     assert inspect(404, None, shell).kind is Kind.GONE
+
+
+SIGN_IN_FORM = (
+    "<form method=post><label>Email</label><input type=email name=user>"
+    "<label>Password</label><input type='password' name=pass><button>Sign in</button></form>"
+)
+
+
+def sign_in_page(title: str) -> str:
+    return (
+        f"<html><title>{title}</title><body><nav>Home Shop Help</nav>{SIGN_IN_FORM}</body></html>"
+    )
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Sign In | Example Shop",
+        "Forum \u2022 Anmelden",
+        "\u7528\u6237\u767b\u5f55",
+        "Login Required",
+    ],
+)
+def test_sign_in_form_instead_of_the_content(title: str) -> None:
+    v = inspect(200, None, sign_in_page(title), url="https://shop.example/orders/123")
+    assert (v.kind, v.evidence, v.confidence) == (
+        Kind.LOGIN_WALL,
+        ("heuristic:sign-in-form",),
+        Confidence.LOW,
+    )
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://shop.example/login",
+        "https://shop.example/wp-login.php",
+        "https://shop.example/sign_in",
+    ],
+)
+def test_a_login_page_you_asked_for_is_the_page(url: str) -> None:
+    assert inspect(200, None, sign_in_page("Sign In | Example Shop"), url=url).ok
+
+
+def test_login_files_with_a_return_address_are_login_walls() -> None:
+    url = "https://forum.example/phpBB/login.php?redirect=posting.php"
+    v = inspect(200, None, sign_in_page("Log in"), url=url)
+    assert (v.kind, v.evidence) == (Kind.LOGIN_WALL, ("heuristic:login-url",))
+
+
+def test_pages_with_a_login_box_are_not_login_walls() -> None:
+    article = "<p>" + "Real article text about birds and their songs. " * 120 + "</p>"
+    # a normal page with a login box in its header
+    header_box = f"<html><title>Birds of Nepal</title><body>{SIGN_IN_FORM}{article}</body></html>"
+    assert inspect(200, None, header_box, url="https://birds.example/nepal").ok
+    # a login widget heading isn't enough: the title must say sign in
+    widget = f"<html><title>News</title><body><h1>Log in</h1>{SIGN_IN_FORM}</body></html>"
+    assert inspect(200, None, widget, url="https://news.example/item").ok
+    # a long article about signing in
+    title = "<title>How to log in to your bank</title>"
+    guide = f"<html>{title}<body>{SIGN_IN_FORM}{article}</body></html>"
+    assert inspect(200, None, guide, url="https://help.example/banking").ok
+    # no password field
+    no_form = "<html><title>Sign in</title><body><a href=/sso>Continue with SSO</a></body></html>"
+    assert inspect(200, None, no_form, url="https://app.example/dashboard").ok
 
 
 def test_empty_body() -> None:

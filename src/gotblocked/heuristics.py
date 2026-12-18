@@ -34,11 +34,11 @@ _APP_MARKERS = (
     'type="module"',
 )
 """Signs of a page rendered by a JavaScript framework: its mount point or its bundle."""
-_TEXT_AFTER_TAG_RE = re.compile(r"<(/?)([a-zA-Z][\w:-]*)[^>]*>([^<]*[^<\s][^<]*)")
-"""A tag followed by a text node with something besides whitespace in it."""
+_NEXT_TAG_RE = re.compile(r"<(!--|/?[a-zA-Z][\w:-]*)")
 _HIDDEN_TAGS = frozenset({"script", "style", "template", "svg", "title"})
 """Blocks whose text isn't read: the same ones `visible_text` leaves out, so the quick
 count and the exact measurement agree on what counts."""
+_BLOCK_END_RE = {tag: re.compile(rf"</{tag}\s*>", re.I) for tag in _HIDDEN_TAGS}
 _CONTENT_START_RE = re.compile(r"</title\s*>|<body\b|</head\s*>", re.I)
 
 _JS_PHRASE_RE = re.compile(
@@ -48,8 +48,27 @@ _JS_PHRASE_RE = re.compile(
     re.I,
 )
 _LOGIN_PATH_RE = re.compile(
-    r"/(?:log-?in|sign-?in|signin|login|auth/login|accounts/login|session/new|sso)(?:/|$)", re.I
+    r"/(?:wp-)?(?:log[-_]?in|sign[-_]?in|log[-_]?on|sign[-_]?on|auth/login|accounts/login"
+    r"|session/new|sso)(?:[._-][\w.-]*)?(?:/|$)",
+    re.I,
 )
+"""A login page's path: /login, /signin, /sign_in, and files like login.php, wp-login.php
+or login_form.jsp."""
+
+SIGN_IN_MAX_TEXT = 3000
+"""Readable characters a sign-in page may have (menus and footers included). Measured on
+Common Crawl: every page under it with a password field and a sign-in title was a sign-in
+page; above it, articles about signing in start to appear."""
+_PASSWORD_INPUT_RE = re.compile(r"<input\b[^>]*\btype\s*=\s*[\"']?password", re.I)
+_SIGN_IN_TITLE_RE = re.compile(
+    r"(?<![a-z])(?:sign[ -]?in|log[ -]?in|login|log[ -]?on|member login|anmelden|einloggen"
+    r"|connexion|se connecter|iniciar sesi[oó]n|acceder|entrar|accedi|inloggen|logga in"
+    r"|zaloguj|σύνδεση|войти|вход|авторизация|giriş)(?![a-z])"
+    r"|ログイン|登录|登入|로그인",
+    re.I,
+)
+"""Sign-in wording, in the languages seen most. Word boundaries don't work around CJK
+scripts, so those are matched as plain strings."""
 _RETURN_TO_KEYS = frozenset(
     {"next", "destination", "continue", "goto", "came_from", "service", "target", "from", "back"}
 )
@@ -109,21 +128,53 @@ def _sent_to_login(page: Page) -> bool:
 
 
 def _has_more_text(html: str, limit: int) -> bool:
-    """Whether the page's visible text nodes add up to more than `limit` characters.
+    """Whether the page's readable text adds up to more than `limit` characters.
 
-    Counts straight from the HTML, skipping script, style and similar blocks, and stops
-    as soon as the limit is passed: a real page gets there within a few nodes.
+    Walks the tags in order, jumping over script, style, template, svg and title blocks
+    and comments as whole blocks (script code often contains "<", so looking only at
+    the text after each tag would count code as text). Stops as soon as the limit is
+    passed: a real page gets there within a few text nodes.
     """
     start = m.end() if (m := _CONTENT_START_RE.search(html)) else 0
     seen = 0
-    for node in _TEXT_AFTER_TAG_RE.finditer(html, start):
-        closing, tag, text = node.groups()
-        if not closing and tag.lower() in _HIDDEN_TAGS:
-            continue
-        seen += len(text.strip())
+    pos = start
+    while (tag := _NEXT_TAG_RE.search(html, pos)) is not None:
+        seen += len(html[pos : tag.start()].strip())
         if seen > limit:
             return True
-    return False
+        token = tag.group(1)
+        if token == "!--":
+            close = html.find("-->", tag.end())
+            pos = len(html) if close == -1 else close + 3
+            continue
+        gt = html.find(">", tag.end())
+        if gt == -1:
+            return seen > limit
+        name = token.lower()
+        if name in _HIDDEN_TAGS:
+            block_end = _BLOCK_END_RE[name].search(html, gt + 1)
+            pos = len(html) if block_end is None else block_end.end()
+        else:
+            pos = gt + 1
+    seen += len(html[pos:].strip())
+    return seen > limit
+
+
+def is_sign_in_wall(page: Page) -> bool:
+    """A sign-in form served at the URL you asked for, instead of the content.
+
+    A password field alone means nothing: about 8% of pages have one in a header or a
+    modal. It takes sign-in wording in the <title> (a heading isn't enough: login
+    widgets have their own) and little else to read. A login page you asked for
+    directly is the page you asked for, so login URLs are left to the URL check.
+    """
+    if not 200 <= page.status < 300 or "password" not in page.lowered:
+        return False
+    if not _SIGN_IN_TITLE_RE.search(page.title) or is_login_url(page.url):
+        return False
+    if not (_PASSWORD_INPUT_RE.search(page.raw) or _PASSWORD_INPUT_RE.search(page.full_text)):
+        return False
+    return len(page.full_visible_text()) <= SIGN_IN_MAX_TEXT
 
 
 def is_app_shell(page: Page) -> bool:
@@ -153,6 +204,9 @@ def check(page: Page) -> tuple[Kind, str] | None:
 
     if _sent_to_login(page):
         return Kind.LOGIN_WALL, "heuristic:login-url"
+
+    if is_sign_in_wall(page):
+        return Kind.LOGIN_WALL, "heuristic:sign-in-form"
 
     if (
         asks_for_javascript(page.lowered, lowered=True)
