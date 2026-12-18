@@ -76,6 +76,11 @@ def asks_for_javascript(text: str, *, lowered: bool = False) -> bool:
     return False
 
 
+def is_login_url(url: str | None) -> bool:
+    """Whether `url` points at a login page (/login, /signin, /accounts/login...)."""
+    return bool(url) and _LOGIN_PATH_RE.search(urlsplit(url or "").path) is not None
+
+
 def _has_return_to(url: str) -> bool:
     for key, _ in parse_qsl(urlsplit(url).query, keep_blank_values=True):
         k = key.lower()

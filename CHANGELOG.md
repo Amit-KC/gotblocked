@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- **Soft-404s: per-site baselines.** `Baseline.learn(missing=[...], real=[...])` learns
+  what a site sends for a URL that can't exist; `inspect(..., baseline=...)` and
+  `inspect_response(..., baseline=...)` then report pages that look like it, or are
+  sent where it was sent, as `soft_404`. It stays silent when a site's real pages look
+  like its missing page (app shells). On held-out sites it caught 70% of soft-404s
+  with the homepage as the real page and 92% with an inner page (19% without), and
+  called at most 1 of 267 real pages a soft-404. `Fingerprint` is exported too.
+- **Fix:** `gotblocked check` and `gotblocked capture` crashed on URLs with non-ASCII
+  characters. They're now encoded as a browser would (percent-encoding, IDNA).
+- `benchmarks/sweep_top_sites.py`: `--probes`, `--inner` (real pages from the
+  sitemap, else the homepage's links), `--skip`, `--exclude-file`; one odd URL or site
+  no longer ends a sweep. `benchmarks/eval_baseline.py` scores baselines.
+
 ## 0.1.4
 
 - **Fix: `inspect()` could hang.** Pages with characters that grow when lowercased

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import subprocess
 import sys
@@ -9,6 +10,7 @@ import threading
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -25,14 +27,27 @@ class _Sites(BaseHTTPRequestHandler):
         rest = "/" + rest
         headers: list[tuple[str, str]] = [("Content-Type", "text/html")]
         status, body = 404, b"<title>Not Found</title>"
+        host = self.headers["Host"]
         if rest == "/robots.txt":
             status, body = {
-                "healthy": (200, b"User-agent: *\nAllow: /\n"),
+                "healthy": (
+                    200,
+                    f"User-agent: *\nAllow: /\nSitemap: http://{host}/healthy/sitemap.xml\n".encode(),
+                ),
                 "challenged": (200, b"User-agent: *\nDisallow: /challenged/gotblocked-probe\n"),
                 "down": (500, b""),
                 "gated": (404, b""),
             }[site]
             headers = [("Content-Type", "text/plain")]
+        elif site == "healthy" and rest == "/sitemap.xml":
+            locs = "".join(
+                f"<url><loc>http://{host}/healthy/{p}</loc></url>"
+                for p in ("", "about", "shop/hat")
+            )
+            status, body = 200, f"<urlset>{locs}</urlset>".encode()
+            headers = [("Content-Type", "application/xml")]
+        elif site == "healthy" and rest in ("/about", "/shop/hat"):
+            status, body = 200, HEALTHY
         elif site in ("healthy", "challenged") and rest == "/":
             status, body = (200, HEALTHY) if site == "healthy" else (403, CHALLENGE)
             if site == "challenged":
@@ -112,3 +127,25 @@ def test_sweep_end_to_end(server: str, tmp_path: Path) -> None:
     groups = json.loads((out / "saved.json").read_text())
     assert groups[rows[f"{server}/challenged/"]["id"]] == "flag"
     assert groups[rows[f"{server}/healthy/"]["id"]] in ("ok-sample", "small-ok")
+
+
+def test_sweep_takes_inner_pages_from_the_sitemap(server: str, tmp_path: Path) -> None:
+    archive_iterator: Any = importlib.import_module("warcio.archiveiterator").ArchiveIterator
+
+    sites = tmp_path / "sites.txt"
+    sites.write_text(f"{server}/healthy\n")
+    warc = tmp_path / "sweep.warc.gz"
+    _run(
+        str(ROOT / "benchmarks/sweep_top_sites.py"),
+        "--sites-file", str(sites), "--out", str(warc), "--delay", "0",
+        "--probes", "2", "--inner", "2",
+    )  # fmt: skip
+    roles: dict[str, list[str]] = {}
+    with warc.open("rb") as fh:
+        for record in archive_iterator(fh):
+            if record.rec_type == "response":
+                role = record.rec_headers.get_header("X-Sweep-Role")
+                roles.setdefault(role, []).append(record.rec_headers.get_header("X-Requested-URI"))
+    assert sorted(roles["inner"]) == [f"{server}/healthy/about", f"{server}/healthy/shop/hat"]
+    assert len(roles["probe"]) == 2
+    assert roles["home"] == [f"{server}/healthy/"]

@@ -93,6 +93,34 @@ evidence  rule:cloudflare-challenge
 or `-` for stdin, and `--json` for machine-readable output. It exits with 0 for the
 page, 1 for not the page and 2 for an error.
 
+### Soft-404s: per-site baselines
+
+A made-up or deleted URL that answers 200 with a normal-looking page can't be caught
+from one response. Compared with what the same site sends for a URL that surely
+doesn't exist, it can. Fetch two reference pages, build a baseline, and pass it in:
+
+```python
+from gotblocked import Baseline, inspect_response
+
+missing = client.get("https://shop.example/gotblocked-probe-7f3k")  # can't exist
+real = client.get("https://shop.example/about")  # a real inner page
+base = Baseline.learn(missing=[missing], real=[real])
+
+v = inspect_response(client.get(url), baseline=base)  # soft_404 if it looks missing
+```
+
+It catches pages that look like the site's "not found" page, and requests sent to
+the same place a made-up URL is sent (the homepage, a locale landing page). Use a
+real **inner** page, not only the homepage: on many sites the homepage looks like the
+missing page, and then the baseline stays silent rather than guess. The same goes
+for sites that answer every URL with one app shell. gotblocked still fetches nothing:
+you choose and fetch the reference pages, once per site.
+
+On sites it was never tuned on, a baseline caught 70% of soft-404s with the homepage
+as the real page and 92% with an inner page (19% without one), and called at most 1
+of 267 real pages a soft-404. See
+[EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
+
 ### Scrapy
 
 ```python
@@ -170,9 +198,9 @@ badly.
 
 ## Limits
 
-- **Soft-404s on single-page apps can't be seen from one response.** Many large
-  apps send the same app shell for real and missing pages. Only
-  comparing with a known-missing URL can tell them apart, which is planned.
+- **Soft-404s can't be seen from one response.** A per-site baseline (above) catches
+  most of them. Sites that answer every URL, real or not, with the same app shell
+  can't be told apart from their HTML at all.
 - **Content loaded after the page mounts** (an empty product grid that fills in
   from an API) looks like a normal page.
 - **Blocks can be intermittent and client-specific.** The same URL can be fine for

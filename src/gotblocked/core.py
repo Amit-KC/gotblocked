@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from gotblocked import heuristics
 from gotblocked.engine import RETRYABLE_KINDS, first_match
 from gotblocked.page import BodyLike, HeadersLike, Page
 from gotblocked.status import parse_retry_after, status_kind
 from gotblocked.verdict import Confidence, Kind, Verdict
+
+if TYPE_CHECKING:
+    from gotblocked.baseline import Baseline
 
 Expect = Literal["html", "json"]
 
@@ -21,6 +24,7 @@ def inspect(
     url: str | None = None,
     requested_url: str | None = None,
     expect: Expect | None = None,
+    baseline: Baseline | None = None,
 ) -> Verdict:
     """Tell whether a response is the page you asked for.
 
@@ -31,6 +35,9 @@ def inspect(
     followed redirects, to catch being sent to a login page. Pass `expect="json"`
     for API calls: an HTML page where JSON was expected is then reported as a
     block, and JSON bodies are never read as block pages.
+
+    Pass a `baseline` (see gotblocked.Baseline) to catch soft-404s: made-up or deleted
+    URLs that answer 200 with a normal-looking page.
 
     Pure function: it never fetches, retries or waits.
     """
@@ -80,6 +87,11 @@ def inspect(
         )
     if json_body:
         return verdict(Kind.OK, f"status:{status}", confidence=_status_confidence(status))
+
+    # The site's own baseline, when given: does this look like its "missing" page?
+    if baseline is not None and (found := baseline.check(page)):
+        kind, evidence, confidence = found
+        return verdict(kind, evidence, confidence=confidence)
 
     # Layer 3: generic heuristics, low confidence.
     if found := heuristics.check(page):

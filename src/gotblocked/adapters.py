@@ -15,20 +15,36 @@ gotblocked keeps zero dependencies and costs nothing to import.
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
 
 from gotblocked.core import Expect, inspect
+from gotblocked.page import Page
 from gotblocked.verdict import Verdict
 
+if TYPE_CHECKING:
+    from gotblocked.baseline import Baseline
 
-def inspect_response(response: object, *, expect: Expect | None = None) -> Verdict:
+
+def inspect_response(
+    response: object, *, expect: Expect | None = None, baseline: Baseline | None = None
+) -> Verdict:
     """`inspect()` a response from httpx, requests, aiohttp (body already read) or Scrapy."""
     status, headers, body, url = _parts(response, _sync_body(response))
     requested = _requested_url(response)
-    return inspect(status, headers, body, url=url, requested_url=requested, expect=expect)
+    return inspect(
+        status, headers, body, url=url, requested_url=requested, expect=expect, baseline=baseline
+    )
 
 
-async def inspect_response_async(response: object, *, expect: Expect | None = None) -> Verdict:
+def response_page(response: object) -> Page:
+    """A response object as a Page, for building baselines."""
+    status, headers, body, url = _parts(response, _sync_body(response))
+    return Page(status, headers, body, url, _requested_url(response))
+
+
+async def inspect_response_async(
+    response: object, *, expect: Expect | None = None, baseline: Baseline | None = None
+) -> Verdict:
     """Like `inspect_response`, but awaits the body of an aiohttp response first."""
     if _is_aiohttp(response):
         body = await cast(Any, response).read()
@@ -36,7 +52,9 @@ async def inspect_response_async(response: object, *, expect: Expect | None = No
         body = _sync_body(response)
     status, headers, body, url = _parts(response, body)
     requested = _requested_url(response)
-    return inspect(status, headers, body, url=url, requested_url=requested, expect=expect)
+    return inspect(
+        status, headers, body, url=url, requested_url=requested, expect=expect, baseline=baseline
+    )
 
 
 def _is_aiohttp(response: object) -> bool:

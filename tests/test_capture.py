@@ -14,6 +14,7 @@ from gotblocked.capture import (
     Response,
     ScrubReport,
     _response,  # pyright: ignore[reportPrivateUsage]
+    ascii_url,
     brand_of,
     build_fixture,
     decode_body,
@@ -367,6 +368,19 @@ def test_write_and_refuse_overwrite(tmp_path: Path) -> None:
 
 def test_default_name() -> None:
     assert default_name("https://www.shop.example/a/b", TODAY) == "shop.example-20261211"
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://example.es/a\u00f1o", "https://example.es/a%C3%B1o"),
+        ("https://example.es/p?q=ni\u00f1o&x=1", "https://example.es/p?q=ni%C3%B1o&x=1"),
+        ("https://b\u00fccher.example/", "https://xn--bcher-kva.example/"),
+        ("https://example.com/already%20encoded?a=b", "https://example.com/already%20encoded?a=b"),
+    ],
+)
+def test_ascii_url(url: str, expected: str) -> None:
+    assert ascii_url(url) == expected
 
 
 def test_fetch_rejects_non_http() -> None:

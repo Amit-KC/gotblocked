@@ -24,7 +24,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 from gotblocked import __version__
@@ -144,7 +144,7 @@ def fetch(url: str, *, user_agent: str = DEFAULT_USER_AGENT, timeout: float = 30
     """Fetch `url` once. 4xx/5xx responses are returned, not raised."""
     _check_http_url(url)
     request = Request(
-        url,
+        ascii_url(url),
         headers={
             "User-Agent": user_agent,
             "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8",
@@ -194,6 +194,26 @@ def _decompress(raw: bytes, encoding: str) -> bytes:
     except (OSError, EOFError, zlib.error) as err:
         raise CaptureError(f"could not decode {encoding} body: {err}") from err
     raise CaptureError(f"unsupported Content-Encoding: {encoding}")
+
+
+def ascii_url(url: str) -> str:
+    """The URL as an HTTP client must send it: non-ASCII characters percent-encoded and
+    the hostname in IDNA form, as a browser does. urllib refuses anything else."""
+    if url.isascii():
+        return url
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    try:
+        host = host.encode("idna").decode("ascii")
+    except UnicodeError as err:
+        raise CaptureError(f"invalid hostname in {url!r}: {err}") from err
+    netloc = host + (f":{parts.port}" if parts.port else "")
+    if parts.username:
+        netloc = f"{quote(parts.username)}@{netloc}"
+    safe = "/%:@!$&'()*+,;=-._~?"
+    return urlunsplit(
+        (parts.scheme, netloc, quote(parts.path, safe=safe), quote(parts.query, safe=safe), "")
+    )
 
 
 def _check_http_url(url: str) -> None:

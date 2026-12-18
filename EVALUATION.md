@@ -133,6 +133,47 @@ with plenty of readable text were accepted after automatic checks.
 - **One sweep from one place.** Which sites challenge a client depends on its IP
   address and network; a datacenter client would see more challenges.
 
+## Soft-404s: per-site baselines
+
+A `Baseline` learns what a site sends for a URL that can't exist, then calls pages
+that look like it `soft_404`. `benchmarks/eval_baseline.py` scores it on sweeps that
+fetch, per site, the homepage, two made-up URLs and real inner pages (from the
+site's sitemap, else the homepage's links). A baseline is learned from the first
+made-up URL plus one real page, then tested on what it hasn't seen: the second
+made-up URL (when it answers 2xx it's a soft-404 and should be caught) and every
+other real page (which must stay `ok`).
+
+Two sweeps, from a home connection, on 18 December 2026:
+
+- **Tuning:** the 241 sites of the top-500 sweep whose homepage loaded. The redirect
+  rule was generalised and refined by looking at this one, so its numbers are
+  optimistic.
+- **Held out:** Tranco ranks 501–1,000, with every site from earlier sweeps excluded:
+  385 sites, 1,059 pages, real pages from sitemaps. Nothing was tuned on it.
+
+| Real page used | Soft-404s caught (held out) | Without a baseline | Real pages called soft-404 (held out) |
+|---|---|---|---|
+| Homepage | **30 of 43 (70%)** | 8 (19%) | 3 of 267 |
+| An inner page | **11 of 12 (92%)** | 2 | 1 of 135 |
+
+On the tuning sweep: 52 of 62 (84%) with the homepage, 14 of 17 with an inner page.
+
+The flags on real pages, one by one: `linode.com/404/` is the site's own 404 page,
+listed in its sitemap, so `soft_404` is right; Disney+ sends every URL to a "not
+available in your region" page from where the sweep ran, so it isn't the real page,
+only the wrong kind (a geo-block); and `squarespace.com/offers/rei`, an almost empty
+offer page sharing over 85% of its text with the site's 404 page, may be a real
+false alarm. That's at most 1 in 267.
+
+- **Use an inner page as the real page.** On many sites the homepage looks like the
+  missing page, and the baseline then stays silent: 82 of the held-out baselines
+  built from the homepage did.
+- **The misses** are mostly sites that answer every URL with the same app shell
+  (staying silent there is the safe choice) and made-up URLs already reported as
+  something else (a challenge, an app shell).
+- **The samples are small.** 30 of 43 has a 95% interval of roughly 55–82%, and 11 of
+  12 roughly 65–99%. The similarity thresholds (0.85) are not yet tuned on data.
+
 ## Limits
 
 - **Two WARC files and one labeller.** Treat the numbers as an early measurement, not
