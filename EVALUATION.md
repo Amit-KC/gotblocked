@@ -78,7 +78,13 @@ Across both files, 25 of 594 sampled `ok` pages weren't the real page:
   many small sites (8 pages across both files). Also a Chinese WAF verification
   page and a JavaScript cookie challenge from free web hosts.
 
-  **Since added:** a `one-moment-please` rule. Over *every* page of both files, not
+  **Since added:** an `app-shell` heuristic for silent app shells: a JavaScript
+  framework page with nothing but its title. Rescored on the labelled samples it
+  catches 7 of the 12 shells missed above and flags none of the 569 labelled real
+  pages; on the full files it flags about 0.9% of pages, and 49 of 50 checked by hand
+  were app shells.
+
+  **Also added:** a `one-moment-please` rule. Over *every* page of both files, not
   just the samples, it matches 510 pages in file 1 (2.3%) and 77 in file 2, all of
   them this exact challenge. The tables above predate it. A third file will measure
   the miss rate with it.

@@ -1,4 +1,6 @@
 import datetime as dt
+import subprocess
+import sys
 
 import pytest
 
@@ -52,6 +54,29 @@ def test_numeric_refs_are_decoded_for_rules() -> None:
 def test_strip_invisible() -> None:
     html = "a<script>x</script>b<STYLE>y</STYLE>c<!-- z -->d<svg><path/></svg>e<script>unclosed"
     assert strip_invisible(html).split() == ["a", "b", "c", "d", "e"]
+
+
+def test_strip_invisible_with_characters_that_grow_when_lowercased() -> None:
+    # "\u0130".lower() is two characters. Positions in a str.lower() copy then point past
+    # the end of the original, which made an unclosed block loop forever.
+    raw = "\u0130" * 200 + "<p>visible</p><SCRIPT>never closed"
+    code = (
+        "import sys; from gotblocked.page import strip_invisible; "
+        f"sys.stdout.buffer.write(strip_invisible({raw!r}).encode())"
+    )
+    out = subprocess.run(
+        [sys.executable, "-c", code], capture_output=True, timeout=20, check=True
+    ).stdout.decode("utf-8", "replace")
+    assert "visible" in out
+    assert "never closed" not in out
+    assert strip_invisible("\u0130<b>x</b><style>a{}</style>y").split() == ["\u0130<b>x</b>", "y"]
+
+
+def test_inspect_finishes_on_such_pages() -> None:
+    body = "<title>Ist</title>" + "\u0130stanbul " * 3000 + "<script>never closed"
+    code = f"from gotblocked import inspect; print(inspect(200, None, {body!r}).kind)"
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, timeout=20, check=True)
+    assert proc.stdout.strip() == b"ok"
 
 
 # ----------------------------------------------------------------- status layer
@@ -200,6 +225,47 @@ def test_javascript_shell_looks_past_the_scan_window() -> None:
     # A real shell with a huge inline script after its notice is still a shell.
     shell = "<html><body>" + notice + "<script>" + "x" * 70_000 + "</script></body></html>"
     assert inspect(200, None, shell).kind is Kind.JS_REQUIRED
+
+
+@pytest.mark.parametrize(
+    "shell",
+    [
+        '<html><head><title>Duolingo</title></head><body><div id="root"></div></body></html>',
+        '<html><head><title>App</title><script type="module" src="/a.js"></script></head>'
+        "<body><div id=app></div></body></html>",
+        '<html ng-app="x"><title>Shop</title><body><div ng-controller="c"></div></body></html>',
+        '<html><title>Route</title><body><div id="__next"><main class="app"></main></div>'
+        '<script id="__NEXT_DATA__" type="application/json">{"props": {}}</script></body></html>',
+    ],
+)
+def test_silent_app_shells(shell: str) -> None:
+    v = inspect(200, None, shell)
+    assert (v.kind, v.evidence, v.confidence) == (
+        Kind.JS_REQUIRED,
+        ("heuristic:app-shell",),
+        Confidence.LOW,
+    )
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        # server-rendered app: same mount point, but the content is in the HTML
+        '<html><title>Shop</title><body><div id="__next"><h1>Blue shoes</h1>'
+        + "<p>Real words about shoes.</p>" * 20
+        + "</div></body></html>",
+        # little text but no framework: an image page, a link page
+        "<html><title>Gallery</title><body><img src=a.jpg><img src=b.jpg></body></html>",
+        "<html><title>Example Domain</title><body><p>Short page.</p></body></html>",
+    ],
+)
+def test_not_app_shells(page: str) -> None:
+    assert inspect(200, None, page).ok
+
+
+def test_app_shell_only_on_success() -> None:
+    shell = '<html><title>X</title><body><div id="root"></div></body></html>'
+    assert inspect(404, None, shell).kind is Kind.GONE
 
 
 def test_empty_body() -> None:

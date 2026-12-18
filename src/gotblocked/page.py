@@ -39,13 +39,29 @@ _INVISIBLE_BLOCKS = {
 }
 
 
-def strip_invisible(raw: str) -> str:
+_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+
+def ascii_lower(text: str) -> str:
+    """A lowercase copy whose positions are valid in `text`.
+
+    str.lower() can lengthen text ("\u0130".lower() is two characters), which shifts
+    every position after it. Lowering never shortens text, so equal lengths mean the
+    positions line up. Only otherwise fall back to lowering A-Z alone: str.translate
+    keeps the length but is ~30x slower on non-ASCII text.
+    """
+    lowered = text.lower()
+    return lowered if len(lowered) == len(text) else text.translate(_ASCII_LOWER)
+
+
+def strip_invisible(raw: str, lowered: str | None = None) -> str:
     """Remove script, style, template, svg and comment blocks.
 
     A plain string scan: about twice as fast as the equivalent regex on large pages.
     An unclosed block runs to the end of the text.
     """
-    lowered = raw.lower()
+    if lowered is None:
+        lowered = ascii_lower(raw)  # same length as raw: its positions index raw too
     upcoming = {opener: lowered.find(opener) for opener in _INVISIBLE_BLOCKS}
     parts: list[str] = []
     pos = 0
@@ -60,7 +76,7 @@ def strip_invisible(raw: str) -> str:
             gt = lowered.find(">", end)
             end = len(raw) if gt == -1 else gt + 1
         parts += (raw[pos:start], " ")
-        pos = end
+        pos = max(end, start + len(opener))  # always move forward
         for name, at in upcoming.items():
             if at != -1 and at < pos:
                 upcoming[name] = lowered.find(name, pos)
@@ -97,6 +113,9 @@ class Page:
 
     __slots__ = (
         "_body",
+        "_full",
+        "_lowered",
+        "_stripped",
         "_title",
         "_visible",
         "headers",
@@ -126,6 +145,9 @@ class Page:
         """`raw` with numeric character references decoded: rules match against this."""
         self._title: str | None = None
         self._visible: str | None = None
+        self._lowered: str | None = None
+        self._full: str | None = None
+        self._stripped: str | None = None
 
     def _decode_window(self) -> str:
         body = self._body
@@ -190,10 +212,24 @@ class Page:
         return _SPACE_RE.sub(" ", html.unescape(found)).strip()
 
     @property
+    def lowered(self) -> str:
+        """`raw` lowercased, with positions that are valid in `raw`. Computed once."""
+        if self._lowered is None:
+            self._lowered = ascii_lower(self.raw)
+        return self._lowered
+
+    @property
+    def stripped(self) -> str:
+        """`raw` without script, style, template, svg and comment blocks. Computed once."""
+        if self._stripped is None:
+            self._stripped = strip_invisible(self.raw, self.lowered)
+        return self._stripped
+
+    @property
     def visible_text(self) -> str:
         """Roughly what a person would read: no scripts, styles, tags or comments."""
         if self._visible is None:
-            stripped = _TAG_RE.sub(" ", strip_invisible(self.raw))
+            stripped = _TAG_RE.sub(" ", self.stripped)
             self._visible = _SPACE_RE.sub(" ", html.unescape(stripped)).strip()
         return self._visible
 
@@ -204,21 +240,29 @@ class Page:
         as "this page asks for JavaScript; is there really nothing else to read?". A
         page with a huge <head> can have all its text after the window.
         """
+        if len(self._body) <= SCAN_CHARS:
+            return self.visible_text
+        stripped = _TAG_RE.sub(" ", strip_invisible(self.full_text))
+        return _SPACE_RE.sub(" ", html.unescape(stripped)).strip()
+
+    @property
+    def full_text(self) -> str:
+        """The whole body decoded, not just the scan window. Computed once."""
         body = self._body
         if len(body) <= SCAN_CHARS:
-            return self.visible_text
-        if isinstance(body, bytes):
-            text = body.decode("utf-8", errors="replace")
-            for charset in self._charsets(body[:SCAN_CHARS]):
-                try:
-                    text = body.decode(charset, errors="replace")
-                    break
-                except LookupError:
-                    continue
-        else:
-            text = body
-        stripped = _TAG_RE.sub(" ", strip_invisible(text))
-        return _SPACE_RE.sub(" ", html.unescape(stripped)).strip()
+            return self.raw
+        if self._full is None:
+            if isinstance(body, str):
+                self._full = body
+            else:
+                self._full = body.decode("utf-8", errors="replace")
+                for charset in self._charsets(body[:SCAN_CHARS]):
+                    try:
+                        self._full = body.decode(charset, errors="replace")
+                        break
+                    except LookupError:
+                        continue
+        return self._full
 
     def header(self, name: str) -> str | None:
         return self.headers.get(name)

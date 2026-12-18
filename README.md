@@ -121,8 +121,9 @@ spider, a polite httpx crawler and a RAG filter.
 2. **Status code.** 404 and 410 are `gone`. 429, and 503 with `Retry-After`, are
    `rate_limited`. 408 and 5xx are retryable errors; other 4xx are not.
 3. **Generic heuristics,** always `low` confidence: an empty body, a redirect to a
-   login URL, a page that asks for JavaScript and has almost nothing else to read, and
-   "Access Denied" or "Not Found" titles on a 200.
+   login URL, a page that asks for JavaScript and has almost nothing else to read, a
+   JavaScript app shell with nothing but its title, and "Access Denied" or "Not Found"
+   titles on a 200.
 
 **Rules match the challenge, never the vendor.** Protection vendors load their
 scripts on every page, healthy ones included. Cloudflare's
@@ -143,8 +144,9 @@ hosting-level challenge. Against 500 popular sites fetched with a plain client, 
 caught 45 of 48 challenge and block pages (94%). Method, numbers and limits are in
 [EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
 
-It scans the first 64 KB of the body, plus the `<title>`. A call takes about 0.3 ms
-on average, and under 1 ms for 95% of the test pages.
+It scans the first 64 KB of the body, plus the `<title>`. On the test pages a call
+takes about 0.4 ms on average and 1.3 ms for the slowest 5%; large pages cost the
+most (`benchmarks/bench_inspect.py`).
 
 ## Supported vendors
 

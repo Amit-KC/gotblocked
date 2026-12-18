@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **Fix: `inspect()` could hang.** Pages with characters that grow when lowercased
+  (Turkish `İ`) and an unclosed `<script>`, `<style>` or comment, which the 64 KB scan
+  window often creates, sent the tag stripper into an endless loop that also ate
+  memory. Affects 0.1.0 to 0.1.3, on pages that ask for JavaScript.
+- New heuristic `app-shell`: a page built by a JavaScript framework (an empty `#root`,
+  `#app` or `#__next`, AngularJS, an ES-module bundle) with nothing to read besides its
+  title is now `js_required` (low confidence), even without an "enable JavaScript"
+  notice. On Common Crawl it flags about 0.9% of pages; 49 of 50 checked were app
+  shells, and it catches 7 of the 12 silent shells that were missed before.
+
 ## 0.1.3
 
 New rules from a sweep of the top 500 sites (see `EVALUATION.md`):
