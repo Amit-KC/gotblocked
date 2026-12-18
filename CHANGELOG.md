@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.4
 
 - **Fix: `inspect()` could hang.** Pages with characters that grow when lowercased
   (Turkish `İ`) and an unclosed `<script>`, `<style>` or comment, which the 64 KB scan

@@ -13,7 +13,7 @@ from gotblocked.adapters import inspect_response, inspect_response_async
 from gotblocked.core import inspect
 from gotblocked.verdict import Confidence, Kind, Verdict
 
-__version__ = "0.1.3"  # the single source: hatchling reads it at build time
+__version__ = "0.1.4"  # the single source: hatchling reads it at build time
 
 __all__ = [
     "Confidence",
