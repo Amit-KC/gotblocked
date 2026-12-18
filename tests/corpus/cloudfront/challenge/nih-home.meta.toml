@@ -1,0 +1,26 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://nih.gov/"
+final_url = "https://www.nih.gov/"
+status = 403
+captured = 2026-12-18
+original_charset = "iso-8859-1"
+client = "gotblocked-sweep from a home connection (Tranco N4J7W)"
+
+[headers]
+"server" = "CloudFront"
+"content-type" = "text/html"
+"x-cache" = "Error from cloudfront"
+"x-amz-cf-pop" = "REDACTED"
+"x-amz-cf-id" = "REDACTED"
+"x-frame-options" = "SAMEORIGIN"
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "blocked"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = "cloudfront"
+retryable = false
+notes = ""

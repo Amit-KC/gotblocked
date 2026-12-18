@@ -92,14 +92,48 @@ Known false alarms worth fixing: the "Access Denied"/"Forbidden" title check mat
 any title that *starts* with those words, and the JavaScript-shell check fires on
 real pages whose only JavaScript mention is a banner or a comments widget.
 
+## Recall on real blocks: a sweep of popular sites
+
+Common Crawl's crawler is rarely blocked, so it can't show how many vendor challenges
+gotblocked misses. For that, `benchmarks/sweep_top_sites.py` fetched the top 500
+sites of the Tranco list (`N4J7W`, 18 December 2026) from a home connection with a
+plain client that names itself: the homepage and one made-up page per site, honouring
+robots.txt, at most three requests a site. 577 pages came back (181 sites had no
+reachable robots.txt, mostly infrastructure domains with no website; 54 pages were
+disallowed by robots.txt).
+
+Every flag and every small or suspicious `ok` page was reviewed; large `ok` pages
+with plenty of readable text were accepted after automatic checks.
+
+| | 0.1.2 |
+|---|---|
+| Challenge and block pages encountered | 48 |
+| Reported as not the page | **45 (94%)** |
+| Of the vendor pages, named with the right vendor | 25 of 29 |
+| False alarms from vendor rules | 0 |
+| Made-up pages answered with a 200 (soft-404s) caught | 9 of 65 (14%) |
+
+- **Rules held up on healthy pages.** reCAPTCHA, Turnstile, Cloudflare's
+  challenge-platform script and Akamai scripts were on dozens of healthy homepages
+  (Discord, OpenAI, Walmart, Cisco...), and none of them was flagged.
+- **The 3 misses** were Bilibili's own captcha page and a JavaScript proof-of-work
+  challenge on two Russian registrars. **The 4 pages without their vendor** were a
+  newer DataDome variant, two Akamai edge-generated deny pages with custom designs,
+  and CloudFront's "Request blocked" page. Rules for all of these were added after
+  the sweep (unreleased), so the table above is for 0.1.2.
+- **Soft-404s are the weak spot.** 56 of 65 made-up pages that answered with a 200
+  look like normal pages from one response. Comparing against a known-missing page
+  of the same site is the planned fix.
+- **One sweep from one place.** Which sites challenge a client depends on its IP
+  address and network; a datacenter client would see more challenges.
+
 ## Limits
 
 - **Two WARC files and one labeller.** Treat the numbers as an early measurement, not
   a final one.
 - **Common Crawl is rarely blocked.** Its crawler is polite and widely allowed, so
-  vendor challenges are rare here. Recall on Cloudflare, Akamai, DataDome and the
-  rest is not measured by these files. A sweep of popular sites with a plain client
-  is planned for that.
+  vendor challenges are rare in those files. Recall on real blocks comes from the
+  much smaller sweep above.
 - **Pages are judged from their text.** Pages that only make sense rendered (images,
   apps) were the hardest calls, and most of the "unsure" pages are of that kind.
 

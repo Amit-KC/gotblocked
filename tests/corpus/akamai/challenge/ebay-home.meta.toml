@@ -1,0 +1,23 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://ebay.com/"
+final_url = "https://www.ebay.com/"
+status = 403
+captured = 2026-12-18
+original_charset = "utf-8"
+client = "gotblocked-sweep from a home connection (Tranco N4J7W)"
+
+[headers]
+"server" = "AkamaiGHost"
+"cache-control" = "no-cache, no-store, must-revalidate"
+"content-type" = "text/html"
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "blocked"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = "akamai"
+retryable = false
+notes = ""

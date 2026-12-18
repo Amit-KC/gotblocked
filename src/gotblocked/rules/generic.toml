@@ -73,3 +73,27 @@ all = [
   { title_matches = "^One moment, please" },
   { body_contains = "request is being verified" },
 ]
+
+[[rule]]
+id = "bilibili-captcha"
+kind = "challenge"
+description = "Bilibili's own captcha page, served with a 200."
+
+[rule.match]
+all = [
+  { title_matches = "^验证码_哔哩哔哩" },
+  { body_contains = "risk-captcha-sdk" },
+]
+
+[[rule]]
+id = "jhash-pow-challenge"
+kind = "challenge"
+description = """A JavaScript proof-of-work challenge used by an anti-DDoS service in front of \
+Russian sites (seen on nic.ru and reg.ru): it computes get_jhash(), sets a __js_p_ cookie and \
+reloads. Served with a 200 and no readable text."""
+
+[rule.match]
+all = [
+  { body_contains = "get_jhash" },
+  { body_contains = "__js_p_" },
+]

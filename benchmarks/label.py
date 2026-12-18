@@ -35,6 +35,16 @@ def _load(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
+def _groups(run: Path) -> dict[str, str]:
+    """Why each saved page was saved: flag, ok-sample or small-ok."""
+    path = run / "saved.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    rows = _load(run / "verdicts.jsonl")  # older runs: infer from the verdict
+    saved = {p.stem for p in (run / "pages").glob("*.html")}
+    return {r["id"]: "flag" if r["kind"] != "ok" else "ok-sample" for r in rows if r["id"] in saved}
+
+
 def _to_label(run: Path) -> list[dict[str, Any]]:
     saved = {p.stem for p in (run / "pages").glob("*.html")}
     rows = [r for r in _load(run / "verdicts.jsonl") if r["id"] in saved]
@@ -48,7 +58,7 @@ def _to_label(run: Path) -> list[dict[str, Any]]:
 def _show(run: Path, row: dict[str, Any], n: int, total: int, chars: int) -> None:
     body = (run / "pages" / f"{row['id']}.html").read_bytes()
     text = Page(row["status"], None, body, row["url"]).visible_text
-    head = "FLAGGED" if row["kind"] != "ok" else "ok sample"
+    head = {"flag": "FLAGGED", "ok-sample": "ok sample", "small-ok": "small ok page"}[row["group"]]
     vendor = f" ({row['vendor']})" if row["vendor"] else ""
     print(f"\n[{n}/{total}] {head}: {row['kind']}{vendor}, {row['confidence']} confidence")
     print(f"  evidence: {', '.join(row['evidence'])}")
@@ -59,6 +69,9 @@ def _show(run: Path, row: dict[str, Any], n: int, total: int, chars: int) -> Non
 
 def label(run: Path) -> None:
     queue = _to_label(run)
+    groups = _groups(run)
+    for row in queue:
+        row["group"] = groups.get(row["id"], "ok-sample")
     if not queue:
         print("Nothing left to label.")
         return
@@ -87,6 +100,7 @@ def label(run: Path) -> None:
                         "id": row["id"],
                         "verdict": row["kind"],
                         "evidence": row["evidence"],
+                        "source": row["group"],
                         "answer": {"y": "right", "n": "wrong", "u": "unsure"}[answer],
                         "true_kind": true_kind,
                         "note": note,
@@ -152,6 +166,15 @@ def report(run: Path, labels_path: Path | None = None) -> None:
           f"  (95% CI {_pct(lo)} to {_pct(hi)})")  # fmt: skip
     for kind, n in Counter(r["true_kind"] for r in missed).most_common():
         print(f"  missed {kind}: {n}")
+
+    small = [
+        r for r in known if r.get("source") == "small-ok" and verdicts[r["id"]]["kind"] == "ok"
+    ]
+    if small:
+        found = [r for r in small if r["true_kind"] != "ok"]
+        print(f"Misses found among small ok pages (not a random sample): {len(found)}/{len(small)}")
+        for kind, n in Counter(r["true_kind"] for r in found).most_common():
+            print(f"  missed {kind}: {n}")
 
     dropped = [r for r in known if r.get("source") == "flag" and verdicts[r["id"]]["kind"] == "ok"]
     if dropped:

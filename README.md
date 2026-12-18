@@ -71,7 +71,7 @@ async with session.get(url) as resp:  # aiohttp
 |---|---|
 | `kind` | `ok`, `challenge`, `blocked`, `rate_limited`, `soft_404`, `js_required`, `login_wall`, `empty`, `gone`, `error` |
 | `ok` | `True` when you got the page |
-| `vendor` | `"cloudflare"`, `"akamai"`, `"datadome"`, `"perimeterx"`, `"aws_waf"`, `"alibaba"`, or `None` |
+| `vendor` | `"cloudflare"`, `"akamai"`, `"datadome"`, `"perimeterx"`, `"aws_waf"`, `"cloudfront"`, `"alibaba"`, or `None` |
 | `retryable` | Whether trying again later, more slowly, may succeed |
 | `retry_after` | Seconds to wait, from a `Retry-After` header, or `None` |
 | `evidence` | What matched, e.g. `("rule:cloudflare-challenge",)` or `("status:404",)` |
@@ -139,7 +139,8 @@ healthy page blocked is worse than missing a block.
 **Measured on the open web:** on a held-out sample of 21,791 Common Crawl pages,
 gotblocked flagged 1.0%, and 97.2% of those flags really weren't the page. It missed
 about 3% of pages that weren't the real page, mostly JavaScript app shells and one
-hosting-level challenge. Method, numbers and limits are in
+hosting-level challenge. Against 500 popular sites fetched with a plain client, it
+caught 45 of 48 challenge and block pages (94%). Method, numbers and limits are in
 [EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
 
 It scans the first 64 KB of the body, plus the `<title>`. A call takes about 0.3 ms
@@ -150,14 +151,15 @@ on average, and under 1 ms for 95% of the test pages.
 | Vendor | Detects | Test pages (blocked / healthy) |
 |---|---|---|
 | Cloudflare | Managed, JS and custom-designed challenges | 5 / 4 |
-| Akamai | "Access Denied" edge pages, WAF failover pages | 8 / 3 |
-| DataDome | Captcha and interstitial pages | 5 / 1 |
+| Akamai | "Access Denied" and other edge-generated deny pages, WAF failover pages | 10 / 3 |
+| DataDome | Captcha and interstitial pages, both loader variants | 6 / 1 |
 | PerimeterX (HUMAN) | Press-and-hold captcha | 2 / 3 |
 | AWS WAF | JS challenge and captcha | 1 / 3 |
+| CloudFront | "Request blocked" pages | 1 / 0 |
 | Alibaba | Slider-captcha "punish" page | 1 / 3 |
 
 The rules also cover a hosting-level "One moment, please..." bot check, common on
-small sites, and some large sites' own block pages: a retailer's captcha and its
+small sites, a JavaScript proof-of-work challenge used by an anti-DDoS service, and some large sites' own block pages: a retailer's captcha and its
 automated-access notice, a proof-of-work page, an in-house WAF challenge and two "you're a bot" pages. Healthy
 pages from other protected sites guard against false positives.
 

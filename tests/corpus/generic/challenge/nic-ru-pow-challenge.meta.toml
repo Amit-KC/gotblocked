@@ -1,0 +1,22 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "https://nic.ru/"
+status = 200
+captured = 2026-12-18
+original_charset = "utf-8"
+client = "gotblocked-sweep from a home connection (Tranco N4J7W)"
+
+[headers]
+"server" = "192.0.2.1"
+"cache-control" = "no-cache"
+"content-type" = "text/html; charset=utf-8"
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "challenge"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = true
+notes = ""

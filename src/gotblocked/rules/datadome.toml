@@ -5,10 +5,15 @@
 id = "datadome-captcha"
 vendor = "datadome"
 kind = "challenge"
-description = "Captcha / interstitial page (the `var dd={...}` loader)."
+description = """Captcha / interstitial page: the `var dd={...}` loader, or the newer \
+variant (seen on paypal.com) that posts the cookie from a hidden form. Both show the \
+same "Please enable JS and disable any ad blocker" paragraph."""
 
 [rule.match]
-all = [
-  { body_contains = "captcha-delivery.com" },
-  { body_contains = "var dd=" },
+any = [
+  { all = [
+    { body_contains = "captcha-delivery.com" },
+    { body_contains = "var dd=" },
+  ] },
+  { body_contains = 'id="cmsg">Please enable JS and disable any ad blocker' },
 ]

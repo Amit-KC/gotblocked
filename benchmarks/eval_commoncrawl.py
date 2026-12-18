@@ -40,7 +40,7 @@ def _is_html(content_type: str, body: bytes) -> bool:
     return not content_type and body.lstrip()[:1] == b"<"
 
 
-def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
+def run(warc: Path, out: Path, sample_ok: int, seed: int, small_ok: int = 0) -> dict[str, Any]:
     pages_dir = out / "pages"
     pages_dir.mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed)
@@ -48,6 +48,8 @@ def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
         k: collections.Counter() for k in ("kind", "evidence", "vendor", "status")
     }
     ok_reservoir: list[tuple[str, bytes]] = []
+    small: dict[str, bytes] = {}
+    saved: dict[str, str] = {}  # page id -> why it was saved: flag, ok-sample or small-ok
     seen_ok = 0
     total = html = 0
     started = time.perf_counter()
@@ -58,6 +60,8 @@ def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
                 continue
             total += 1
             url = record.rec_headers.get_header("WARC-Target-URI") or ""
+            # Set by sweep_top_sites.py when the client followed redirects.
+            requested = record.rec_headers.get_header("X-Requested-URI")
             status = int(record.http_headers.get_statuscode() or 0)
             headers = list(record.http_headers.headers)
             body = record.content_stream().read(MAX_BODY)
@@ -66,11 +70,12 @@ def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
                 continue
             html += 1
 
-            v = inspect(status, headers, body, url=url)
-            rid = hashlib.sha1(url.encode()).hexdigest()[:12]
+            v = inspect(status, headers, body, url=url, requested_url=requested)
+            rid = hashlib.sha1((requested or url).encode()).hexdigest()[:12]
             row = {
                 "id": rid,
                 "url": url,
+                "requested_url": requested,
                 "status": status,
                 "bytes": len(body),
                 "kind": v.kind.value,
@@ -88,15 +93,25 @@ def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
 
             if not v.ok:
                 (pages_dir / f"{rid}.html").write_bytes(body)
+                saved[rid] = "flag"
             else:  # reservoir sampling: a uniform sample of ok pages in one pass
+                if len(body) <= small_ok:
+                    small[rid] = body
                 seen_ok += 1
                 if len(ok_reservoir) < sample_ok:
                     ok_reservoir.append((rid, body))
                 elif (j := rng.randrange(seen_ok)) < sample_ok:
                     ok_reservoir[j] = (rid, body)
 
+    # Small ok pages are where missed challenges hide. They're saved as their own
+    # group: not a random sample, so they find misses without skewing the miss rate.
+    for rid, body in small.items():
+        (pages_dir / f"{rid}.html").write_bytes(body)
+        saved[rid] = "small-ok"
     for rid, body in ok_reservoir:
         (pages_dir / f"{rid}.html").write_bytes(body)
+        saved[rid] = "ok-sample"
+    (out / "saved.json").write_text(json.dumps(saved), encoding="utf-8")
 
     flagged = html - counts["kind"]["ok"]
     summary: dict[str, Any] = {
@@ -106,6 +121,7 @@ def run(warc: Path, out: Path, sample_ok: int, seed: int) -> dict[str, Any]:
         "flagged": flagged,
         "flagged_rate": round(flagged / html, 5) if html else 0,
         "ok_sampled": len(ok_reservoir),
+        "small_ok_saved": sum(1 for v in saved.values() if v == "small-ok"),
         "seconds": round(time.perf_counter() - started, 1),
         **{name: dict(c.most_common()) for name, c in counts.items()},
     }
@@ -121,8 +137,15 @@ def main() -> int:
     parser.add_argument("--out", type=Path, default=Path(".eval/run"))
     parser.add_argument("--sample-ok", type=int, default=300, help="ok pages to save for labeling")
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument(
+        "--save-small-ok",
+        type=int,
+        default=0,
+        metavar="BYTES",
+        help="also save every ok page up to this size, as a separate group (default: off)",
+    )
     args = parser.parse_args()
-    summary = run(args.warc, args.out, args.sample_ok, args.seed)
+    summary = run(args.warc, args.out, args.sample_ok, args.seed, args.save_small_ok)
     print(json.dumps({k: v for k, v in summary.items() if k != "status"}, indent=2))
     return 0
 
