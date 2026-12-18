@@ -185,6 +185,29 @@ false alarm. That's at most 1 in 267.
 - **The samples are small.** 30 of 43 has a 95% interval of roughly 55–82%, and 11 of
   12 roughly 65–99%. The similarity thresholds (0.85) are not yet tuned on data.
 
+## APIs that answer 200 with a "no"
+
+`benchmarks/eval_json_baseline.py` learns a baseline per API from one real ID and
+one made-up ID, then tests two other real IDs (which must stay `ok`) and two other
+made-up IDs (which should be `soft_404`). Run live on 18 December 2026:
+
+| API | Reply for a made-up ID | Made-up IDs caught | Real IDs called soft-404 |
+|---|---|---|---|
+| Hacker News items | `null` | 2 of 2 | 0 of 2 |
+| iTunes lookup | `{"resultCount":0,"results":[]}` | 2 of 2 | 0 of 2 |
+| archive.org metadata | `{}` | 2 of 2 | 0 of 2 |
+| Open Food Facts | `{"status":0,"status_verbose":"no code or invalid code"}` | 2 of 2 | 0 of 2 |
+| REST Countries | the same error for every ID (it now needs a key) | silent, by design | silent |
+
+Many other APIs (npm, PyPI, OpenLibrary, dummyjson, jsonplaceholder, SWAPI) answer a
+made-up ID with a 404, which the status code already reports as `gone`.
+
+This is a small sample: four APIs, 8 made-up and 8 real IDs. It shows the approach
+works on real replies, not how often it fails. A first version counted the value
+of `"code"` as a status, but in Open Food Facts it's the product's barcode, so two
+"not found" replies looked different; status values containing digits are now
+ignored.
+
 ## Limits
 
 - **Two WARC files and one labeller.** Treat the numbers as an early measurement, not

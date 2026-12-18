@@ -167,3 +167,107 @@ def test_url_echo_is_ignored(probe: str) -> None:
     a = fp(not_found(probe), probe)
     b = fp(not_found("/somewhere/else"), "/somewhere/else")
     assert a.looks_like(b)
+
+
+# ----------------------------------------------------------------- JSON APIs
+# Replies modelled on real public APIs answering 200 for an ID that doesn't exist.
+
+API = "https://api.example"
+
+
+def reply(status: int, body: str, path: str) -> Fingerprint:
+    return Fingerprint.of(
+        status, {"Content-Type": "application/json"}, body, url=API + path, requested_url=API + path
+    )
+
+
+def check_json(base: Baseline, body: str, path: str, *, expect: str | None = None):
+    return inspect(
+        200,
+        {"Content-Type": "application/json"},
+        body,
+        url=API + path,
+        requested_url=API + path,
+        baseline=base,
+        expect=expect,  # type: ignore[arg-type]
+    )
+
+
+HN_ITEM = (
+    '{"by":"dhouston","descendants":71,"id":8863,"kids":[9224,8917],"score":104,'
+    '"title":"My YC app: Dropbox","type":"story"}'
+)
+HN_OTHER = (
+    '{"by":"pg","descendants":3,"id":121003,"kids":[121016],"score":25,'
+    '"title":"Ask HN: ...","type":"story"}'
+)
+ITUNES_REAL = (
+    '{"resultCount":1,"results":[{"wrapperType":"artist","artistName":"Jack Johnson",'
+    '"artistId":909253}]}'
+)
+ITUNES_OTHER = (
+    '{"resultCount":1,"results":[{"wrapperType":"artist","artistName":"Coldplay",'
+    '"artistId":471744}]}'
+)
+ITUNES_MISSING = '{\n "resultCount":0,\n "results": []\n}'
+OFF_REAL = (
+    '{"code":"0737628064502","product":{"_id":"0737628064502","product_name":"Rice Noodles"},'
+    '"status":1,"status_verbose":"product found"}'
+)
+OFF_OTHER = (
+    '{"code":"3017620422003","product":{"_id":"3017620422003","product_name":"Nutella"},'
+    '"status":1,"status_verbose":"product found"}'
+)
+OFF_MISSING = '{"code":"00000017","status":0,"status_verbose":"no code or invalid code"}'
+
+
+@pytest.mark.parametrize(
+    ("missing", "real", "other_missing", "other_real"),
+    [
+        ("null", HN_ITEM, "null", HN_OTHER),  # Hacker News item API
+        (ITUNES_MISSING, ITUNES_REAL, ITUNES_MISSING, ITUNES_OTHER),  # iTunes lookup
+        ("{}", '{"metadata":{"identifier":"nasa"},"files":[{"name":"a.jpg"}]}', "{}",
+         '{"metadata":{"identifier":"apollo"},"files":[{"name":"b.jpg"}]}'),  # archive.org
+        (OFF_MISSING, OFF_REAL, OFF_MISSING.replace("00000017", "00000099"), OFF_OTHER),  # OFF
+    ],
+)  # fmt: skip
+def test_api_soft_404s(missing: str, real: str, other_missing: str, other_real: str) -> None:
+    base = Baseline(missing=(reply(200, missing, "/item/0"),), real=(reply(200, real, "/item/1"),))
+    assert base.informative
+    v = check_json(base, other_missing, "/item/999", expect="json")
+    assert (v.kind, v.evidence) == (Kind.SOFT_404, ("baseline:looks-like-missing",))
+    assert check_json(base, other_real, "/item/2", expect="json").ok
+    assert check_json(base, other_real, "/item/2").ok  # content-type alone marks it JSON
+
+
+def test_api_whose_real_reply_looks_missing_is_not_judged() -> None:
+    # e.g. an API that now needs a key: every ID gets the same error
+    error = '{"success":false,"data":null,"errors":[{"message":"API key required"}]}'
+    base = Baseline(
+        missing=(reply(200, error, "/alpha/zz"),), real=(reply(200, error, "/alpha/np"),)
+    )
+    assert not base.informative
+    assert check_json(base, error, "/alpha/fr").ok
+
+
+def test_empty_search_results_are_not_missing_when_the_sample_says_so() -> None:
+    # Searches can legitimately return nothing: a baseline whose real sample is an empty
+    # result stays silent, so use item endpoints (by ID or slug), not searches.
+    empty = '{"total":0,"items":[]}'
+    base = Baseline(
+        missing=(reply(200, empty, "/search?q=zzzz"),), real=(reply(200, empty, "/search?q=x"),)
+    )
+    assert check_json(base, empty, "/search?q=y").ok
+
+
+def test_json_shape_ignores_content_but_keeps_status() -> None:
+    from gotblocked.baseline import json_shape
+
+    assert json_shape({"id": 1, "title": "a"}) == json_shape({"id": 2, "title": "b"})
+    assert json_shape({"status": 0}) != json_shape({"status": 1})
+    assert json_shape({"results": []}) != json_shape({"results": [{"id": 1}]})
+    assert json_shape({"resultCount": 0}) != json_shape({"resultCount": 3})
+    assert json_shape({"resultCount": 3}) == json_shape({"resultCount": 7})
+    assert json_shape({"code": "00000017"}) == json_shape({"code": "00000099"})  # an ID
+    assert json_shape({"error": "not_found"}) != json_shape({"error": "rate_limited"})
+    assert json_shape(None) == frozenset({"$:null"})

@@ -52,7 +52,8 @@ or `bytes`. Two optional keyword arguments help with specific cases:
   followed redirects. Together they catch being sent to a login page.
   `inspect_response()` fills both in for you.
 - `expect="json"`: for API calls. An HTML page where JSON was expected is reported as
-  blocked, and a JSON body is never read as a block page.
+  blocked, and a JSON body is never read as a block page (only compared with a
+  baseline, if you give one: see below).
 
 Or pass the response object from httpx, requests, aiohttp or Scrapy:
 
@@ -120,6 +121,25 @@ On sites it was never tuned on, a baseline caught 70% of soft-404s with the home
 as the real page and 92% with an inner page (19% without one), and called at most 1
 of 267 real pages a soft-404. See
 [EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
+
+**APIs that quietly say no.** Many APIs answer 200 for an ID that doesn't exist:
+`null`, `{}`, `{"resultCount": 0, "results": []}`, `{"status": 0}`. The same baseline,
+built from API replies, catches them:
+
+```python
+missing = client.get("https://api.example/item/999999999")  # an ID that can't exist
+real = client.get("https://api.example/item/8863")  # a real one
+base = Baseline.learn(missing=[missing], real=[real])
+
+v = inspect_response(client.get(f"https://api.example/item/{item}"), expect="json", baseline=base)
+```
+
+It compares the reply's shape, not its content: keys and value types, empty or
+not, `null`, the value of status-like fields and whether counts are zero. Use it on
+item endpoints (by ID or slug), not on searches: an empty search result is a valid
+answer, and a baseline whose real sample is empty stays silent. On four public APIs
+that answer 200 with a "no", it caught all 8 made-up IDs tested and flagged none of
+8 real ones.
 
 ### Scrapy
 

@@ -85,13 +85,14 @@ def inspect(
             retryable=True,
             confidence=Confidence.LOW,
         )
-    if json_body:
-        return verdict(Kind.OK, f"status:{status}", confidence=_status_confidence(status))
-
-    # The site's own baseline, when given: does this look like its "missing" page?
+    # The site's own baseline, when given: does this look like its "missing" page (or,
+    # for an API, its reply for an ID that doesn't exist)?
     if baseline is not None and (found := baseline.check(page)):
         kind, evidence, confidence = found
         return verdict(kind, evidence, confidence=confidence)
+
+    if json_body:
+        return verdict(Kind.OK, f"status:{status}", confidence=_status_confidence(status))
 
     # Layer 3: generic heuristics, low confidence.
     if found := heuristics.check(page):

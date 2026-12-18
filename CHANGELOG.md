@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.7
+
+- **APIs that answer 200 with a "no"** (`null`, `{}`, `{"resultCount":0}`,
+  `{"status":0}`): a `Baseline` built from API replies now catches them. It compares
+  the JSON reply's shape (keys, value types, emptiness, status-like values, zero
+  counts), not its content, and stays silent when a real ID's reply looks the same.
+  `inspect()` now checks a baseline before reporting a JSON body `ok`; without a
+  baseline nothing changes. On four public APIs it caught all 8 made-up IDs tested
+  and flagged none of 8 real ones. `json_shape()` is in `gotblocked.baseline`.
+- `benchmarks/eval_json_baseline.py` reproduces that test against the live APIs.
+
 ## 0.1.6
 
 - **Fix: the `app-shell` check missed app shells with inline scripts.** The faster

@@ -19,10 +19,12 @@ real one, and the baseline stays silent instead of calling every page missing.
 
 from __future__ import annotations
 
+import json
 import re
 import zlib
 from collections.abc import Iterable
 from dataclasses import dataclass
+from typing import cast
 from urllib.parse import urlsplit
 
 from gotblocked.adapters import response_page
@@ -61,9 +63,74 @@ def _shingles(items: list[str], n: int) -> frozenset[int]:
     )
 
 
-def _similarity(a: frozenset[int], b: frozenset[int]) -> float:
+def _similarity(a: frozenset[int] | frozenset[str], b: frozenset[int] | frozenset[str]) -> float:
     union = len(a | b)
     return len(a & b) / union if union else 1.0
+
+
+JSON_SIMILARITY = 0.9
+"""Share of shape entries two JSON replies must have in common to be the same reply."""
+_MAX_SHAPE = 400
+_STATUS_KEYS = ("status", "code", "error", "success", "ok", "message", "msg", "result", "state")
+_COUNT_KEYS = ("count", "total", "hits", "size", "length", "found")
+_DIGIT_RE = re.compile(r"\d")
+
+
+def json_shape(value: object) -> frozenset[str]:
+    """What a JSON reply looks like, without its content.
+
+    Key paths and value types, whether lists and objects are empty, null, true/false,
+    the values of status-like fields ("status": 0, "error": "not_found") and whether
+    count-like fields are zero. Titles, IDs and other content are left out, so two
+    replies for different real items have the same shape, and a "no" looks different.
+    """
+    out: set[str] = set()
+
+    def walk(v: object, path: str, key: str, depth: int) -> None:
+        if len(out) >= _MAX_SHAPE or depth > 4:
+            return
+        k = key.lower()
+        if v is None:
+            out.add(f"{path}:null")
+        elif isinstance(v, bool):
+            out.add(f"{path}:{str(v).lower()}")
+        elif isinstance(v, int | float):
+            out.add(f"{path}:num")
+            if any(h in k for h in _COUNT_KEYS):
+                out.add(f"{path}={'0' if v == 0 else '>0'}")
+            elif any(h in k for h in _STATUS_KEYS):
+                out.add(f"{path}={v}")
+        elif isinstance(v, str):
+            out.add(f"{path}:str")
+            # A status word, not an identifier: "code": "00000017" is a barcode, and
+            # "Product 99999 not found" echoes the ID asked for.
+            if any(h in k for h in _STATUS_KEYS) and len(v) <= 60 and not _DIGIT_RE.search(v):
+                out.add(f"{path}={v.strip().lower()}")
+        elif isinstance(v, list):
+            items = cast(list[object], v)
+            out.add(f"{path}:{'[]' if not items else '[n]'}")
+            if items:
+                walk(items[0], f"{path}[]", key, depth + 1)
+        elif isinstance(v, dict):
+            fields = cast(dict[str, object], v)
+            if not fields:
+                out.add(f"{path}:{{}}")
+            for name, child in list(fields.items())[:100]:
+                walk(child, f"{path}.{name}", str(name), depth + 1)
+
+    walk(value, "$", "", 0)
+    return frozenset(out)
+
+
+def _json_value(page: Page) -> tuple[bool, object]:
+    """(is JSON, parsed value) for a page whose body is a JSON document."""
+    text = page.full_text.strip()
+    if page.starts_like_html or not (page.is_json or text in ("null", "true", "false")):
+        return False, None
+    try:
+        return True, json.loads(text)
+    except ValueError:
+        return False, None
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,9 +143,22 @@ class Fingerprint:
     title: str
     words: frozenset[int]
     tags: frozenset[int]
+    shape: frozenset[str] | None = None
+    """The JSON shape, when the body is a JSON document (see json_shape)."""
 
     @classmethod
     def of_page(cls, page: Page) -> Fingerprint:
+        is_json, value = _json_value(page)
+        if is_json:
+            return cls(
+                status=page.status,
+                url=page.url,
+                requested_url=page.requested_url or page.url,
+                title="",
+                words=frozenset(),
+                tags=frozenset(),
+                shape=json_shape(value),
+            )
         # Words from the URL are removed: "Sorry, /blue-shoes was not found" must look
         # the same for every made-up URL.
         echoed: set[str] = set()
@@ -116,7 +196,14 @@ class Fingerprint:
         return landed if landed != _place(self.requested_url) else None
 
     def looks_like(self, other: Fingerprint) -> bool:
-        """Same page: same structure, and the same text or the same title."""
+        """Same page: same structure, and the same text or the same title. For JSON
+        replies: the same shape."""
+        if self.shape is not None or other.shape is not None:
+            return (
+                self.shape is not None
+                and other.shape is not None
+                and _similarity(self.shape, other.shape) >= JSON_SIMILARITY
+            )
         if _similarity(self.tags, other.tags) < TAG_SIMILARITY:
             return False
         same_title = bool(self.title) and self.title == other.title
