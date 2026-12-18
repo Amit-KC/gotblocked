@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.5
 
 - **Soft-404s: per-site baselines.** `Baseline.learn(missing=[...], real=[...])` learns
   what a site sends for a URL that can't exist; `inspect(..., baseline=...)` and
