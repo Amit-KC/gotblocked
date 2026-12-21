@@ -8,8 +8,15 @@ This file can.
 
 On a held-out sample of 21,791 pages from Common Crawl, gotblocked (the code released
 as 0.1.2, measured just before its `one-moment-please` rule was added) flagged **1.0%** of pages. **97.2%** of those flags really
-weren't the page (95% CI 94.1–98.7%), and it missed **3.3%** of pages that weren't
-the page (95% CI 1.8–6.0%).
+weren't the page (95% CI 94.1–98.7%). Of the pages it called `ok`, **3.3%** weren't the
+page (95% CI 1.8–6.0%).
+
+That 3.3% is a share of the `ok` pages, not of the bad ones. Most pages are fine, so it
+adds up to more bad pages than were flagged: roughly 710 missed against 211 caught.
+That means this version caught only **about a quarter** of all the pages that weren't
+the page (roughly 14–35%, from the interval above). Checks for the most common misses
+were added later (see [What it misses](#what-it-misses)); there is no held-out number
+for them yet.
 
 ## How it was measured
 

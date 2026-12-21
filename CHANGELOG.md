@@ -86,8 +86,9 @@ New rules from a sweep of the top 500 sites (see `EVALUATION.md`):
   the client followed redirects. `inspect_response()`, the Scrapy middleware and
   `gotblocked check` fill it in from the redirect history.
 - `EVALUATION.md`: how gotblocked does on the open web. On a held-out Common Crawl
-  file, 97.2% of flags were really not the page (85.9% for 0.1.1), with a miss rate
-  of 3.3%. `benchmarks/eval_commoncrawl.py` and `benchmarks/label.py` reproduce it.
+  file, 97.2% of flags were really not the page (85.9% for 0.1.1), and 3.3%
+  of the pages it called `ok` weren't the page. `benchmarks/eval_commoncrawl.py` and
+  `benchmarks/label.py` reproduce it.
 - `examples/`: a polite httpx crawler with capped backoff, a Scrapy spider, a RAG
   filter and a LangChain loader. Tests run each one against a local server.
 - Docs: Scrapy drops non-2xx responses before your callback, so the verdict check in

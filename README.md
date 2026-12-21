@@ -187,9 +187,11 @@ When unsure, `gotblocked` says `ok` or gives a `low` confidence verdict. Calling
 healthy page blocked is worse than missing a block.
 
 **Measured on the open web:** on a held-out sample of 21,791 Common Crawl pages,
-gotblocked flagged 1.0%, and 97.2% of those flags really weren't the page. It missed
-about 3% of pages that weren't the real page, mostly JavaScript app shells and one
-hosting-level challenge. Against 500 popular sites fetched with a plain client, it
+gotblocked 0.1.2 flagged 1.0%, and 97.2% of those flags really weren't the page. Of the
+pages it called `ok`, about 3% weren't the real page, mostly JavaScript app shells and
+one hosting-level challenge. Most pages are fine, so that 3% adds up: it caught only
+about a quarter of all the pages that weren't real. Later versions add checks for the
+most common misses. Against 500 popular sites fetched with a plain client, it
 caught 45 of 48 challenge and block pages (94%). Method, numbers and limits are in
 [EVALUATION.md](https://github.com/Amit-KC/gotblocked/blob/main/EVALUATION.md).
 
