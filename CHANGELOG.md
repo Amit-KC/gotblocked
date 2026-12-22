@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.8
 
 - New vendor `imperva`: Imperva's (Incapsula's) "Request unsuccessful. Incapsula
   incident ID" block page, usually served with a 200. It was about 0.2% of the pages

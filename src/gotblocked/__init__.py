@@ -14,7 +14,7 @@ from gotblocked.baseline import Baseline, Fingerprint
 from gotblocked.core import inspect
 from gotblocked.verdict import Confidence, Kind, Verdict
 
-__version__ = "0.1.7"  # the single source: hatchling reads it at build time
+__version__ = "0.1.8"  # the single source: hatchling reads it at build time
 
 __all__ = [
     "Baseline",
