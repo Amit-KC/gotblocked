@@ -1,0 +1,16 @@
+# Imperva (formerly Incapsula). Its scripts and cookies (/_Incapsula_Resource,
+# incap_ses_*) are on healthy pages of protected sites too, so they are never a
+# marker on their own. Only the block page's own frame and text name the block.
+
+[[rule]]
+id = "imperva-request-unsuccessful"
+vendor = "imperva"
+kind = "blocked"
+description = """Imperva's block page: a full-page frame to /_Incapsula_Resource whose \
+only text is "Request unsuccessful. Incapsula incident ID". Usually served with a 200."""
+
+[rule.match]
+all = [
+  { body_contains = "Request unsuccessful. Incapsula incident ID" },
+  { body_contains = "id=\"main-iframe\" src=\"/_Incapsula_Resource" },
+]

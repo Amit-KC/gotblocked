@@ -72,7 +72,7 @@ async with session.get(url) as resp:  # aiohttp
 |---|---|
 | `kind` | `ok`, `challenge`, `blocked`, `rate_limited`, `soft_404`, `js_required`, `login_wall`, `empty`, `gone`, `error` |
 | `ok` | `True` when you got the page |
-| `vendor` | `"cloudflare"`, `"akamai"`, `"datadome"`, `"perimeterx"`, `"aws_waf"`, `"cloudfront"`, `"alibaba"`, or `None` |
+| `vendor` | `"cloudflare"`, `"akamai"`, `"datadome"`, `"perimeterx"`, `"aws_waf"`, `"cloudfront"`, `"imperva"`, `"alibaba"`, or `None` |
 | `retryable` | Whether trying again later, more slowly, may succeed |
 | `retry_after` | Seconds to wait, from a `Retry-After` header, or `None` |
 | `evidence` | What matched, e.g. `("rule:cloudflare-challenge",)` or `("status:404",)` |
@@ -208,6 +208,7 @@ most (`benchmarks/bench_inspect.py`).
 | PerimeterX (HUMAN) | Press-and-hold captcha | 2 / 3 |
 | AWS WAF | JS challenge and captcha | 1 / 3 |
 | CloudFront | "Request blocked" pages | 1 / 0 |
+| Imperva (Incapsula) | "Request unsuccessful" block pages | 2 / 1 |
 | Alibaba | Slider-captcha "punish" page | 1 / 3 |
 
 The rules also cover a hosting-level "One moment, please..." bot check, common on

@@ -1,0 +1,19 @@
+# gotblocked corpus fixture.
+# Review the .html for anything personal before committing, and fill in [expected].
+
+[source]
+url = "http://voipmaroc.com/productreviewspopup/REDACTED"
+status = 200
+captured = 2026-12-22
+original_charset = "utf-8"
+client = "Common Crawl (CC-MAIN-2026-47)"
+
+[headers]
+
+[expected]
+# kind: ok, challenge, blocked, rate_limited, soft_404, js_required, login_wall, empty, gone, error
+kind = "ok"
+# vendor: "" when no vendor applies (healthy pages, generic cases)
+vendor = ""
+retryable = false
+notes = "A site's own review form. A code comment mentions /validatecaptcha, which once tripped the amazon-captcha rule."

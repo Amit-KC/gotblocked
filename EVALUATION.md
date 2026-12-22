@@ -171,6 +171,14 @@ path, and the page only mentioned it in a comment. It needs tightening.
 - **Block pages (2):** Imperva's "Request unsuccessful. Incapsula incident ID", which
   has no rule yet, and a "You have been blocked" page.
 
+**Since added**, from what this file showed: an `imperva` rule for that block page,
+and a tighter `amazon-captcha` rule that no longer matches a mention of
+`/validateCaptcha` in a site's own code. Over every page of the three files, the
+Imperva rule flags 41 pages (12, 12 and 17), all of them this block page, and the
+Amazon change removes the one false alarm and nothing else. The tables above are for
+0.1.7 without them; numbers that include them are optimistic for this file, and the
+next unseen file will measure them.
+
 ## Recall on real blocks: a sweep of popular sites
 
 Common Crawl's crawler is rarely blocked, so it can't show how many vendor challenges

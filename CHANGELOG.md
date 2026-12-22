@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- New vendor `imperva`: Imperva's (Incapsula's) "Request unsuccessful. Incapsula
+  incident ID" block page, usually served with a 200. It was about 0.2% of the pages
+  in each of the three Common Crawl files (41 pages, none caught before), and the
+  most common block page gotblocked still missed.
+- Fix: the `amazon-captcha` rule matched any page mentioning `/validateCaptcha`,
+  including a site's own review form whose code comment named it. It now needs
+  Amazon's error paths (`/errors/validateCaptcha`, `/errors_page/validateCaptcha`).
+  None of the 19 other pages in the three files that mention `validateCaptcha` are
+  Amazon pages, and none of them match now.
+- `EVALUATION.md`: 0.1.7 on a third, unseen Common Crawl file: 98.1% of flags right,
+  2.2% of `ok` pages not the page, and about half of all bad pages caught (0.1.2:
+  about a quarter).
+
 ## 0.1.7
 
 - **APIs that answer 200 with a "no"** (`null`, `{}`, `{"resultCount":0}`,

@@ -5,12 +5,15 @@
 id = "amazon-captcha"
 kind = "challenge"
 description = """Amazon's captcha / "Continue shopping" interstitial. The form posts to \
-/errors/validateCaptcha or /errors_page/validateCaptcha."""
+/errors/validateCaptcha or /errors_page/validateCaptcha. Other sites name their own \
+captcha check validateCaptcha too, so only Amazon's error paths count."""
 
 [rule.match]
 any = [
-  { body_contains = "/validateCaptcha" },
-  { body_contains = "/validatecaptcha" },
+  { body_contains = "/errors/validateCaptcha" },
+  { body_contains = "/errors_page/validateCaptcha" },
+  { body_contains = "/errors/validatecaptcha" },
+  { body_contains = "/errors_page/validatecaptcha" },
 ]
 
 [[rule]]
