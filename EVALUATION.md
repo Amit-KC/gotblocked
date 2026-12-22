@@ -6,21 +6,23 @@ This file can.
 
 ## Headline
 
-On a held-out sample of 21,791 pages from Common Crawl, gotblocked (the code released
-as 0.1.2, measured just before its `one-moment-please` rule was added) flagged **1.0%** of pages. **97.2%** of those flags really
-weren't the page (95% CI 94.1–98.7%). Of the pages it called `ok`, **3.3%** weren't the
-page (95% CI 1.8–6.0%).
+On 21,837 pages from a Common Crawl file no version of gotblocked had seen, 0.1.7
+flagged **2.6%** of pages. **98.1%** of those flags really weren't the page (95% CI
+96.6–98.9%). Of the pages it called `ok`, **2.2%** weren't the page (95% CI 1.2–3.9%).
 
-That 3.3% is a share of the `ok` pages, not of the bad ones. Most pages are fine, so it
-adds up to more bad pages than were flagged: roughly 710 missed against 211 caught.
-That means this version caught only **about a quarter** of all the pages that weren't
-the page (roughly 14–35%, from the interval above). Checks for the most common misses
-were added later (see [What it misses](#what-it-misses)); there is no held-out number
-for them yet.
+That 2.2% is a share of the `ok` pages, not of the bad ones. Most pages are fine, so it
+still adds up: roughly 470 missed against 566 caught. So 0.1.7 caught **about half**
+of all the pages that weren't the page (roughly 41–69%, from the interval above). See
+[0.1.7 on a third file](#017-on-a-third-file).
+
+The earlier measurement, of 0.1.2 on a second held-out file, flagged 1.0% of pages,
+with 97.2% of flags right (95% CI 94.1–98.7%) and 3.3% of `ok` pages not the page
+(95% CI 1.8–6.0%). That version caught only **about a quarter** of the bad pages
+(roughly 14–35%). The checks added since are what changed it.
 
 ## How it was measured
 
-1. **Data.** Two WARC files from Common Crawl's November 2026 crawl
+1. **Data.** Three WARC files from Common Crawl's November 2026 crawl
    (`CC-MAIN-2026-47`), each picked at random with a fixed seed from different crawl
    segments. Each holds about 22,000 responses. Common Crawl is close to a random
    sample of the ordinary web, so it measures how often gotblocked flags pages in the
@@ -29,8 +31,13 @@ for them yet.
      two heuristics were fixed because of what it showed.
    - **File 2** (`...-00501.warc.gz`): 21,791 HTML pages. **Held out**: no code was
      changed after looking at it, so it gives the honest number for the fixed code.
+     Later checks were then designed by looking at files 1 and 2.
+   - **File 3** (`...-00190.warc.gz`): 21,837 HTML pages, scored with 0.1.7. **Held
+     out** from every version: picked and run after 0.1.7 was released, with no code
+     changed during the run.
 2. **Run.** `benchmarks/eval_commoncrawl.py` gives every HTML page a verdict and
-   saves every flagged page plus a random sample of 300 `ok` pages.
+   saves every flagged page plus a random sample of 300 `ok` pages (500 for file 3,
+   for a tighter miss rate).
 3. **Label.** Every flagged page and every sampled page was labelled with what it
    really is (`ok`, `challenge`, `js_required`...), from its readable text, title and
    URL. Labels record the true kind, not "right or wrong", so the same labels score
@@ -42,7 +49,8 @@ for them yet.
 
 The labels are published in [`benchmarks/labels/`](benchmarks/labels/), with a note
 on every borderline call, so anyone can check or redo them. Pages too unclear to call
-(7 in file 1, 2 in file 2) are left out.
+(7 in file 1, 2 in file 2, 6 in file 3: parked domains and title-only pages) are left
+out.
 
 ## Results
 
@@ -104,8 +112,8 @@ Across both files, 25 of 594 sampled `ok` pages weren't the real page:
 
   **Also added:** a `one-moment-please` rule. Over *every* page of both files, not
   just the samples, it matches 510 pages in file 1 (2.3%) and 77 in file 2, all of
-  them this exact challenge. The tables above predate it. A third file will measure
-  the miss rate with it.
+  them this exact challenge. The tables above predate it. A third file measures the
+  miss rate with all of these checks: see [0.1.7 on a third file](#017-on-a-third-file).
 - **JavaScript shells (12).** Some ask for JavaScript in other languages; most are app
   shells with no notice at all, which one response can't reveal.
 - **Error pages served with a 200 (2):** "Site is undergoing maintenance" and
@@ -115,6 +123,53 @@ Across both files, 25 of 594 sampled `ok` pages weren't the real page:
 Known false alarms worth fixing: the "Access Denied"/"Forbidden" title check matches
 any title that *starts* with those words, and the JavaScript-shell check fires on
 real pages whose only JavaScript mention is a banner or a comments widget.
+
+## 0.1.7 on a third file
+
+A third file, picked at random after 0.1.7 was released and scored with no code
+changed, gives the held-out number for the checks added since 0.1.2.
+
+| | 0.1.2, file 2 | **0.1.7, file 3** |
+|---|---|---|
+| HTML pages | 21,791 | 21,837 |
+| Pages flagged | 217 (1.0%) | **577 (2.6%)** |
+| Flags that really weren't the page | 97.2% (94.1–98.7%) | **98.1% (96.6–98.9%)** |
+| Flags with exactly the right kind | 92.6% (88.3–95.4%) | **93.8% (91.5–95.5%)** |
+| `ok` pages that weren't the page | 3.3% (1.8–6.0%) | **2.2% (1.2–3.9%)**, 11 of 494 |
+| All pages that weren't the page, caught | about 23% (14–35%) | **about 55% (41–69%)** |
+
+The last row is an estimate: the flags caught, against the `ok` pages times the miss
+rate (566 caught, about 470 missed).
+
+**By check, file 3:**
+
+| Evidence | Right | Notes |
+|---|---|---|
+| `heuristic:app-shell` | 208/212 | 2 soft-404s and a bot check, flagged as the wrong kind; 1 real iframe widget |
+| `rule:one-moment-please` | 136/136 | |
+| `heuristic:empty-body` | 73/73 | |
+| `heuristic:javascript-shell` | 39/69 | 22 bot checks flagged as the wrong kind (16 of them Scribd's "Client Challenge"); 8 real pages with a JavaScript notice |
+| `heuristic:login-url` | 54/54 | |
+| `heuristic:sign-in-form` | 18/18 | |
+| `heuristic:not-found-title` | 8/9 | a real page with an nginx "404 Not Found" block at the top |
+| `rule:perimeterx-captcha` | 3/3 | Walmart's "Robot or human?" |
+| `rule:amazon-captcha` | 0/1 | a site's own review form, whose code comment mentions `/validatecaptcha` |
+| `heuristic:denied-title` | 1/1 | |
+| `rule:jhash-pow-challenge` | 1/1 | |
+
+The one vendor-rule false alarm is the first in three files: the rule matches a URL
+path, and the page only mentioned it in a comment. It needs tightening.
+
+**What 0.1.7 missed** (11 of 494 sampled `ok` pages):
+
+- **JavaScript shells (4):** two Google Drive file viewers, a "Loading" shell and an app
+  shell with no text, no title and no framework marker.
+- **Login walls and paywalls (3):** "Sign in to view this page", a course lesson
+  showing only a login form, and a paywalled post.
+- **Error pages served with a 200 (2):** "Site is undergoing maintenance" and a
+  `phpinfo()` test page at a product URL.
+- **Block pages (2):** Imperva's "Request unsuccessful. Incapsula incident ID", which
+  has no rule yet, and a "You have been blocked" page.
 
 ## Recall on real blocks: a sweep of popular sites
 
@@ -217,8 +272,9 @@ ignored.
 
 ## Limits
 
-- **Two WARC files and one labeller.** Treat the numbers as an early measurement, not
-  a final one.
+- **Three WARC files and one labeller.** Treat the numbers as an early measurement,
+  not a final one. The third file's sample is larger (500 `ok` pages), but the miss
+  rate still rests on 11 pages.
 - **Common Crawl is rarely blocked.** Its crawler is polite and widely allowed, so
   vendor challenges are rare in those files. Recall on real blocks comes from the
   much smaller sweep above.
@@ -236,3 +292,6 @@ uv run python benchmarks/label.py .eval/run2 --report --labels benchmarks/labels
 
 File 1 is `$BASE/1793958567133.5/warc/CC-MAIN-20261107185620-20261107215620-00900.warc.gz`,
 run with the default seed and scored with `benchmarks/labels/CC-MAIN-2026-47-00900.jsonl`.
+File 3 is `$BASE/1793958567408.73/warc/CC-MAIN-20261110112238-20261110142238-00190.warc.gz`,
+run with `--seed 3 --sample-ok 500` and scored with
+`benchmarks/labels/CC-MAIN-2026-47-00190.jsonl`.
